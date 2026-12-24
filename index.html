@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>داشبورد جامع مدیریت نمرات، آزمون ماهانه، کارنامه، آزمون تستی و تراز</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --primary: #3730a3;
+      --primary-hover: #312e81;
+      --primary-soft: #eef2ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --sidebar-w: 252px;
+      --font: 'Vazirmatn', 'IRANSans', 'Tahoma', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13.5px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: #1e1b4b;
+      color: #e0e7ff;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      transition: transform 0.25s ease;
+      box-shadow: -4px 0 20px rgba(15, 23, 42, 0.15);
+    }
+
+    .brand {
+      padding: 18px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #0d9488);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      color: #a5b4fc;
+    }
+
+    .nav-list {
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #c7d2fe;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: right;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(90deg, #4f46e5, #3730a3);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+    }
+
+    .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .sidebar-footer {
+      padding: 12px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+      color: #a5b4fc;
+    }
+
+    .mobile-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 35;
+    }
+    .mobile-overlay.open { display: block; }
+
+    /* Main Content */
+    .main-area {
+      flex: 1;
+      margin-right: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 9px;
+      padding: 7px;
+      cursor: pointer;
+    }
+
+    .page-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .content {
+      padding: 18px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Mobile bottom tabs */
+    .mobile-tabs {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 10px;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .mobile-tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mobile-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid { display: grid; gap: 14px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-kpi { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .kpi-icon svg { width: 22px; height: 22px; }
+    .kpi-primary .kpi-icon { background: var(--primary-soft); color: var(--primary); }
+    .kpi-teal .kpi-icon { background: var(--teal-soft); color: var(--teal); }
+    .kpi-emerald .kpi-icon { background: var(--emerald-soft); color: var(--emerald); }
+    .kpi-amber .kpi-icon { background: var(--amber-soft); color: var(--amber); }
+    .kpi-rose .kpi-icon { background: var(--rose-soft); color: var(--rose); }
+
+    .kpi-label { font-size: 11.5px; color: var(--text-light); font-weight: 600; }
+    .kpi-value { font-size: 20px; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .kpi-sub { font-size: 10.5px; color: var(--text-muted); }
+
+    /* Controls */
+    .btn {
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 8px 13px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-2); border-color: #cbd5e1; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-ghost { background: transparent; color: var(--text-muted); }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(55, 48, 163, 0.12);
+    }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+
+    .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .subtabs {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .subtab {
+      border: 0;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .subtab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); }
+    .badge-muted { background: #f1f5f9; color: #475569; }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 12px;
+    }
+    table.data-table th, table.data-table td {
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+    }
+    table.data-table thead th {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-weight: 800;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    table.data-table tbody tr:hover { background: #f8fafc; }
+    table.data-table tfoot td {
+      background: var(--surface-2);
+      font-weight: 800;
+      border-top: 2px solid var(--border);
+    }
+    .sticky-col {
+      position: sticky;
+      right: 0;
+      background: var(--surface);
+      z-index: 3;
+      text-align: right !important;
+      border-left: 1px solid var(--border);
+      min-width: 145px;
+    }
+    thead th.sticky-col { background: var(--surface-2); z-index: 4; }
+    tfoot td.sticky-col { background: var(--surface-2); z-index: 4; }
+
+    .score-inp {
+      width: 56px;
+      padding: 5px 4px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 12px;
+      background: #fff;
+    }
+    .score-inp:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 2px rgba(55,48,163,0.14); }
+    .lvl-high { background: #ecfdf5 !important; color: #065f46; border-color: #6ee7b7; }
+    .lvl-good { background: #eef2ff !important; color: #3730a3; border-color: #a5b4fc; }
+    .lvl-mid  { background: #fffbeb !important; color: #92400e; border-color: #fcd34d; }
+    .lvl-low  { background: #fff1f2 !important; color: #9f1239; border-color: #fda4af; }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+    .empty-state h3 { margin: 10px 0 6px; color: var(--text); font-size: 16px; }
+    .empty-state p { margin: 0 0 16px; font-size: 13px; }
+
+    /* Charts */
+    .chart-box { width: 100%; overflow-x: auto; }
+    .chart-box svg { width: 100%; height: auto; display: block; min-width: 320px; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .modal.modal-lg { max-width: 820px; }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-title { margin: 0; font-size: 15px; font-weight: 800; }
+    .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface-2);
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      border-right: 4px solid #6366f1;
+    }
+    .toast.success { border-right-color: #10b981; }
+    .toast.warn { border-right-color: #f59e0b; }
+    .toast.error { border-right-color: #f43f5e; }
+
+    /* Report sheet */
+    .report-sheet {
+      background: #fff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      page-break-after: always;
+      break-after: page;
+    }
+    .report-sheet:last-child { page-break-after: auto; break-after: auto; }
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #1e1b4b;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .report-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      margin-bottom: 12px;
+    }
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-bottom: 12px;
+    }
+    .report-table th, .report-table td {
+      border: 1px solid #94a3b8;
+      padding: 5px 4px;
+      text-align: center;
+    }
+    .report-table thead th { background: #eef2ff; font-weight: 800; }
+    .report-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .report-sum-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .report-sum-box .lbl { font-size: 10.5px; color: #475569; }
+    .report-sum-box .val { font-size: 15px; font-weight: 800; color: #1e1b4b; margin-top: 2px; }
+    .report-sigs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+      text-align: center;
+      font-size: 11.5px;
+    }
+    .sig-line { height: 34px; border-bottom: 1px dashed #64748b; margin-bottom: 4px; }
+
+    .danger-card {
+      border: 1.5px solid #fda4af;
+      background: #fff1f2;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-area { margin-right: 0; }
+      .menu-toggle { display: inline-flex; }
+      .mobile-tabs { display: flex; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .report-meta, .report-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .content { padding: 12px; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      html, body { background: #fff !important; color: #000 !important; }
+      .sidebar, .topbar, .mobile-tabs, .mobile-overlay, .no-print, .modal-backdrop, .toast-wrap { display: none !important; }
+      .main-area { margin-right: 0 !important; }
+      .content { padding: 0 !important; max-width: none !important; }
+      .card { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+      .report-sheet { border: 1px solid #64748b !important; border-radius: 0 !important; padding: 10px !important; margin: 0 0 8mm 0 !important; }
+      .table-wrap { overflow: visible !important; border: 0 !important; }
+      .sticky-col { position: static !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="mobile-overlay no-print" id="mobileOverlay"></div>
+
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">مدیریت جامع نمرات</div>
+          <div class="brand-sub">۱۰۰٪ آفلاین • نسخه ۳</div>
+        </div>
+      </div>
+      <nav class="nav-list" id="sidebarNav"></nav>
+      <div class="sidebar-footer">ذخیره‌سازی خودکار در حافظه دستگاه</div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-right">
+          <button class="menu-toggle" id="btnMenuToggle" aria-label="منو">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <h1 class="page-title" id="pageTitle">داشبورد مدیریتی</h1>
+        </div>
+        <div class="topbar-actions">
+          <select class="select" id="globalClassSelect" style="width:auto;min-width:150px;padding:6px 10px;font-weight:700"></select>
+        </div>
+      </header>
+
+      <div class="mobile-tabs no-print" id="mobileTabs"></div>
+
+      <main class="content" id="appContent">
+        <div class="card" style="text-align:center;padding:30px">در حال بارگذاری برنامه...</div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop no-print" id="modalBackdrop">
+    <div class="modal" id="modalBox" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">عنوان</h3>
+        <button class="btn btn-ghost btn-sm" id="modalClose" aria-label="بستن">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap no-print" id="toastWrap"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================
+         ۱. محافظ سراسری ضد صفحه سفید
+      ======================== */
+      function showFatalError(msg) {
+        try {
+          var root = document.getElementById("appContent");
+          if (!root) return;
+          root.innerHTML =
+            '<div class="card" style="border:2px solid #fda4af;background:#fff1f2;text-align:center;padding:28px">' +
+              '<h3 style="color:#be123c;margin-top:0">خطای غیرمنتظره در اجرای برنامه</h3>' +
+              '<p style="color:#475569;font-size:13px">' + escapeHtml(msg || "داده‌های ذخیره‌شده یا وضعیت مرورگر دچار مشکل شده است.") + '</p>' +
+              '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px">' +
+                '<button class="btn btn-rose" id="fatalResetBtn">بازنشانی امن داده‌ها</button>' +
+                '<button class="btn btn-outline" id="fatalReloadBtn">بارگذاری مجدد</button>' +
+              '</div>' +
+            '</div>';
+          var rb = document.getElementById("fatalResetBtn");
+          if (rb) rb.onclick = function () {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            state = buildSampleData();
+            saveState();
+            renderAll();
+          };
+          var rl = document.getElementById("fatalReloadBtn");
+          if (rl) rl.onclick = function () { location.reload(); };
+        } catch (e) {}
+      }
+
+      window.addEventListener("error", function (ev) {
+        showFatalError(ev && ev.message ? ev.message : "خطای جاوااسکریپت");
+      });
+      window.addEventListener("unhandledrejection", function (ev) {
+        var r = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : "خطای پردازش ناهمزمان";
+        showFatalError(r);
+      });
+
+      /* ========================
+         ۲. ثابت‌ها و دروس دقیق
+      ======================== */
+      var STORAGE_KEY = "edu_dashboard_v3_offline";
+      var SCHEMA_VERSION = 3;
+
+      var MONTHS = [
+        { key: "mehr", label: "مهر" },
+        { key: "aban", label: "آبان" },
+        { key: "azar", label: "آذر" },
+        { key: "dey", label: "دی" },
+        { key: "bahman", label: "بهمن" },
+        { key: "esfand", label: "اسفند" },
+        { key: "farvardin", label: "فروردین" },
+        { key: "ordibehesht", label: "اردیبهشت" },
+        { key: "khordad", label: "خرداد" }
+      ];
+
+      var SUBJECT_CATALOG = {
+        lower: [
+          { id: "sci", name: "علوم", coef: 3 },
+          { id: "math", name: "ریاضی", coef: 3 },
+          { id: "social", name: "مطالعات اجتماعی", coef: 2 },
+          { id: "payam", name: "پیام آسمانی", coef: 2 },
+          { id: "quran", name: "قرآن", coef: 1 },
+          { id: "eng", name: "زبان", coef: 2 },
+          { id: "arab", name: "عربی", coef: 2 }
+        ],
+        upper: [
+          { id: "hist", name: "تاریخ", coef: 2 },
+          { id: "geo", name: "جغرافیا", coef: 2 },
+          { id: "socio", name: "جامعه‌شناسی", coef: 2 },
+          { id: "farsi", name: "فارسی", coef: 3 },
+          { id: "fonoon", name: "علوم و فنون", coef: 3 },
+          { id: "math", name: "ریاضی", coef: 2 },
+          { id: "arab", name: "عربی", coef: 3 },
+          { id: "dini", name: "دین و زندگی", coef: 2 },
+          { id: "phil", name: "فلسفه", coef: 2 },
+          { id: "logic", name: "منطق", coef: 2 },
+          { id: "econ", name: "اقتصاد", coef: 2 },
+          { id: "psych", name: "روان‌شناسی", coef: 2 },
+          { id: "def", name: "آمادگی دفاعی", coef: 1 },
+          { id: "health", name: "سلامت و بهداشت", coef: 1 },
+          { id: "env", name: "انسان و محیط زیست", coef: 1 },
+          { id: "eng", name: "زبان خارجه", coef: 2 }
+        ]
+      };
+
+      var GRADES = ["هفتم", "هشتم", "نهم", "دهم انسانی", "یازدهم انسانی", "دوازدهم انسانی"];
+
+      var NAV_ITEMS = [
+        { id: "dashboard", label: "داشبورد", title: "داشبورد مدیریتی", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>' },
+        { id: "students", label: "نمرات ترم", title: "دانش‌آموزان و نمرات ترم", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>' },
+        { id: "monthly", label: "آزمون ماهانه", title: "آزمون‌های ماهانه (مهر تا خرداد)", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>' },
+        { id: "quiz", label: "تستی کنکور", title: "آزمون‌های تستی کنکور", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>' },
+        { id: "taraz", label: "تراز و رتبه", title: "تراز، رتبه و چاپ", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>' },
+        { id: "report", label: "کارنامه رسمی", title: "کارنامه رسمی و چاپ", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>' },
+        { id: "settings", label: "تنظیمات", title: "تنظیمات و مدیریت داده‌ها", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.32.13.66.2 1.01.2H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' }
+      ];
+
+      /* ========================
+         ۳. توابع کمکی امن
+      ======================== */
+      function uid(p) {
+        return (p || "id") + "_" + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+      }
+      function escapeHtml(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function toEnDigits(s) {
+        return String(s == null ? "" : s)
+          .replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+          .replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+          .replace(/٫/g, ".").replace(/،/g, ",").replace(/\//g, ".");
+      }
+      function toFaDigits(s) {
+        return String(s == null ? "" : s).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; });
+      }
+      function parseNum(v) {
+        var c = toEnDigits(v).trim();
+        if (c === "") return null;
+        var n = Number(c);
+        return isFinite(n) ? n : null;
+      }
+      function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+      function fmt(val, dec) {
+        if (val === null || val === undefined || isNaN(val) || !isFinite(val)) return "—";
+        var d = dec === undefined ? 2 : dec;
+        var n = Number(val);
+        var s = d === 0 ? String(Math.round(n)) : n.toFixed(d).replace(/\.?0+$/, "");
+        return toFaDigits(s);
+      }
+      function statusOf(v) {
+        if (v === null || v === undefined || isNaN(v)) return { text: "ثبت نشده", cls: "badge-muted", color: "#94a3b8" };
+        if (v >= 17) return { text: "عالی", cls: "badge-emerald", color: "#059669" };
+        if (v >= 14) return { text: "خوب", cls: "badge-primary", color: "#3730a3" };
+        if (v >= 10) return { text: "متوسط", cls: "badge-amber", color: "#d97706" };
+        return { text: "نیازمند توجه", cls: "badge-rose", color: "#e11d48" };
+      }
+      function levelClass(v) {
+        if (v === null || v === undefined || isNaN(v)) return "";
+        if (v >= 17) return "lvl-high";
+        if (v >= 14) return "lvl-good";
+        if (v >= 10) return "lvl-mid";
+        return "lvl-low";
+      }
+      function downloadFile(filename, content, mime) {
+        try {
+          var blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () {
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          }, 200);
+        } catch (e) {
+          toast("امکان دانلود فایل در این محیط وجود ندارد.", "warn");
+        }
+      }
+
+      /* ========================
+         ۴. توست و مودال درون‌برنامه‌ای
+      ======================== */
+      function toast(msg, type) {
+        var wrap = document.getElementById("toastWrap");
+        if (!wrap) return;
+        var el = document.createElement("div");
+        el.className = "toast " + (type || "info");
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = "0";
+          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 250);
+        }, 3000);
+      }
+
+      function openModal(opts) {
+        document.getElementById("modalTitle").textContent = opts.title || "";
+        document.getElementById("modalBody").innerHTML = opts.bodyHtml || "";
+        document.getElementById("modalFoot").innerHTML = opts.footHtml || "";
+        var box = document.getElementById("modalBox");
+        if (opts.large) box.classList.add("modal-lg"); else box.classList.remove("modal-lg");
+        document.getElementById("modalBackdrop").classList.add("open");
+      }
+      function closeModal() {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      }
+      document.getElementById("modalClose").onclick = closeModal;
+      document.getElementById("modalBackdrop").onclick = function (e) {
+        if (e.target.id === "modalBackdrop") closeModal();
+      };
+
+      function confirmDialog(title, msg, onOk, okText, danger) {
+        openModal({
+          title: title,
+          bodyHtml: '<p style="margin:4px 0;color:#475569;font-size:13px">' + escapeHtml(msg) + '</p>',
+          footHtml:
+            '<button class="btn btn-outline" id="cfNo">انصراف</button>' +
+            '<button class="btn ' + (danger ? "btn-rose" : "btn-primary") + '" id="cfYes">' + escapeHtml(okText || "تأیید") + '</button>'
+        });
+        document.getElementById("cfNo").onclick = closeModal;
+        document.getElementById("cfYes").onclick = function () { closeModal(); if (onOk) onOk(); };
+      }
+
+      /* ========================
+         ۵. داده‌های نمونه و مهاجرت امن
+      ======================== */
+      function seeded(base, spread, seed) {
+        var r = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+        var frac = r - Math.floor(r);
+        return Math.round(clamp(base + (frac - 0.5) * spread, 6, 20) * 4) / 4;
+      }
+
+      function defaultSubjectsForGrade(grade) {
+        var isLower = (grade === "هفتم" || grade === "هشتم" || grade === "نهم");
+        var list = isLower ? SUBJECT_CATALOG.lower : SUBJECT_CATALOG.upper;
+        return list.map(function (s) { return { id: s.id, name: s.name, coef: s.coef, enabled: true }; });
+      }
+
+      function buildSampleData() {
+        var s9 = [
+          ["امیرعلی", "رضایی", "محمد", "90101", 18.6],
+          ["فاطمه", "محمدی", "علی", "90102", 19.1],
+          ["حسین", "کریمی", "مهدی", "90103", 16.0],
+          ["زهرا", "حسینی", "رضا", "90104", 17.5],
+          ["مهدی", "احمدی", "حسن", "90105", 13.4],
+          ["نرگس", "موسوی", "سعید", "90106", 15.8],
+          ["رضا", "نوری", "اکبر", "90107", 11.2],
+          ["سارا", "جعفری", "کریم", "90108", 9.6]
+        ];
+        var subs9 = defaultSubjectsForGrade("نهم");
+        var w9 = {}; subs9.forEach(function (s) { w9[s.name] = s.coef; });
+        var cls9 = {
+          id: "cls_9a", name: "نهم الف", grade: "نهم",
+          subjects: subs9, subjectWeights: w9,
+          students: s9.map(function (n, i) {
+            var grades = {};
+            subs9.forEach(function (s, si) {
+              grades[s.id] = {
+                c1: seeded(n[4] - 0.3, 2.0, i * 13 + si * 3 + 1),
+                t1: seeded(n[4] - 0.1, 2.2, i * 13 + si * 3 + 2),
+                c2: seeded(n[4] + 0.2, 2.0, i * 13 + si * 3 + 3),
+                t2: seeded(n[4] + 0.3, 2.1, i * 13 + si * 3 + 4)
+              };
+            });
+            return { id: "st9_" + (i + 1), firstName: n[0], lastName: n[1], fatherName: n[2], code: n[3], grades: grades };
+          }),
+          monthlyExams: {}, monthlyNotes: {}
+        };
+        subs9.forEach(function (s, si) {
+          cls9.monthlyExams[s.id] = {};
+          cls9.monthlyNotes[s.id] = { mehr: "فصل ۱", aban: "فصل ۲", azar: "فصل ۳", dey: "جمع‌بندی", bahman: "فصل ۴", esfand: "فصل ۵", farvardin: "مرور", ordibehesht: "جامع", khordad: "نهایی" };
+          cls9.students.forEach(function (st, idx) {
+            cls9.monthlyExams[s.id][st.id] = {};
+            var tr = idx % 3 === 0 ? 0.25 : (idx % 4 === 1 ? -0.2 : 0.08);
+            MONTHS.forEach(function (m, mi) {
+              cls9.monthlyExams[s.id][st.id][m.key] = seeded(s9[idx][4] + (mi - 4) * tr, 2.0, 100 + idx * 17 + si * 7 + mi * 5);
+            });
+          });
+        });
+
+        var s12 = [
+          ["علیرضا", "صادقی", "حسین", "120201", 18.8],
+          ["مبینا", "اکبری", "مسعود", "120202", 19.3],
+          ["امیرحسین", "مرادی", "فرهاد", "120203", 15.9],
+          ["هستی", "رحیمی", "ناصر", "120204", 17.6],
+          ["پویا", "کاظمی", "مجید", "120205", 13.5],
+          ["کوثر", "عباسی", "مهدی", "120206", 16.8],
+          ["سینا", "زمانی", "داوود", "120207", 11.4],
+          ["دانیال", "توکلی", "جواد", "120208", 9.8]
+        ];
+        var subs12 = defaultSubjectsForGrade("دوازدهم انسانی");
+        var w12 = {}; subs12.forEach(function (s) { w12[s.name] = s.coef; });
+        var cls12 = {
+          id: "cls_12a", name: "دوازدهم انسانی الف", grade: "دوازدهم انسانی",
+          subjects: subs12, subjectWeights: w12,
+          students: s12.map(function (n, i) {
+            var grades = {};
+            subs12.forEach(function (s, si) {
+              grades[s.id] = {
+                c1: seeded(n[4] - 0.3, 2.0, i * 19 + si * 5 + 1),
+                t1: seeded(n[4] - 0.1, 2.2, i * 19 + si * 5 + 2),
+                c2: seeded(n[4] + 0.2, 2.0, i * 19 + si * 5 + 3),
+                t2: seeded(n[4] + 0.3, 2.1, i * 19 + si * 5 + 4)
+              };
+            });
+            return { id: "st12_" + (i + 1), firstName: n[0], lastName: n[1], fatherName: n[2], code: n[3], grades: grades };
+          }),
+          monthlyExams: {}, monthlyNotes: {}
+        };
+        subs12.forEach(function (s, si) {
+          cls12.monthlyExams[s.id] = {};
+          cls12.monthlyNotes[s.id] = { mehr: "فصل ۱", aban: "فصل ۲", azar: "فصل ۳", dey: "نوبت اول", bahman: "فصل ۴", esfand: "فصل ۵", farvardin: "مرور", ordibehesht: "جامع", khordad: "پیش‌نهایی" };
+          cls12.students.forEach(function (st, idx) {
+            cls12.monthlyExams[s.id][st.id] = {};
+            var tr = idx % 3 === 0 ? 0.22 : (idx % 4 === 1 ? -0.18 : 0.05);
+            MONTHS.forEach(function (m, mi) {
+              cls12.monthlyExams[s.id][st.id][m.key] = seeded(s12[idx][4] + (mi - 4) * tr, 2.0, 500 + idx * 23 + si * 9 + mi * 3);
+            });
+          });
+        });
+
+        var q12 = {
+          id: "qz_12a_1", classId: "cls_12a", name: "آزمون جامع شبیه‌ساز کنکور انسانی", date: "۱۴۰۵/۱۰/۲۰", penalty: 3,
+          subjects: [
+            { id: "fonoon", name: "علوم و فنون", total: 30, coef: 8 },
+            { id: "arab", name: "عربی", total: 20, coef: 5 },
+            { id: "phil", name: "فلسفه", total: 20, coef: 5 },
+            { id: "math", name: "ریاضی", total: 20, coef: 6 },
+            { id: "socio", name: "جامعه‌شناسی", total: 15, coef: 5 }
+          ],
+          results: {}
+        };
+        cls12.students.forEach(function (st, idx) {
+          q12.results[st.id] = {};
+          var sk = s12[idx][4] / 20;
+          q12.subjects.forEach(function (qs, qi) {
+            var c = Math.round(qs.total * clamp(sk * 0.8 + Math.sin(idx + qi) * 0.08, 0.2, 0.92));
+            var w = Math.round((qs.total - c) * 0.35);
+            q12.results[st.id][qs.id] = { c: c, w: w };
+          });
+        });
+
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          activeClassId: "cls_12a",
+          settings: {
+            schoolName: "دبیرستان نمونه علامه حلی",
+            district: "تهران - منطقه ۳",
+            year: "۱۴۰۵-۱۴۰۶",
+            principal: "دکتر محمدرضا کریمی",
+            teacher: "استاد علیرضا نوری",
+            termFormula: "1_2", // "1_2" => (c + 2*t)/3 | "1_1" => (c+t)/2
+            passScore: 10
+          },
+          classes: [cls9, cls12],
+          quizzes: [q12]
+        };
+      }
+
+      function buildEmptyState() {
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          activeClassId: "",
+          settings: {
+            schoolName: "",
+            district: "",
+            year: "",
+            principal: "",
+            teacher: "",
+            termFormula: "1_2",
+            passScore: 10
+          },
+          classes: [],
+          quizzes: []
+        };
+      }
+
+      function migrateState(raw) {
+        if (!raw || typeof raw !== "object" || !Array.isArray(raw.classes)) return buildSampleData();
+        raw.schemaVersion = SCHEMA_VERSION;
+        raw.settings = Object.assign({
+          schoolName: "", district: "", year: "", principal: "", teacher: "", termFormula: "1_2", passScore: 10
+        }, raw.settings || {});
+        if (!Array.isArray(raw.quizzes)) raw.quizzes = [];
+        raw.classes.forEach(function (c) {
+          if (!Array.isArray(c.students)) c.students = [];
+          if (!Array.isArray(c.subjects)) c.subjects = defaultSubjectsForGrade(c.grade || "نهم");
+          if (!c.subjectWeights || typeof c.subjectWeights !== "object") c.subjectWeights = {};
+          if (!c.monthlyExams || typeof c.monthlyExams !== "object") c.monthlyExams = {};
+          if (!c.monthlyNotes || typeof c.monthlyNotes !== "object") c.monthlyNotes = {};
+          c.subjects.forEach(function (s) {
+            if (c.subjectWeights[s.name] === undefined) c.subjectWeights[s.name] = Number(s.coef) || 1;
+          });
+        });
+        if (raw.classes.length && !raw.classes.some(function (c) { return c.id === raw.activeClassId; })) {
+          raw.activeClassId = raw.classes[0].id;
+        }
+        return raw;
+      }
+
+      function loadState() {
+        try {
+          var s = localStorage.getItem(STORAGE_KEY);
+          if (s) return migrateState(JSON.parse(s));
+        } catch (e) {}
+        var sample = buildSampleData();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sample)); } catch (e) {}
+        return sample;
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {
+          toast("خطا در ذخیره خودکار در حافظه دستگاه.", "warn");
+        }
+      }
+
+      var state = loadState();
+      var ui = {
+        page: "dashboard",
+        dashPeriod: "annual",
+        studentSubTab: "grades",
+        studentMode: "single",
+        gradeSubjectId: "",
+        studentSearch: "",
+        monthlySubTab: "matrix",
+        monthlySubjectId: "",
+        monthlySearch: "",
+        monthlyQuickMode: false,
+        monthlyQuickMonth: "mehr",
+        monthlyCompareStudentId: "",
+        monthlyPrintStudentId: "",
+        selectedQuizId: "",
+        tarazSource: "annual",
+        tarazSearch: "",
+        reportMode: "single",
+        reportTerm: "annual",
+        reportStudentId: "",
+        reportShowMonthly: true
+      };
+
+      function getActiveClass() {
+        if (!state.classes || !state.classes.length) return null;
+        return state.classes.find(function (c) { return c.id === state.activeClassId; }) || state.classes[0];
+      }
+      function getSubjects(cls) {
+        return cls && Array.isArray(cls.subjects) ? cls.subjects.filter(function (s) { return s.enabled !== false; }) : [];
+      }
+      function getWeight(cls, sub) {
+        if (!cls || !sub) return 1;
+        var w = cls.subjectWeights && cls.subjectWeights[sub.name];
+        if (w !== undefined && w !== null && isFinite(Number(w))) return Math.max(0, Number(w));
+        return isFinite(Number(sub.coef)) ? Math.max(0, Number(sub.coef)) : 1;
+      }
+
+      /* ========================
+         ۶. محاسبات علمی (ترم، ماهانه، تستی، تراز)
+      ======================== */
+      function calcTermTotal(c, t) {
+        var hc = c !== null && c !== undefined && isFinite(Number(c));
+        var ht = t !== null && t !== undefined && isFinite(Number(t));
+        if (hc && ht) {
+          if (state.settings.termFormula === "1_1") return (Number(c) + Number(t)) / 2;
+          return (Number(c) + 2 * Number(t)) / 3;
+        }
+        if (ht) return Number(t);
+        if (hc) return Number(c);
+        return null;
+      }
+
+      function calcSubScore(g, period) {
+        if (!g) return null;
+        if (period === "c1") return isFinite(g.c1) && g.c1 !== null ? Number(g.c1) : null;
+        if (period === "t1") return isFinite(g.t1) && g.t1 !== null ? Number(g.t1) : null;
+        if (period === "c2") return isFinite(g.c2) && g.c2 !== null ? Number(g.c2) : null;
+        if (period === "t2") return isFinite(g.t2) && g.t2 !== null ? Number(g.t2) : null;
+        if (period === "term1") return calcTermTotal(g.c1, g.t1);
+        if (period === "term2") return calcTermTotal(g.c2, g.t2);
+        var k1 = calcTermTotal(g.c1, g.t1);
+        var k2 = calcTermTotal(g.c2, g.t2);
+        if (k1 !== null && k2 !== null) return (k1 + k2 * 2) / 3;
+        if (k2 !== null) return k2;
+        return k1;
+      }
+
+      function calcStudentWeighted(st, cls, period) {
+        var subs = getSubjects(cls);
+        var sum = 0, wSum = 0;
+        subs.forEach(function (s) {
+          var v = calcSubScore(st.grades && st.grades[s.id], period || "annual");
+          var w = getWeight(cls, s);
+          if (v !== null && w > 0) { sum += v * w; wSum += w; }
+        });
+        return { sum: sum, wSum: wSum, avg: wSum > 0 ? sum / wSum : null };
+      }
+
+      function getMScore(cls, subId, stId, mk) {
+        var v = cls && cls.monthlyExams && cls.monthlyExams[subId] && cls.monthlyExams[subId][stId] && cls.monthlyExams[subId][stId][mk];
+        return (v !== null && v !== undefined && v !== "" && isFinite(Number(v))) ? Number(v) : null;
+      }
+      function setMScore(cls, subId, stId, mk, val) {
+        if (!cls.monthlyExams) cls.monthlyExams = {};
+        if (!cls.monthlyExams[subId]) cls.monthlyExams[subId] = {};
+        if (!cls.monthlyExams[subId][stId]) cls.monthlyExams[subId][stId] = {};
+        cls.monthlyExams[subId][stId][mk] = val;
+      }
+      function calcStudentMonthlyStats(cls, subId, stId) {
+        var vals = [];
+        MONTHS.forEach(function (m) {
+          var v = getMScore(cls, subId, stId, m.key);
+          if (v !== null) vals.push(v);
+        });
+        if (!vals.length) return { avg: null, min: null, max: null, delta: null };
+        var avg = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+        return {
+          avg: avg,
+          min: Math.min.apply(null, vals),
+          max: Math.max.apply(null, vals),
+          delta: vals.length >= 2 ? vals[vals.length - 1] - vals[0] : null
+        };
+      }
+      function calcStudentMonthlyAllAvg(cls, stId) {
+        var subs = getSubjects(cls), sum = 0, wSum = 0;
+        subs.forEach(function (s) {
+          var st = calcStudentMonthlyStats(cls, s.id, stId);
+          var w = getWeight(cls, s);
+          if (st.avg !== null && w > 0) { sum += st.avg * w; wSum += w; }
+        });
+        return wSum > 0 ? sum / wSum : null;
+      }
+      function calcClassMonthAvg(cls, subId, mk) {
+        var vals = [];
+        cls.students.forEach(function (st) {
+          var v = getMScore(cls, subId, st.id, mk);
+          if (v !== null) vals.push(v);
+        });
+        return vals.length ? vals.reduce(function (a, b) { return a + b; }, 0) / vals.length : null;
+      }
+      function calcClassAllSubsMonthAvg(cls, mk) {
+        var subs = getSubjects(cls), vals = [];
+        cls.students.forEach(function (st) {
+          var sum = 0, wSum = 0;
+          subs.forEach(function (s) {
+            var v = getMScore(cls, s.id, st.id, mk);
+            var w = getWeight(cls, s);
+            if (v !== null && w > 0) { sum += v * w; wSum += w; }
+          });
+          if (wSum > 0) vals.push(sum / wSum);
+        });
+        return vals.length ? vals.reduce(function (a, b) { return a + b; }, 0) / vals.length : null;
+      }
+
+      function calcQuizPct(total, c, w, penalty) {
+        if (!total || total <= 0) return 0;
+        if (!penalty || penalty <= 0) return (c / total) * 100;
+        return ((c * penalty - w) / (total * penalty)) * 100;
+      }
+      function meanStd(arr) {
+        var v = arr.filter(function (x) { return x !== null && isFinite(x); });
+        if (!v.length) return { mean: 0, std: 0, count: 0 };
+        var mean = v.reduce(function (a, b) { return a + b; }, 0) / v.length;
+        var std = Math.sqrt(v.reduce(function (a, b) { return a + Math.pow(b - mean, 2); }, 0) / v.length);
+        return { mean: mean, std: std, count: v.length };
+      }
+      function computeRanks(items, key) {
+        var valid = items.filter(function (x) { return x[key] !== null && isFinite(x[key]); })
+          .sort(function (a, b) { return b[key] - a[key]; });
+        var ranks = {}, prev = null, pr = 0;
+        valid.forEach(function (it, i) {
+          var r = Number(it[key].toFixed(4));
+          if (prev !== null && r === prev) ranks[it.id] = pr;
+          else { pr = i + 1; ranks[it.id] = pr; prev = r; }
+        });
+        return ranks;
+      }
+      function trendBadge(delta) {
+        if (delta === null || delta === undefined || isNaN(delta)) return '<span class="badge badge-muted">—</span>';
+        if (delta > 0.05) return '<span class="badge badge-emerald">+' + fmt(delta, 2) + ' صعودی</span>';
+        if (delta < -0.05) return '<span class="badge badge-rose">' + fmt(delta, 2) + ' افت</span>';
+        return '<span class="badge badge-muted">ثابت</span>';
+      }
+
+      /* ========================
+         ۷. نمودارهای خالص SVG
+      ======================== */
+      function svgBarChart(data, maxVal, unit) {
+        if (!data || !data.length) return '<div style="text-align:center;color:#64748b;padding:24px">داده‌ای برای نمایش وجود ندارد.</div>';
+        var W = 620, H = 230, pL = 36, pR = 14, pT = 22, pB = 46;
+        var iW = W - pL - pR, iH = H - pT - pB;
+        var maxV = Math.max(maxVal || 20, 1);
+        var step = iW / data.length;
+        var bw = Math.min(42, step * 0.62);
+        var grid = "";
+        for (var i = 0; i <= 4; i++) {
+          var val = (maxV / 4) * i;
+          var y = pT + iH - (val / maxV) * iH;
+          grid += '<line x1="' + pL + '" y1="' + y + '" x2="' + (W - pR) + '" y2="' + y + '" stroke="#e2e8f0" stroke-dasharray="4 4"/>';
+          grid += '<text x="' + (pL - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748b">' + fmt(val, 0) + '</text>';
+        }
+        var bars = "";
+        data.forEach(function (d, idx) {
+          var v = clamp(d.value || 0, 0, maxV);
+          var h = (v / maxV) * iH;
+          var x = pL + idx * step + (step - bw) / 2;
+          var y = pT + iH - h;
+          var col = d.color || (v >= maxV * 0.85 ? "#059669" : v >= maxV * 0.7 ? "#3730a3" : v >= maxV * 0.5 ? "#d97706" : "#e11d48");
+          var lbl = d.label.length > 10 ? d.label.slice(0, 9) + "…" : d.label;
+          bars += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="6" fill="' + col + '"/>';
+          bars += '<text x="' + (x + bw / 2) + '" y="' + Math.max(12, y - 4) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">' + fmt(v, 1) + (unit || "") + '</text>';
+          bars += '<text x="' + (x + bw / 2) + '" y="' + (pT + iH + 16) + '" text-anchor="middle" font-size="10" fill="#475569">' + escapeHtml(lbl) + '</text>';
+        });
+        return '<div class="chart-box"><svg viewBox="0 0 ' + W + ' ' + H + '">' + grid + bars + '</svg></div>';
+      }
+
+      function svgLineChart(labels, series, minVal, maxVal) {
+        if (!labels.length || !series.length) return '<div style="text-align:center;color:#64748b;padding:24px">داده‌ای برای نمایش وجود ندارد.</div>';
+        var W = 640, H = 220, pL = 36, pR = 16, pT = 20, pB = 34;
+        var iW = W - pL - pR, iH = H - pT - pB;
+        var lo = minVal !== undefined ? minVal : 0;
+        var hi = maxVal !== undefined ? maxVal : 20;
+        var span = Math.max(1, hi - lo);
+        function xOf(i) { return pL + (labels.length === 1 ? iW / 2 : (iW / (labels.length - 1)) * i); }
+        function yOf(v) { return pT + iH - ((clamp(v, lo, hi) - lo) / span) * iH; }
+
+        var grid = "";
+        for (var i = 0; i <= 4; i++) {
+          var val = lo + (span / 4) * i, y = yOf(val);
+          grid += '<line x1="' + pL + '" y1="' + y + '" x2="' + (W - pR) + '" y2="' + y + '" stroke="#e2e8f0" stroke-dasharray="4 4"/>';
+          grid += '<text x="' + (pL - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748b">' + fmt(val, 0) + '</text>';
+        }
+        labels.forEach(function (l, i) {
+          grid += '<text x="' + xOf(i) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="10" fill="#475569">' + escapeHtml(l) + '</text>';
+        });
+        var body = "";
+        var legend = "";
+        series.forEach(function (s) {
+          legend += '<span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;margin-left:12px"><span style="width:10px;height:10px;border-radius:3px;background:' + s.color + '"></span>' + escapeHtml(s.name) + '</span>';
+          var pts = [];
+          s.values.forEach(function (v, i) {
+            if (v !== null && v !== undefined && isFinite(v)) pts.push({ x: xOf(i), y: yOf(v) });
+          });
+          if (!pts.length) return;
+          var d = pts.map(function (p, i) { return (i === 0 ? "M " : "L ") + p.x + " " + p.y; }).join(" ");
+          if (s.area && pts.length > 1) {
+            body += '<path d="' + d + ' L ' + pts[pts.length - 1].x + ' ' + (pT + iH) + ' L ' + pts[0].x + ' ' + (pT + iH) + ' Z" fill="' + s.color + '" opacity="0.1"/>';
+          }
+          body += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="2.5" stroke-linecap="round"/>';
+          pts.forEach(function (p) {
+            body += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="#fff" stroke="' + s.color + '" stroke-width="2.2"/>';
+          });
+        });
+        return '<div style="margin-bottom:6px">' + legend + '</div><div class="chart-box"><svg viewBox="0 0 ' + W + ' ' + H + '">' + grid + body + '</svg></div>';
+      }
+
+      function svgDonut(items) {
+        var total = items.reduce(function (a, b) { return a + (b.value || 0); }, 0);
+        if (!total) return '<div style="text-align:center;color:#64748b;padding:24px">داده‌ای برای نمایش وجود ندارد.</div>';
+        var r = 64, sw = 22, circ = 2 * Math.PI * r, off = 0, segs = "";
+        items.forEach(function (it) {
+          if (!it.value) return;
+          var dash = (it.value / total) * circ;
+          segs += '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="' + it.color + '" stroke-width="' + sw + '" stroke-dasharray="' + dash + ' ' + (circ - dash) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 90 90)"/>';
+          off += dash;
+        });
+        var leg = items.map(function (it) {
+          return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0"><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:' + it.color + '"></span>' + escapeHtml(it.label) + '</span><b>' + fmt(it.value, 0) + ' نفر</b></div>';
+        }).join("");
+        return '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center"><svg viewBox="0 0 180 180" style="width:165px;flex-shrink:0"><circle cx="90" cy="90" r="' + r + '" fill="none" stroke="#f1f5f9" stroke-width="' + sw + '"/>' + segs + '<text x="90" y="88" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">' + fmt(total, 0) + '</text><text x="90" y="106" text-anchor="middle" font-size="10.5" fill="#64748b">دانش‌آموز</text></svg><div style="flex:1;min-width:140px">' + leg + '</div></div>';
+      }
+
+      /* ========================
+         ۸. کروم و حالت خالی مشترک
+      ======================== */
+      function emptyClassState(root) {
+        root.innerHTML =
+          '<div class="empty-state">' +
+            '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#94a3b8" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>' +
+            '<h3>هنوز کلاسی تعریف نشده است</h3>' +
+            '<p>برای شروع کار با داشبورد، یک کلاس جدید ایجاد کنید یا داده‌های نمونه اولیه را بارگذاری نمایید.</p>' +
+            '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">' +
+              '<button class="btn btn-primary" id="empNewCls">+ ایجاد کلاس جدید</button>' +
+              '<button class="btn btn-outline" id="empLoadSample">بارگذاری داده‌های نمونه</button>' +
+            '</div>' +
+          '</div>';
+        document.getElementById("empNewCls").onclick = openClassModal;
+        document.getElementById("empLoadSample").onclick = function () {
+          state = buildSampleData();
+          saveState();
+          renderAll();
+          toast("داده‌های نمونه بارگذاری شدند.", "success");
+        };
+      }
+
+      function renderChrome() {
+        var sNav = document.getElementById("sidebarNav");
+        var mTabs = document.getElementById("mobileTabs");
+        sNav.innerHTML = NAV_ITEMS.map(function (it) {
+          return '<button class="nav-btn ' + (ui.page === it.id ? "active" : "") + '" data-page="' + it.id + '">' + it.icon + '<span>' + it.label + '</span></button>';
+        }).join("");
+        mTabs.innerHTML = NAV_ITEMS.map(function (it) {
+          return '<button class="mobile-tab-btn ' + (ui.page === it.id ? "active" : "") + '" data-page="' + it.id + '">' + it.label + '</button>';
+        }).join("");
+
+        document.querySelectorAll("[data-page]").forEach(function (btn) {
+          btn.onclick = function () {
+            ui.page = btn.getAttribute("data-page");
+            document.getElementById("sidebar").classList.remove("open");
+            document.getElementById("mobileOverlay").classList.remove("open");
+            renderAll();
+          };
+        });
+
+        var cur = NAV_ITEMS.find(function (i) { return i.id === ui.page; });
+        document.getElementById("pageTitle").textContent = cur ? cur.title : "مدیریت نمرات";
+
+        var sel = document.getElementById("globalClassSelect");
+        if (!state.classes.length) {
+          sel.innerHTML = '<option value="">بدون کلاس</option>';
+          sel.disabled = true;
+        } else {
+          sel.disabled = false;
+          sel.innerHTML = state.classes.map(function (c) {
+            return '<option value="' + c.id + '" ' + (c.id === state.activeClassId ? "selected" : "") + '>' + escapeHtml(c.name) + ' (' + escapeHtml(c.grade) + ')</option>';
+          }).join("");
+          sel.onchange = function () {
+            state.activeClassId = sel.value;
+            ui.gradeSubjectId = ""; ui.monthlySubjectId = ""; ui.monthlyCompareStudentId = ""; ui.reportStudentId = ""; ui.selectedQuizId = "";
+            saveState(); renderAll();
+          };
+        }
+      }
+
+      document.getElementById("btnMenuToggle").onclick = function () {
+        document.getElementById("sidebar").classList.toggle("open");
+        document.getElementById("mobileOverlay").classList.toggle("open");
+      };
+      document.getElementById("mobileOverlay").onclick = function () {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("mobileOverlay").classList.remove("open");
+      };
+
+      function renderAll() {
+        try {
+          renderChrome();
+          var root = document.getElementById("appContent");
+          if (ui.page === "dashboard") renderDashboard(root);
+          else if (ui.page === "students") renderStudents(root);
+          else if (ui.page === "monthly") renderMonthly(root);
+          else if (ui.page === "quiz") renderQuiz(root);
+          else if (ui.page === "taraz") renderTaraz(root);
+          else if (ui.page === "report") renderReport(root);
+          else if (ui.page === "settings") renderSettings(root);
+        } catch (err) {
+          showFatalError(err && err.message ? err.message : String(err));
+        }
+      }
+
+      /* ========================
+         ۹. تب ۱: داشبورد مدیریتی
+      ======================== */
+      function renderDashboard(root) {
+        var cls = getActiveClass();
+        if (!cls) return emptyClassState(root);
+        var subs = getSubjects(cls);
+        var period = ui.dashPeriod;
+
+        var avgs = cls.students.map(function (st) {
+          var v = period === "monthly" ? calcStudentMonthlyAllAvg(cls, st.id) : calcStudentWeighted(st, cls, period).avg;
+          return { st: st, avg: v };
+        }).filter(function (x) { return x.avg !== null; });
+
+        var vals = avgs.map(function (x) { return x.avg; });
+        var clsAvg = vals.length ? vals.reduce(function (a, b) { return a + b; }, 0) / vals.length : null;
+        var maxAvg = vals.length ? Math.max.apply(null, vals) : null;
+        var passScore = Number(state.settings.passScore) || 10;
+        var passRate = vals.length ? (vals.filter(function (v) { return v >= passScore; }).length / vals.length) * 100 : null;
+        var excRate = vals.length ? (vals.filter(function (v) { return v >= 17; }).length / vals.length) * 100 : null;
+        var attnCount = vals.filter(function (v) { return v < 12; }).length;
+        var mVals = cls.students.map(function (st) { return calcStudentMonthlyAllAvg(cls, st.id); }).filter(function (v) { return v !== null; });
+        var monthlyAvg = mVals.length ? mVals.reduce(function (a, b) { return a + b; }, 0) / mVals.length : null;
+
+        var subBars = subs.map(function (s) {
+          var sv = cls.students.map(function (st) {
+            return period === "monthly" ? calcStudentMonthlyStats(cls, s.id, st.id).avg : calcSubScore(st.grades && st.grades[s.id], period);
+          }).filter(function (v) { return v !== null; });
+          return { label: s.name, value: sv.length ? sv.reduce(function (a, b) { return a + b; }, 0) / sv.length : 0 };
+        });
+
+        var donutData = [
+          { label: "عالی (۱۷ تا ۲۰)", color: "#059669", value: vals.filter(function (v) { return v >= 17; }).length },
+          { label: "خوب (۱۴ تا ۱۶.۹۹)", color: "#3730a3", value: vals.filter(function (v) { return v >= 14 && v < 17; }).length },
+          { label: "متوسط (۱۰ تا ۱۳.۹۹)", color: "#d97706", value: vals.filter(function (v) { return v >= 10 && v < 14; }).length },
+          { label: "نیازمند توجه (<۱۰)", color: "#e11d48", value: vals.filter(function (v) { return v < 10; }).length }
+        ];
+
+        var termCompare = ["c1", "t1", "c2", "t2"].map(function (pk, idx) {
+          var pv = cls.students.map(function (st) { return calcStudentWeighted(st, cls, pk).avg; }).filter(function (v) { return v !== null; });
+          var labels = ["مستمر ۱", "نوبت ۱", "مستمر ۲", "نوبت ۲"];
+          return { label: labels[idx], value: pv.length ? pv.reduce(function (a, b) { return a + b; }, 0) / pv.length : 0, color: idx === 3 ? "#059669" : "#3730a3" };
+        });
+
+        var mCurve = MONTHS.map(function (m) { return calcClassAllSubsMonthAvg(cls, m.key); });
+        var top5 = avgs.slice().sort(function (a, b) { return b.avg - a.avg; }).slice(0, 5);
+        var low5 = avgs.slice().sort(function (a, b) { return a.avg - b.avg; }).slice(0, 5);
+
+        root.innerHTML =
+          '<div class="card" style="padding:12px 16px">' +
+            '<div class="toolbar" style="justify-content:space-between">' +
+              '<div><b>' + escapeHtml(state.settings.schoolName || "مدرسه") + '</b> — ' + escapeHtml(cls.name) + ' (' + escapeHtml(cls.grade) + ')</div>' +
+              '<select class="select" id="dashPeriodSel" style="width:auto">' +
+                '<option value="annual" ' + (period === "annual" ? "selected" : "") + '>معدل سالانه</option>' +
+                '<option value="c1" ' + (period === "c1" ? "selected" : "") + '>مستمر ۱</option>' +
+                '<option value="t1" ' + (period === "t1" ? "selected" : "") + '>نوبت اول</option>' +
+                '<option value="c2" ' + (period === "c2" ? "selected" : "") + '>مستمر ۲</option>' +
+                '<option value="t2" ' + (period === "t2" ? "selected" : "") + '>نوبت دوم</option>' +
+                '<option value="monthly" ' + (period === "monthly" ? "selected" : "") + '>میانگین ماهانه</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="grid grid-kpi" style="margin-bottom:14px">' +
+            '<div class="kpi-card kpi-primary"><div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><div class="kpi-label">تعداد دانش‌آموز</div><div class="kpi-value">' + fmt(cls.students.length, 0) + '</div></div></div>' +
+            '<div class="kpi-card kpi-teal"><div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div><div><div class="kpi-label">میانگین وزنی</div><div class="kpi-value">' + fmt(clsAvg, 2) + '</div></div></div>' +
+            '<div class="kpi-card kpi-emerald"><div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg></div><div><div class="kpi-label">بالاترین معدل</div><div class="kpi-value">' + fmt(maxAvg, 2) + '</div></div></div>' +
+            '<div class="kpi-card kpi-primary"><div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div><div><div class="kpi-label">نرخ قبولی</div><div class="kpi-value">' + (passRate !== null ? fmt(passRate, 1) + "%" : "—") + '</div></div></div>' +
+            '<div class="kpi-card kpi-emerald"><div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div><div><div class="kpi-label">درصد عالی (≥۱۷)</div><div class="kpi-value">' + (excRate !== null ? fmt(excRate, 1) + "%" : "—") + '</div></div></div>' +
+            '<div class="kpi-card kpi-rose"><div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div><div><div class="kpi-label">نیازمند توجه (&lt;۱۲)</div><div class="kpi-value">' + fmt(attnCount, 0) + '</div></div></div>' +
+            '<div class="kpi-card kpi-amber"><div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg></div><div><div class="kpi-label">میانگین ماهانه</div><div class="kpi-value">' + fmt(monthlyAvg, 2) + '</div></div></div>' +
+          '</div>' +
+
+          '<div class="grid grid-2">' +
+            '<div class="card"><div class="card-header"><h3 class="card-title">میانگین نمرات هر درس</h3></div>' + svgBarChart(subBars, 20) + '</div>' +
+            '<div class="card"><div class="card-header"><h3 class="card-title">توزیع سطح نمرات کلاس</h3></div>' + svgDonut(donutData) + '</div>' +
+          '</div>' +
+
+          '<div class="grid grid-2">' +
+            '<div class="card"><div class="card-header"><h3 class="card-title">مقایسه مستمر ۱ تا نوبت دوم</h3></div>' + svgBarChart(termCompare, 20) + '</div>' +
+            '<div class="card"><div class="card-header"><h3 class="card-title">روند آزمون‌های ماهانه (مهر تا خرداد)</h3></div>' + svgLineChart(MONTHS.map(function (m) { return m.label; }), [{ name: "میانگین کل کلاس", color: "#3730a3", area: true, values: mCurve }], 8, 20) + '</div>' +
+          '</div>' +
+
+          '<div class="grid grid-2">' +
+            '<div class="card"><div class="card-header"><h3 class="card-title">۵ نفر برتر کلاس</h3></div>' +
+              (top5.length ? top5.map(function (x, i) { return '<div style="display:flex;justify-content:space-between;padding:7px 10px;border-bottom:1px solid var(--border)"><span><b>' + fmt(i + 1, 0) + '.</b> ' + escapeHtml(x.st.firstName + " " + x.st.lastName) + '</span><span class="badge badge-emerald">' + fmt(x.avg, 2) + '</span></div>'; }).join("") : '<p style="color:#64748b">داده‌ای ثبت نشده است.</p>') +
+            '</div>' +
+            '<div class="card"><div class="card-header"><h3 class="card-title">نیازمند توجه بیشتر</h3></div>' +
+              (low5.length ? low5.map(function (x, i) { return '<div style="display:flex;justify-content:space-between;padding:7px 10px;border-bottom:1px solid var(--border)"><span><b>' + fmt(i + 1, 0) + '.</b> ' + escapeHtml(x.st.firstName + " " + x.st.lastName) + '</span><span class="badge ' + statusOf(x.avg).cls + '">' + fmt(x.avg, 2) + '</span></div>'; }).join("") : '<p style="color:#64748b">داده‌ای ثبت نشده است.</p>') +
+            '</div>' +
+          '</div>';
+
+        document.getElementById("dashPeriodSel").onchange = function (e) { ui.dashPeriod = e.target.value; renderAll(); };
+      }
+
+      /* ========================
+         ۱۰. تب ۲: دانش‌آموزان و نمرات ترم
+      ======================== */
+      function renderStudents(root) {
+        var cls = getActiveClass();
+        var topBar =
+          '<div class="card" style="padding:12px 14px">' +
+            '<div class="toolbar" style="justify-content:space-between">' +
+              '<div class="subtabs">' +
+                '<button class="subtab ' + (ui.studentSubTab === "grades" ? "active" : "") + '" data-stab="grades">ثبت نمرات ترم</button>' +
+                '<button class="subtab ' + (ui.studentSubTab === "list" ? "active" : "") + '" data-stab="list">مدیریت دانش‌آموزان</button>' +
+              '</div>' +
+              '<div class="toolbar">' +
+                '<button class="btn btn-teal btn-sm" id="btnWeights">ضریب / واحد دروس</button>' +
+                '<button class="btn btn-primary btn-sm" id="btnSmartImp">ورود اسامی (اکسل / وورد / PDF)</button>' +
+                '<button class="btn btn-outline btn-sm" id="btnAddCls">+ کلاس جدید</button>' +
+                (cls ? '<button class="btn btn-ghost btn-sm" style="color:var(--rose)" id="btnDelCls">حذف کلاس</button>' : '') +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        if (!cls) {
+          root.innerHTML = topBar + '<div class="empty-state"><h3>کلاسی وجود ندارد</h3><p>برای ثبت دانش‌آموز و نمرات، ابتدا یک کلاس بسازید.</p><button class="btn btn-primary" id="empC2">+ ایجاد کلاس جدید</button></div>';
+          document.getElementById("btnAddCls").onclick = openClassModal;
+          document.getElementById("empC2").onclick = openClassModal;
+          return;
+        }
+
+        var subs = getSubjects(cls);
+        if (!ui.gradeSubjectId && subs.length) ui.gradeSubjectId = subs[0].id;
+        var selSub = subs.find(function (s) { return s.id === ui.gradeSubjectId; }) || subs[0];
+
+        var body = "";
+        if (ui.studentSubTab === "grades") {
+          if (!cls.students.length) {
+            body = '<div class="empty-state"><h3>دانش‌آموزی در این کلاس ثبت نشده است</h3><p>از دکمه «ورود اسامی» یا تب «مدیریت دانش‌آموزان» استفاده کنید.</p></div>';
+          } else if (!selSub) {
+            body = '<div class="empty-state"><h3>درسی برای این کلاس فعال نیست</h3></div>';
+          } else {
+            body =
+              '<div class="card">' +
+                '<div class="card-header">' +
+                  '<div class="toolbar">' +
+                    '<select class="select" id="grSubSel" style="width:auto">' +
+                      subs.map(function (s) { return '<option value="' + s.id + '" ' + (s.id === selSub.id ? "selected" : "") + '>' + escapeHtml(s.name) + ' (ضریب ' + fmt(getWeight(cls, s), 2) + ')</option>'; }).join("") +
+                    '</select>' +
+                    '<button class="btn btn-outline btn-sm" id="btnToggleSMode">' + (ui.studentMode === "single" ? "نمای ماتریس سالانه" : "ثبت سریع تک‌درس") + '</button>' +
+                  '</div>' +
+                  '<button class="btn btn-emerald btn-sm" id="btnExportTermCsv">خروجی CSV / Excel</button>' +
+                '</div>' +
+                '<div class="table-wrap"><table class="data-table">' +
+                  (ui.studentMode === "single"
+                    ? '<thead><tr><th class="sticky-col">دانش‌آموز</th><th>مستمر ۱</th><th>نوبت ۱</th><th>کل نوبت ۱</th><th>مستمر ۲</th><th>نوبت ۲</th><th>کل نوبت ۲</th><th>سالانه</th><th>وضعیت</th></tr></thead><tbody>' +
+                      cls.students.map(function (st) {
+                        var g = (st.grades && st.grades[selSub.id]) || {};
+                        var k1 = calcSubScore(g, "term1"), k2 = calcSubScore(g, "term2"), ann = calcSubScore(g, "annual");
+                        var stat = statusOf(ann);
+                        return '<tr><td class="sticky-col"><b>' + escapeHtml(st.firstName + " " + st.lastName) + '</b></td>' +
+                          '<td><input class="score-inp ' + levelClass(g.c1) + '" data-st="' + st.id + '" data-pk="c1" value="' + (g.c1 != null ? fmt(g.c1, 2) : "") + '" inputmode="decimal"/></td>' +
+                          '<td><input class="score-inp ' + levelClass(g.t1) + '" data-st="' + st.id + '" data-pk="t1" value="' + (g.t1 != null ? fmt(g.t1, 2) : "") + '" inputmode="decimal"/></td>' +
+                          '<td><b>' + fmt(k1, 2) + '</b></td>' +
+                          '<td><input class="score-inp ' + levelClass(g.c2) + '" data-st="' + st.id + '" data-pk="c2" value="' + (g.c2 != null ? fmt(g.c2, 2) : "") + '" inputmode="decimal"/></td>' +
+                          '<td><input class="score-inp ' + levelClass(g.t2) + '" data-st="' + st.id + '" data-pk="t2" value="' + (g.t2 != null ? fmt(g.t2, 2) : "") + '" inputmode="decimal"/></td>' +
+                          '<td><b>' + fmt(k2, 2) + '</b></td>' +
+                          '<td><b style="color:var(--primary)">' + fmt(ann, 2) + '</b></td>' +
+                          '<td><span class="badge ' + stat.cls + '">' + stat.text + '</span></td></tr>';
+                      }).join("") + '</tbody>'
+                    : '<thead><tr><th class="sticky-col">دانش‌آموز</th>' + subs.map(function (s) { return '<th>' + escapeHtml(s.name) + '</th>'; }).join("") + '<th>معدل وزنی</th></tr></thead><tbody>' +
+                      cls.students.map(function (st) {
+                        var w = calcStudentWeighted(st, cls, "annual");
+                        return '<tr><td class="sticky-col"><b>' + escapeHtml(st.firstName + " " + st.lastName) + '</b></td>' +
+                          subs.map(function (s) { return '<td>' + fmt(calcSubScore(st.grades && st.grades[s.id], "annual"), 2) + '</td>'; }).join("") +
+                          '<td><b style="color:var(--primary)">' + fmt(w.avg, 2) + '</b></td></tr>';
+                      }).join("") + '</tbody>') +
+                '</table></div>' +
+              '</div>';
+          }
+        } else {
+          var q = ui.studentSearch.trim().toLowerCase();
+          var list = cls.students.filter(function (s) {
+            return !q || (s.firstName + " " + s.lastName + " " + (s.code || "")).toLowerCase().indexOf(q) >= 0;
+          });
+          body =
+            '<div class="card">' +
+              '<div class="card-header">' +
+                '<input class="input" id="stSearchInp" style="max-width:240px" placeholder="جستجوی نام یا کد..." value="' + escapeHtml(ui.studentSearch) + '"/>' +
+                '<button class="btn btn-primary btn-sm" id="btnAddSt">+ افزودن دانش‌آموز</button>' +
+              '</div>' +
+              '<div class="table-wrap"><table class="data-table">' +
+                '<thead><tr><th>ردیف</th><th class="sticky-col">نام و نام خانوادگی</th><th>نام پدر</th><th>شماره دانش‌آموزی</th><th>معدل وزنی</th><th>عملیات</th></tr></thead>' +
+                '<tbody>' +
+                  (list.length ? list.map(function (st, i) {
+                    return '<tr><td>' + fmt(i + 1, 0) + '</td><td class="sticky-col"><b>' + escapeHtml(st.firstName + " " + st.lastName) + '</b></td>' +
+                      '<td>' + escapeHtml(st.fatherName || "—") + '</td><td>' + escapeHtml(st.code || "—") + '</td>' +
+                      '<td><b>' + fmt(calcStudentWeighted(st, cls, "annual").avg, 2) + '</b></td>' +
+                      '<td><button class="btn btn-ghost btn-sm" data-est="' + st.id + '">ویرایش</button><button class="btn btn-ghost btn-sm" style="color:var(--rose)" data-dst="' + st.id + '">حذف</button></td></tr>';
+                  }).join("") : '<tr><td colspan="6" style="padding:20px;color:#64748b">موردی یافت نشد.</td></tr>') +
+                '</tbody>' +
+              '</table></div>' +
+            '</div>';
+        }
+
+        root.innerHTML = topBar + body;
+        root.querySelectorAll("[data-stab]").forEach(function (b) {
+          b.onclick = function () { ui.studentSubTab = b.getAttribute("data-stab"); renderAll(); };
+        });
+        document.getElementById("btnWeights").onclick = function () { openSubjectWeightsModal(cls); };
+        document.getElementById("btnSmartImp").onclick = function () { openSmartImportModal(cls); };
+        document.getElementById("btnAddCls").onclick = openClassModal;
+        var dc = document.getElementById("btnDelCls");
+        if (dc) dc.onclick = function () {
+          confirmDialog("حذف کلاس", "کلاس «" + cls.name + "» حذف شود؟", function () {
+            state.classes = state.classes.filter(function (c) { return c.id !== cls.id; });
+            state.activeClassId = state.classes[0] ? state.classes[0].id : "";
+            saveState(); renderAll(); toast("کلاس حذف شد.", "success");
+          }, "حذف", true);
+        };
+
+        if (ui.studentSubTab === "grades" && cls.students.length && selSub) {
+          document.getElementById("grSubSel").onchange = function (e) { ui.gradeSubjectId = e.target.value; renderAll(); };
+          document.getElementById("btnToggleSMode").onclick = function () { ui.studentMode = ui.studentMode === "single" ? "matrix" : "single"; renderAll(); };
+          document.getElementById("btnExportTermCsv").onclick = function () {
+            var rows = ["نام و نام خانوادگی,مستمر ۱,نوبت ۱,مستمر ۲,نوبت ۲,سالانه"];
+            cls.students.forEach(function (st) {
+              var g = (st.grades && st.grades[selSub.id]) || {};
+              var ann = calcSubScore(g, "annual");
+              rows.push([st.firstName + " " + st.lastName, g.c1 == null ? "" : g.c1, g.t1 == null ? "" : g.t1, g.c2 == null ? "" : g.c2, g.t2 == null ? "" : g.t2, ann == null ? "" : ann.toFixed(2)].join(","));
+            });
+            downloadFile("grades_" + cls.name + "_" + selSub.name + ".csv", "\uFEFF" + rows.join("\r\n"), "text/csv;charset=utf-8");
+            toast("فایل CSV دانلود شد.", "success");
+          };
+          root.querySelectorAll("[data-st]").forEach(function (inp) {
+            inp.onchange = function () {
+              var st = cls.students.find(function (x) { return x.id === inp.getAttribute("data-st"); });
+              if (!st) return;
+              if (!st.grades) st.grades = {};
+              if (!st.grades[selSub.id]) st.grades[selSub.id] = {};
+              var raw = inp.value.trim();
+              if (raw === "") { st.grades[selSub.id][inp.getAttribute("data-pk")] = null; saveState(); renderAll(); return; }
+              var v = parseNum(raw);
+              if (v === null || v < 0 || v > 20) return toast("نمره باید بین ۰ تا ۲۰ باشد.", "warn");
+              st.grades[selSub.id][inp.getAttribute("data-pk")] = v;
+              saveState(); renderAll();
+            };
+          });
+        } else if (ui.studentSubTab === "list") {
+          var si = document.getElementById("stSearchInp");
+          if (si) si.oninput = function (e) { ui.studentSearch = e.target.value; renderAll(); };
+          var addB = document.getElementById("btnAddSt");
+          if (addB) addB.onclick = function () { openStudentModal(cls, null); };
+          root.querySelectorAll("[data-est]").forEach(function (b) {
+            b.onclick = function () {
+              openStudentModal(cls, cls.students.find(function (x) { return x.id === b.getAttribute("data-est"); }));
+            };
+          });
+          root.querySelectorAll("[data-dst]").forEach(function (b) {
+            b.onclick = function () {
+              var st = cls.students.find(function (x) { return x.id === b.getAttribute("data-dst"); });
+              if (st) confirmDialog("حذف دانش‌آموز", "«" + st.firstName + " " + st.lastName + "» حذف شود؟", function () {
+                cls.students = cls.students.filter(function (x) { return x.id !== st.id; });
+                saveState(); renderAll(); toast("حذف شد.", "success");
+              }, "حذف", true);
+            };
+          });
+        }
+      }
+
+      /* ========================
+         ۱۱. تب ۳: آزمون‌های ماهانه (مهر تا خرداد)
+      ======================== */
+      function renderMonthly(root) {
+        var cls = getActiveClass();
+        if (!cls) return emptyClassState(root);
+        var subs = getSubjects(cls);
+        if (!ui.monthlySubjectId && subs.length) ui.monthlySubjectId = subs[0].id;
+        var selSub = subs.find(function (s) { return s.id === ui.monthlySubjectId; }) || subs[0];
+        if (!selSub) return emptyClassState(root);
+        if (!ui.monthlyCompareStudentId && cls.students.length) ui.monthlyCompareStudentId = cls.students[0].id;
+        if (!ui.monthlyPrintStudentId && cls.students.length) ui.monthlyPrintStudentId = cls.students[0].id;
+
+        var top =
+          '<div class="card no-print" style="padding:12px 14px">' +
+            '<div class="toolbar" style="justify-content:space-between;margin-bottom:10px">' +
+              '<div class="subtabs">' +
+                '<button class="subtab ' + (ui.monthlySubTab === "matrix" ? "active" : "") + '" data-mtab="matrix">ماتریس نمرات</button>' +
+                '<button class="subtab ' + (ui.monthlySubTab === "analytics" ? "active" : "") + '" data-mtab="analytics">تحلیل و نمودارها</button>' +
+                '<button class="subtab ' + (ui.monthlySubTab === "tools" ? "active" : "") + '" data-mtab="tools">همگام‌سازی، اکسل و چاپ</button>' +
+              '</div>' +
+              '<div class="toolbar">' +
+                '<select class="select" id="mSubSel" style="width:auto">' +
+                  subs.map(function (s) { return '<option value="' + s.id + '" ' + (s.id === selSub.id ? "selected" : "") + '>' + escapeHtml(s.name) + '</option>'; }).join("") +
+                '</select>' +
+                '<button class="btn btn-primary btn-sm" id="btnMSmartImp">ورود اسامی (اکسل/وورد/PDF)</button>' +
+                (ui.monthlySubTab === "matrix" ? '<button class="btn btn-outline btn-sm" id="btnMQuick">' + (ui.monthlyQuickMode ? "ماتریس ۹ ماهه" : "ثبت سریع یک ماه") + '</button>' : '') +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        var body = "";
+        if (!cls.students.length) {
+          body = '<div class="empty-state"><h3>دانش‌آموزی در این کلاس نیست</h3><p>ابتدا اسامی دانش‌آموزان را وارد کنید.</p></div>';
+        } else if (ui.monthlySubTab === "matrix") {
+          if (ui.monthlyQuickMode) {
+            var mk = ui.monthlyQuickMonth;
+            var note = (cls.monthlyNotes && cls.monthlyNotes[selSub.id] && cls.monthlyNotes[selSub.id][mk]) || "";
+            body =
+              '<div class="card">' +
+                '<div class="card-header">' +
+                  '<select class="select" id="mQMonth" style="width:auto">' + MONTHS.map(function (m) { return '<option value="' + m.key + '" ' + (m.key === mk ? "selected" : "") + '>' + m.label + '</option>'; }).join("") + '</select>' +
+                  '<input class="input" id="mQNote" style="max-width:260px" placeholder="موضوع آزمون (مثلاً فصل ۱ و ۲)" value="' + escapeHtml(note) + '"/>' +
+                '</div>' +
+                '<div class="table-wrap"><table class="data-table" style="min-width:380px"><thead><tr><th class="sticky-col">دانش‌آموز</th><th>نمره</th><th>وضعیت</th></tr></thead><tbody>' +
+                  cls.students.map(function (st) {
+                    var v = getMScore(cls, selSub.id, st.id, mk);
+                    return '<tr><td class="sticky-col"><b>' + escapeHtml(st.firstName + " " + st.lastName) + '</b></td>' +
+                      '<td><input class="score-inp ' + levelClass(v) + '" data-mst="' + st.id + '" data-mkey="' + mk + '" value="' + (v !== null ? fmt(v, 2) : "") + '" inputmode="decimal"/></td>' +
+                      '<td><span class="badge ' + statusOf(v).cls + '">' + statusOf(v).text + '</span></td></tr>';
+                  }).join("") +
+                '</tbody></table></div>' +
+              '</div>';
+          } else {
+            body =
+              '<div class="card"><div class="table-wrap"><table class="data-table">' +
+                '<thead><tr><th class="sticky-col">دانش‌آموز</th>' + MONTHS.map(function (m) { return '<th>' + m.label + '</th>'; }).join("") + '<th>میانگین</th><th>بیشینه/کمینه</th><th>روند</th></tr></thead>' +
+                '<tbody>' +
+                  cls.students.map(function (st) {
+                    var stats = calcStudentMonthlyStats(cls, selSub.id, st.id);
+                    return '<tr><td class="sticky-col"><b>' + escapeHtml(st.firstName + " " + st.lastName) + '</b></td>' +
+                      MONTHS.map(function (m) {
+                        var v = getMScore(cls, selSub.id, st.id, m.key);
+                        return '<td><input class="score-inp ' + levelClass(v) + '" data-mst="' + st.id + '" data-mkey="' + m.key + '" value="' + (v !== null ? fmt(v, 2) : "") + '" inputmode="decimal"/></td>';
+                      }).join("") +
+                      '<td><b>' + fmt(stats.avg, 2) + '</b></td><td>' + fmt(stats.max, 1) + ' / ' + fmt(stats.min, 1) + '</td><td>' + trendBadge(stats.delta) + '</td></tr>';
+                  }).join("") +
+                '</tbody>' +
+                '<tfoot><tr><td class="sticky-col">میانگین کلاس</td>' + MONTHS.map(function (m) { return '<td>' + fmt(calcClassMonthAvg(cls, selSub.id, m.key), 2) + '</td>'; }).join("") + '<td colspan="3">—</td></tr></tfoot>' +
+              '</table></div></div>';
+          }
+        } else if (ui.monthlySubTab === "analytics") {
+          var mAvgs = MONTHS.map(function (m) { return { label: m.label, value: calcClassMonthAvg(cls, selSub.id, m.key) }; });
+          var validM = mAvgs.filter(function (x) { return x.value !== null; });
+          var bestM = validM.length ? validM.slice().sort(function (a, b) { return b.value - a.value; })[0] : null;
+          var worstM = validM.length ? validM.slice().sort(function (a, b) { return a.value - b.value; })[0] : null;
+          var trends = cls.students.map(function (st) { return { st: st, s: calcStudentMonthlyStats(cls, selSub.id, st.id) }; });
+          var prog = trends.filter(function (x) { return x.s.delta !== null; }).sort(function (a, b) { return b.s.delta - a.s.delta; });
+          var cmp = cls.students.find(function (s) { return s.id === ui.monthlyCompareStudentId; });
+          var series = [{ name: "میانگین کلاس", color: "#3730a3", area: true, values: mAvgs.map(function (x) { return x.value; }) }];
+          if (cmp) series.push({ name: cmp.firstName + " " + cmp.lastName, color: "#059669", area: false, values: MONTHS.map(function (m) { return getMScore(cls, selSub.id, cmp.id, m.key); }) });
+
+          body =
+            '<div class="grid grid-kpi" style="margin-bottom:14px">' +
+              '<div class="kpi-card kpi-emerald"><div><div class="kpi-label">بهترین ماه</div><div class="kpi-value">' + (bestM ? bestM.label : "—") + '</div><div class="kpi-sub">' + fmt(bestM && bestM.value, 2) + '</div></div></div>' +
+              '<div class="kpi-card kpi-amber"><div><div class="kpi-label">چالش‌برانگیزترین ماه</div><div class="kpi-value">' + (worstM ? worstM.label : "—") + '</div><div class="kpi-sub">' + fmt(worstM && worstM.value, 2) + '</div></div></div>' +
+              '<div class="kpi-card kpi-teal"><div><div class="kpi-label">بیشترین پیشرفت</div><div class="kpi-value" style="font-size:15px">' + (prog[0] ? escapeHtml(prog[0].st.firstName + " " + prog[0].st.lastName) : "—") + '</div><div class="kpi-sub">' + (prog[0] ? "+" + fmt(prog[0].s.delta, 2) : "—") + '</div></div></div>' +
+              '<div class="kpi-card kpi-rose"><div><div class="kpi-label">بیشترین افت</div><div class="kpi-value" style="font-size:15px">' + (prog.length ? escapeHtml(prog[prog.length - 1].st.firstName + " " + prog[prog.length - 1].st.lastName) : "—") + '</div><div class="kpi-sub">' + (prog.length ? fmt(prog[prog.length - 1].s.delta, 2) : "—") + '</div></div></div>' +
+            '</div>' +
+            '<div class="grid grid-2">' +
+              '<div class="card"><div class="card-header"><h3 class="card-title">روند خطی ماهانه</h3><select class="select" id="mCmpSel" style="width:auto">' + cls.students.map(function (s) { return '<option value="' + s.id + '" ' + (s.id === ui.monthlyCompareStudentId ? "selected" : "") + '>' + escapeHtml(s.firstName + " " + s.lastName) + '</option>'; }).join("") + '</select></div>' + svgLineChart(MONTHS.map(function (m) { return m.label; }), series, 6, 20) + '</div>' +
+              '<div class="card"><div class="card-header"><h3 class="card-title">مقایسه ستونی ماه‌ها</h3></div>' + svgBarChart(mAvgs.map(function (x) { return { label: x.label, value: x.value || 0 }; }), 20) + '</div>' +
+            '</div>' +
+            '<div class="card"><div class="card-header"><h3 class="card-title">۵ دانش‌آموز دارای بیشترین پیشرفت</h3></div>' +
+              prog.slice(0, 5).map(function (x) { return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)"><b>' + escapeHtml(x.st.firstName + " " + x.st.lastName) + '</b><span>' + trendBadge(x.s.delta) + '</span></div>'; }).join("") +
+            '</div>';
+        } else {
+          body =
+            '<div class="grid grid-3 no-print">' +
+              '<div class="card"><h3 class="card-title">همگام‌سازی به نمرات مستمر</h3><p style="font-size:12px;color:#475569">مهر/آبان/آذر ← مستمر ۱ • بهمن/اسفند/فروردین/اردیبهشت ← مستمر ۲</p><button class="btn btn-primary btn-sm" id="btnSyncM">انتقال به مستمر</button></div>' +
+              '<div class="card"><h3 class="card-title">اکسل / CSV ماهانه</h3><div class="toolbar"><button class="btn btn-emerald btn-sm" id="btnExpM">خروجی CSV</button><button class="btn btn-outline btn-sm" id="btnPasteM">چسباندن از اکسل</button></div></div>' +
+              '<div class="card"><h3 class="card-title">چاپ گزارش A4</h3><div class="toolbar"><button class="btn btn-teal btn-sm" id="btnPrtMCls">چاپ لیست کلاس</button></div></div>' +
+            '</div>' +
+            '<div id="monthlyPrintArea"></div>';
+        }
+
+        root.innerHTML = top + body;
+        root.querySelectorAll("[data-mtab]").forEach(function (b) { b.onclick = function () { ui.monthlySubTab = b.getAttribute("data-mtab"); renderAll(); }; });
+        document.getElementById("mSubSel").onchange = function (e) { ui.monthlySubjectId = e.target.value; renderAll(); };
+        document.getElementById("btnMSmartImp").onclick = function () { openSmartImportModal(cls); };
+        var bq = document.getElementById("btnMQuick"); if (bq) bq.onclick = function () { ui.monthlyQuickMode = !ui.monthlyQuickMode; renderAll(); };
+
+        if (ui.monthlySubTab === "matrix" && cls.students.length) {
+          var qm = document.getElementById("mQMonth"); if (qm) qm.onchange = function (e) { ui.monthlyQuickMonth = e.target.value; renderAll(); };
+          var qn = document.getElementById("mQNote"); if (qn) qn.onchange = function (e) {
+            if (!cls.monthlyNotes[selSub.id]) cls.monthlyNotes[selSub.id] = {};
+            cls.monthlyNotes[selSub.id][ui.monthlyQuickMonth] = e.target.value.trim(); saveState(); toast("موضوع ذخیره شد.", "success");
+          };
+          root.querySelectorAll("[data-mst]").forEach(function (inp) {
+            inp.onchange = function () {
+              var raw = inp.value.trim();
+              if (raw === "") { setMScore(cls, selSub.id, inp.getAttribute("data-mst"), inp.getAttribute("data-mkey"), null); saveState(); renderAll(); return; }
+              var v = parseNum(raw);
+              if (v === null || v < 0 || v > 20) return toast("نمره باید بین ۰ تا ۲۰ باشد.", "warn");
+              setMScore(cls, selSub.id, inp.getAttribute("data-mst"), inp.getAttribute("data-mkey"), v); saveState(); renderAll();
+            };
+          });
+        } else if (ui.monthlySubTab === "analytics" && cls.students.length) {
+          var cs = document.getElementById("mCmpSel"); if (cs) cs.onchange = function (e) { ui.monthlyCompareStudentId = e.target.value; renderAll(); };
+        } else if (ui.monthlySubTab === "tools" && cls.students.length) {
+          document.getElementById("btnSyncM").onclick = function () {
+            confirmDialog("همگام‌سازی به نمرات مستمر", "میانگین ماه‌های اول به مستمر ۱ و ماه‌های دوم به مستمر ۲ منتقل شود؟", function () {
+              cls.students.forEach(function (st) {
+                var a1 = ["mehr", "aban", "azar"].map(function (k) { return getMScore(cls, selSub.id, st.id, k); }).filter(function (v) { return v !== null; });
+                var a2 = ["bahman", "esfand", "farvardin", "ordibehesht"].map(function (k) { return getMScore(cls, selSub.id, st.id, k); }).filter(function (v) { return v !== null; });
+                if (!st.grades) st.grades = {};
+                if (!st.grades[selSub.id]) st.grades[selSub.id] = {};
+                if (a1.length) st.grades[selSub.id].c1 = Number((a1.reduce(function (a, b) { return a + b; }, 0) / a1.length).toFixed(2));
+                if (a2.length) st.grades[selSub.id].c2 = Number((a2.reduce(function (a, b) { return a + b; }, 0) / a2.length).toFixed(2));
+              });
+              saveState(); toast("همگام‌سازی انجام شد.", "success");
+            }, "بله، منتقل شود");
+          };
+          document.getElementById("btnExpM").onclick = function () {
+            var rows = [["نام دانش‌آموز"].concat(MONTHS.map(function (m) { return m.label; })).concat(["میانگین"]).join(",")];
+            cls.students.forEach(function (st) {
+              var s = calcStudentMonthlyStats(cls, selSub.id, st.id);
+              rows.push([st.firstName + " " + st.lastName].concat(MONTHS.map(function (m) { var v = getMScore(cls, selSub.id, st.id, m.key); return v === null ? "" : v; })).concat([s.avg === null ? "" : s.avg.toFixed(2)]).join(","));
+            });
+            downloadFile("monthly_" + cls.name + "_" + selSub.name + ".csv", "\uFEFF" + rows.join("\r\n"), "text/csv;charset=utf-8");
+            toast("فایل CSV دانلود شد.", "success");
+          };
+          document.getElementById("btnPasteM").onclick = function () {
+            openModal({
+              title: "چسباندن نمرات ماهانه از اکسل",
+              bodyHtml: '<textarea class="textarea" id="pasteMArea" rows="6" placeholder="هر خط: نام دانش‌آموز [Tab] مهر [Tab] آبان ..."></textarea>',
+              footHtml: '<button class="btn btn-outline" id="pmNo">انصراف</button><button class="btn btn-primary" id="pmOk">ثبت</button>'
+            });
+            document.getElementById("pmNo").onclick = closeModal;
+            document.getElementById("pmOk").onclick = function () {
+              var lines = document.getElementById("pasteMArea").value.split(/\r?\n/).filter(Boolean);
+              lines.forEach(function (ln) {
+                var cols = ln.split(/\t|,/);
+                var name = (cols[0] || "").trim();
+                var st = cls.students.find(function (x) { return (x.firstName + " " + x.lastName).indexOf(name) >= 0; });
+                if (!st) return;
+                MONTHS.forEach(function (m, i) {
+                  var v = parseNum(cols[i + 1]);
+                  if (v !== null && v >= 0 && v <= 20) setMScore(cls, selSub.id, st.id, m.key, v);
+                });
+              });
+              saveState(); closeModal(); renderAll(); toast("نمرات ماهانه وارد شدند.", "success");
+            };
+          };
+          document.getElementById("btnPrtMCls").onclick = function () {
+            document.getElementById("monthlyPrintArea").innerHTML =
+              '<div class="report-sheet"><div class="report-header"><div><b>' + escapeHtml(state.settings.schoolName || "مدرسه") + '</b><br/>گزارش آزمون‌های ماهانه ' + escapeHtml(selSub.name) + '</div><div>کلاس: <b>' + escapeHtml(cls.name) + '</b></div></div>' +
+              '<table class="report-table"><thead><tr><th>دانش‌آموز</th>' + MONTHS.map(function (m) { return '<th>' + m.label + '</th>'; }).join("") + '<th>میانگین</th></tr></thead><tbody>' +
+              cls.students.map(function (st) {
+                var s = calcStudentMonthlyStats(cls, selSub.id, st.id);
+                return '<tr><td style="text-align:right"><b>' + escapeHtml(st.firstName + " " + st.lastName) + '</b></td>' + MONTHS.map(function (m) { return '<td>' + fmt(getMScore(cls, selSub.id, st.id, m.key), 1) + '</td>'; }).join("") + '<td><b>' + fmt(s.avg, 2) + '</b></td></tr>';
+              }).join("") + '</tbody></table></div>';
+            setTimeout(function () { window.print(); }, 150);
+          };
+        }
+      }
+
+      /* ========================
+         ۱۲. تب ۴: آزمون‌های تستی کنکور
+      ======================== */
+      function renderQuiz(root) {
+        var cls = getActiveClass();
+        if (!cls) return emptyClassState(root);
+        var list = state.quizzes.filter(function (q) { return q.classId === cls.id; });
+        if (!ui.selectedQuizId && list.length) ui.selectedQuizId = list[0].id;
+        var qz = list.find(function (q) { return q.id === ui.selectedQuizId; });
+
+        var header =
+          '<div class="card no-print" style="padding:12px 14px">' +
+            '<div class="toolbar" style="justify-content:space-between">' +
+              '<div class="toolbar">' +
+                '<select class="select" id="qzSel" style="width:auto;min-width:210px">' +
+                  (list.length ? list.map(function (q) { return '<option value="' + q.id + '" ' + (qz && q.id === qz.id ? "selected" : "") + '>' + escapeHtml(q.name) + ' (' + escapeHtml(q.date || "") + ')</option>'; }).join("") : '<option value="">بدون آزمون ثبت‌شده</option>') +
+                '</select>' +
+                (qz ? '<select class="select" id="qzPen" style="width:auto"><option value="3" ' + (qz.penalty === 3 ? "selected" : "") + '>نمره منفی کنکور (۳ غلط = ۱ صحیح)</option><option value="0" ' + (qz.penalty === 0 ? "selected" : "") + '>بدون نمره منفی</option></select>' : '') +
+              '</div>' +
+              '<div class="toolbar">' +
+                '<button class="btn btn-primary btn-sm" id="btnNewQz">+ آزمون تستی جدید</button>' +
+                (qz ? '<button class="btn btn-outline btn-sm" onclick="window.print()">چاپ نتیجه</button>' : '') +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        if (!qz) {
+          root.innerHTML = header + '<div class="empty-state"><h3>آزمون تستی برای این کلاس ثبت نشده است</h3><button class="btn btn-primary" id="empQz">+ ساخت اولین آزمون تستی</button></div>';
+          document.getElementById("btnNewQz").onclick = function () { createQuiz(cls); };
+          document.getElementById("empQz").onclick = function () { createQuiz(cls); };
+          return;
+        }
+
+        var subBars = qz.subjects.map(function (s) {
+          var sum = 0, cnt = 0;
+          cls.students.forEach(function (st) {
+            var r = (qz.results && qz.results[st.id] && qz.results[st.id][s.id]) || { c: 0, w: 0 };
+            sum += calcQuizPct(s.total, r.c, r.w, qz.penalty); cnt++;
+          });
+          return { label: s.name, value: cnt ? Math.max(0, sum / cnt) : 0 };
+        });
+
+        root.innerHTML = header +
+          '<div class="card">' +
+            '<div class="card-header"><h3 class="card-title">' + escapeHtml(qz.name) + '</h3></div>' +
+            '<div class="table-wrap"><table class="data-table">' +
+              '<thead><tr><th class="sticky-col">دانش‌آموز</th>' + qz.subjects.map(function (s) { return '<th>' + escapeHtml(s.name) + '<div style="font-size:10px">' + fmt(s.total, 0) + ' تست | ضریب ' + fmt(s.coef, 1) + '</div></th>'; }).join("") + '<th>درصد کل وزنی</th></tr></thead>' +
+              '<tbody>' +
+                cls.students.map(function (st) {
+                  var ws = 0, cs = 0;
+                  var tds = qz.subjects.map(function (s) {
+                    var r = (qz.results && qz.results[st.id] && qz.results[st.id][s.id]) || { c: 0, w: 0 };
+                    var blank = Math.max(0, s.total - r.c - r.w);
+                    var pct = calcQuizPct(s.total, r.c, r.w, qz.penalty);
+                    ws += pct * (s.coef || 1); cs += (s.coef || 1);
+                    return '<td>' +
+                      '<div style="display:flex;gap:3px;justify-content:center">' +
+                        '<input class="score-inp lvl-high" style="width:38px" title="صحیح" data-qs="' + st.id + '" data-qd="' + s.id + '" data-qk="c" value="' + fmt(r.c, 0) + '"/>' +
+                        '<input class="score-inp lvl-low" style="width:38px" title="غلط" data-qs="' + st.id + '" data-qd="' + s.id + '" data-qk="w" value="' + fmt(r.w, 0) + '"/>' +
+                      '</div>' +
+                      '<div style="font-size:10px;color:#475569">نزده: ' + fmt(blank, 0) + ' | <b>' + fmt(pct, 1) + '%</b></div></td>';
+                  }).join("");
+                  return '<tr><td class="sticky-col"><b>' + escapeHtml(st.firstName + " " + st.lastName) + '</b></td>' + tds + '<td><b style="color:var(--primary)">' + fmt(cs ? ws / cs : 0, 2) + '%</b></td></tr>';
+                }).join("") +
+              '</tbody>' +
+            '</table></div>' +
+          '</div>' +
+          '<div class="card no-print"><div class="card-header"><h3 class="card-title">میانگین درصد کلاس به تفکیک درس</h3></div>' + svgBarChart(subBars, 100, "%") + '</div>';
+
+        document.getElementById("qzSel").onchange = function (e) { ui.selectedQuizId = e.target.value; renderAll(); };
+        document.getElementById("qzPen").onchange = function (e) { qz.penalty = Number(e.target.value); saveState(); renderAll(); };
+        document.getElementById("btnNewQz").onclick = function () { createQuiz(cls); };
+        root.querySelectorAll("[data-qs]").forEach(function (inp) {
+          inp.onchange = function () {
+            var sid = inp.getAttribute("data-qs"), did = inp.getAttribute("data-qd"), k = inp.getAttribute("data-qk");
+            if (!qz.results) qz.results = {};
+            if (!qz.results[sid]) qz.results[sid] = {};
+            if (!qz.results[sid][did]) qz.results[sid][did] = { c: 0, w: 0 };
+            qz.results[sid][did][k] = Math.max(0, Math.round(parseNum(inp.value) || 0));
+            saveState(); renderAll();
+          };
+        });
+      }
+
+      function createQuiz(cls) {
+        var nq = {
+          id: uid("qz"), classId: cls.id, name: "آزمون تستی جدید", date: "۱۴۰۵/۱۰/۰۴", penalty: 3,
+          subjects: getSubjects(cls).slice(0, 5).map(function (s) { return { id: s.id, name: s.name, total: 20, coef: getWeight(cls, s) }; }),
+          results: {}
+        };
+        state.quizzes.push(nq);
+        ui.selectedQuizId = nq.id;
+        saveState(); renderAll(); toast("آزمون تستی جدید ساخته شد.", "success");
+      }
+
+      /* ========================
+         ۱۳. تب ۵: تراز، رتبه و چاپ
+      ======================== */
+      function renderTaraz(root) {
+        var cls = getActiveClass();
+        if (!cls) return emptyClassState(root);
+        var qList = state.quizzes.filter(function (q) { return q.classId === cls.id; });
+        var src = ui.tarazSource;
+
+        function scoreOf(st) {
+          if (src === "monthly") return calcStudentMonthlyAllAvg(cls, st.id);
+          if (src.indexOf("quiz:") === 0) {
+            var qz = qList.find(function (q) { return "quiz:" + q.id === src; });
+            if (!qz) return null;
+            var s = 0, w = 0;
+            qz.subjects.forEach(function (sub) {
+              var r = (qz.results && qz.results[st.id] && qz.results[st.id][sub.id]) || { c: 0, w: 0 };
+              s += calcQuizPct(sub.total, r.c, r.w, qz.penalty) * (sub.coef || 1); w += (sub.coef || 1);
+            });
+            return w ? s / w : null;
+          }
+          return calcStudentWeighted(st, cls, src).avg;
+        }
+
+        var rawList = cls.students.map(function (st) { return { st: st, raw: scoreOf(st) }; });
+        var stInfo = meanStd(rawList.map(function (x) { return x.raw; }));
+        var rows = rawList.map(function (x) {
+          var z = (x.raw === null || stInfo.std === 0) ? 0 : (x.raw - stInfo.mean) / stInfo.std;
+          var taraz = x.raw === null ? null : (stInfo.std === 0 ? 5000 : 5000 + 1000 * z);
+          return { id: x.st.id, name: x.st.firstName + " " + x.st.lastName, raw: x.raw, z: x.raw === null ? null : z, taraz: taraz };
+        });
+        var ranks = computeRanks(rows, "taraz");
+        var q = ui.tarazSearch.trim().toLowerCase();
+        var shown = rows.filter(function (r) { return !q || r.name.toLowerCase().indexOf(q) >= 0; })
+          .sort(function (a, b) { return (b.taraz === null ? -99999 : b.taraz) - (a.taraz === null ? -99999 : a.taraz); });
+
+        root.innerHTML =
+          '<div class="card no-print">' +
+            '<div class="toolbar" style="justify-content:space-between">' +
+              '<div class="toolbar">' +
+                '<select class="select" id="tzSrc" style="width:auto">' +
+                  '<option value="annual" ' + (src === "annual" ? "selected" : "") + '>معدل سالانه</option>' +
+                  '<option value="c1" ' + (src === "c1" ? "selected" : "") + '>مستمر ۱</option>' +
+                  '<option value="t1" ' + (src === "t1" ? "selected" : "") + '>نوبت اول</option>' +
+                  '<option value="c2" ' + (src === "c2" ? "selected" : "") + '>مستمر ۲</option>' +
+                  '<option value="t2" ' + (src === "t2" ? "selected" : "") + '>نوبت دوم</option>' +
+                  '<option value="monthly" ' + (src === "monthly" ? "selected" : "") + '>میانگین آزمون‌های ماهانه</option>' +
+                  qList.map(function (qz) { return '<option value="quiz:' + qz.id + '" ' + (src === "quiz:" + qz.id ? "selected" : "") + '>تستی: ' + escapeHtml(qz.name) + '</option>'; }).join("") +
+                '</select>' +
+                '<input class="input" id="tzSrch" style="width:180px" placeholder="جستجو..." value="' + escapeHtml(ui.tarazSearch) + '"/>' +
+              '</div>' +
+              '<div class="toolbar">' +
+                '<button class="btn btn-emerald btn-sm" id="btnTzCsv">خروجی CSV</button>' +
+                '<button class="btn btn-primary btn-sm" onclick="window.print()">چاپ رسمی تراز (A4)</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card">' +
+            '<div class="card-header"><h3 class="card-title">لیست رتبه و تراز — ' + escapeHtml(cls.name) + '</h3><span class="badge badge-muted">میانگین (μ): ' + fmt(stInfo.mean, 2) + ' | انحراف معیار (σ): ' + fmt(stInfo.std, 2) + '</span></div>' +
+            '<div class="table-wrap"><table class="data-table">' +
+              '<thead><tr><th>رتبه</th><th class="sticky-col">نام و نام خانوادگی</th><th>نمره / درصد</th><th>نمره استاندارد (Z)</th><th>تراز</th></tr></thead>' +
+              '<tbody>' + shown.map(function (r) {
+                return '<tr><td><b>' + (ranks[r.id] ? fmt(ranks[r.id], 0) : "—") + '</b></td><td class="sticky-col"><b>' + escapeHtml(r.name) + '</b></td><td>' + fmt(r.raw, 2) + '</td><td>' + fmt(r.z, 2) + '</td><td><b style="color:var(--primary)">' + fmt(r.taraz, 0) + '</b></td></tr>';
+              }).join("") + '</tbody>' +
+            '</table></div>' +
+          '</div>' +
+          '<div class="card no-print"><div class="card-header"><h3 class="card-title">نمودار تراز دانش‌آموزان</h3></div>' +
+            svgBarChart(shown.slice(0, 10).map(function (r) { return { label: r.name.split(" ")[1] || r.name, value: r.taraz || 0, color: "#3730a3" }; }), Math.max(7000, Math.max.apply(null, shown.map(function (x) { return x.taraz || 0; }).concat([7000])))) +
+          '</div>';
+
+        document.getElementById("tzSrc").onchange = function (e) { ui.tarazSource = e.target.value; renderAll(); };
+        document.getElementById("tzSrch").oninput = function (e) { ui.tarazSearch = e.target.value; renderAll(); };
+        document.getElementById("btnTzCsv").onclick = function () {
+          var csv = ["رتبه,نام و نام خانوادگی,نمره,Z,تراز"];
+          shown.forEach(function (r) { csv.push([ranks[r.id] || "", r.name, r.raw === null ? "" : r.raw.toFixed(2), r.z === null ? "" : r.z.toFixed(2), r.taraz === null ? "" : Math.round(r.taraz)].join(",")); });
+          downloadFile("taraz_" + cls.name + ".csv", "\uFEFF" + csv.join("\r\n"), "text/csv;charset=utf-8");
+          toast("فایل CSV دانلود شد.", "success");
+        };
+      }
+
+      /* ========================
+         ۱۴. تب ۶: کارنامه رسمی و چاپ
+      ======================== */
+      function renderReport(root) {
+        var cls = getActiveClass();
+        if (!cls) return emptyClassState(root);
+        if (!cls.students.length) {
+          root.innerHTML = '<div class="empty-state"><h3>دانش‌آموزی برای صدور کارنامه وجود ندارد</h3></div>';
+          return;
+        }
+        if (!ui.reportStudentId) ui.reportStudentId = cls.students[0].id;
+        var subs = getSubjects(cls);
+        var list = ui.reportMode === "all" ? cls.students : cls.students.filter(function (s) { return s.id === ui.reportStudentId; });
+        var allAvgs = cls.students.map(function (st) { return { id: st.id, score: calcStudentWeighted(st, cls, "annual").avg }; });
+        var ranks = computeRanks(allAvgs, "score");
+        var stInfo = meanStd(allAvgs.map(function (x) { return x.score; }));
+
+        var sheets = list.map(function (st) {
+          var ws = calcStudentWeighted(st, cls, "annual");
+          var taraz = ws.avg === null ? null : (stInfo.std === 0 ? 5000 : 5000 + 1000 * ((ws.avg - stInfo.mean) / stInfo.std));
+          var mCurve = MONTHS.map(function (m) {
+            var s = 0, w = 0;
+            subs.forEach(function (sub) {
+              var v = getMScore(cls, sub.id, st.id, m.key);
+              var wt = getWeight(cls, sub);
+              if (v !== null && wt > 0) { s += v * wt; w += wt; }
+            });
+            return w > 0 ? s / w : null;
+          });
+          return '<div class="report-sheet">' +
+            '<div class="report-header">' +
+              '<div><div style="font-size:11px;color:#475569">' + escapeHtml(state.settings.district || "") + '</div><div style="font-size:16px;font-weight:800">' + escapeHtml(state.settings.schoolName || "آموزشگاه") + '</div></div>' +
+              '<div style="text-align:center"><div style="font-size:15px;font-weight:800;color:#1e1b4b">کارنامه رسمی تحصیلی</div><div style="font-size:11.5px">سال تحصیلی ' + escapeHtml(state.settings.year || "") + '</div></div>' +
+              '<div style="font-size:11px;text-align:left">پایه: <b>' + escapeHtml(cls.grade) + '</b><br/>کلاس: <b>' + escapeHtml(cls.name) + '</b></div>' +
+            '</div>' +
+            '<div class="report-meta">' +
+              '<div>نام و نام خانوادگی: <b>' + escapeHtml(st.firstName + " " + st.lastName) + '</b></div>' +
+              '<div>نام پدر: <b>' + escapeHtml(st.fatherName || "—") + '</b></div>' +
+              '<div>کد دانش‌آموزی: <b>' + escapeHtml(st.code || "—") + '</b></div>' +
+              '<div>وضعیت: <b>' + statusOf(ws.avg).text + '</b></div>' +
+            '</div>' +
+            '<table class="report-table">' +
+              '<thead><tr><th>ردیف</th><th style="text-align:right">نام درس</th><th>ضریب/واحد</th><th>مستمر ۱</th><th>نوبت ۱</th><th>کل نوبت ۱</th><th>مستمر ۲</th><th>نوبت ۲</th><th>کل نوبت ۲</th><th>سالانه</th><th>نمره × ضریب</th><th>وضعیت</th></tr></thead>' +
+              '<tbody>' +
+                subs.map(function (s, i) {
+                  var g = (st.grades && st.grades[s.id]) || {};
+                  var wt = getWeight(cls, s);
+                  var k1 = calcSubScore(g, "term1"), k2 = calcSubScore(g, "term2"), ann = calcSubScore(g, "annual");
+                  var prod = (ann !== null && wt > 0) ? ann * wt : null;
+                  return '<tr><td>' + fmt(i + 1, 0) + '</td><td style="text-align:right"><b>' + escapeHtml(s.name) + '</b></td><td>' + fmt(wt, 2) + '</td>' +
+                    '<td>' + fmt(g.c1, 2) + '</td><td>' + fmt(g.t1, 2) + '</td><td><b>' + fmt(k1, 2) + '</b></td>' +
+                    '<td>' + fmt(g.c2, 2) + '</td><td>' + fmt(g.t2, 2) + '</td><td><b>' + fmt(k2, 2) + '</b></td>' +
+                    '<td><b>' + fmt(ann, 2) + '</b></td><td><b>' + fmt(prod, 2) + '</b></td><td>' + statusOf(ann).text + '</td></tr>';
+                }).join("") +
+              '</tbody>' +
+              '<tfoot><tr style="background:#f1f5f9;font-weight:800"><td colspan="2" style="text-align:right">جمع کل</td><td>' + fmt(ws.wSum, 2) + '</td><td colspan="7" style="text-align:left">جمع نمرات وزنی</td><td>' + fmt(ws.sum, 2) + '</td><td>معدل: ' + fmt(ws.avg, 2) + '</td></tr></tfoot>' +
+            '</table>' +
+            '<div class="report-summary">' +
+              '<div class="report-sum-box"><div class="lbl">معدل وزنی</div><div class="val">' + fmt(ws.avg, 2) + '</div></div>' +
+              '<div class="report-sum-box"><div class="lbl">رتبه در کلاس</div><div class="val">' + (ranks[st.id] ? fmt(ranks[st.id], 0) : "—") + ' از ' + fmt(cls.students.length, 0) + '</div></div>' +
+              '<div class="report-sum-box"><div class="lbl">تراز استاندارد</div><div class="val">' + fmt(taraz, 0) + '</div></div>' +
+              '<div class="report-sum-box"><div class="lbl">جمع ضرایب</div><div class="val">' + fmt(ws.wSum, 2) + '</div></div>' +
+            '</div>' +
+            (ui.reportShowMonthly ? '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin-bottom:8px"><div style="font-size:11.5px;font-weight:800;margin-bottom:4px">روند آزمون‌های ماهانه (مهر تا خرداد)</div>' + svgLineChart(MONTHS.map(function (m) { return m.label; }), [{ name: "معدل ماهانه", color: "#059669", area: true, values: mCurve }], 8, 20) + '</div>' : '') +
+            '<div class="report-sigs"><div><div class="sig-line"></div>امضای دبیر (' + escapeHtml(state.settings.teacher || "") + ')</div><div><div class="sig-line"></div>امضای ولی</div><div><div class="sig-line"></div>مهر و امضای مدیر (' + escapeHtml(state.settings.principal || "") + ')</div></div>' +
+          '</div>';
+        }).join("");
+
+        root.innerHTML =
+          '<div class="card no-print">' +
+            '<div class="toolbar" style="justify-content:space-between">' +
+              '<div class="toolbar">' +
+                '<select class="select" id="rpMode" style="width:auto"><option value="single" ' + (ui.reportMode === "single" ? "selected" : "") + '>یک دانش‌آموز</option><option value="all" ' + (ui.reportMode === "all" ? "selected" : "") + '>چاپ گروهی کل کلاس</option></select>' +
+                (ui.reportMode === "single" ? '<select class="select" id="rpSt" style="width:auto">' + cls.students.map(function (s) { return '<option value="' + s.id + '" ' + (s.id === ui.reportStudentId ? "selected" : "") + '>' + escapeHtml(s.firstName + " " + s.lastName) + '</option>'; }).join("") + '</select>' : '') +
+                '<label style="font-size:12px;display:flex;align-items:center;gap:5px"><input type="checkbox" id="rpMChk" ' + (ui.reportShowMonthly ? "checked" : "") + '/> نمودار ماهانه</label>' +
+              '</div>' +
+              '<div class="toolbar">' +
+                '<button class="btn btn-teal btn-sm" id="btnRpWeights">ضریب / واحد دروس</button>' +
+                '<button class="btn btn-primary btn-sm" onclick="window.print()">چاپ / ذخیره PDF</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' + sheets;
+
+        document.getElementById("rpMode").onchange = function (e) { ui.reportMode = e.target.value; renderAll(); };
+        var rs = document.getElementById("rpSt"); if (rs) rs.onchange = function (e) { ui.reportStudentId = e.target.value; renderAll(); };
+        document.getElementById("rpMChk").onchange = function (e) { ui.reportShowMonthly = e.target.checked; renderAll(); };
+        document.getElementById("btnRpWeights").onclick = function () { openSubjectWeightsModal(cls); };
+      }
+
+      /* ========================
+         ۱۵. تب ۷: تنظیمات و منطقه خطر
+      ======================== */
+      function renderSettings(root) {
+        var s = state.settings;
+        var totalSt = state.classes.reduce(function (a, c) { return a + (c.students ? c.students.length : 0); }, 0);
+        root.innerHTML =
+          '<div class="grid grid-2">' +
+            '<div class="card">' +
+              '<div class="card-header"><h3 class="card-title">مشخصات آموزشگاه</h3></div>' +
+              '<div class="grid grid-2" style="gap:10px">' +
+                '<div class="field"><label>نام آموزشگاه</label><input class="input" id="stSch" value="' + escapeHtml(s.schoolName) + '"/></div>' +
+                '<div class="field"><label>منطقه / اداره</label><input class="input" id="stDis" value="' + escapeHtml(s.district) + '"/></div>' +
+                '<div class="field"><label>سال تحصیلی</label><input class="input" id="stYr" value="' + escapeHtml(s.year) + '"/></div>' +
+                '<div class="field"><label>نام مدیر</label><input class="input" id="stPr" value="' + escapeHtml(s.principal) + '"/></div>' +
+                '<div class="field"><label>نام معلم</label><input class="input" id="stTc" value="' + escapeHtml(s.teacher) + '"/></div>' +
+                '<div class="field"><label>فرمول نمره کل نوبت</label><select class="select" id="stForm"><option value="1_2" ' + (s.termFormula === "1_2" ? "selected" : "") + '>(مستمر + ۲ × نوبت) ÷ ۳</option><option value="1_1" ' + (s.termFormula === "1_1" ? "selected" : "") + '>(مستمر + نوبت) ÷ ۲</option></select></div>' +
+              '</div>' +
+              '<button class="btn btn-primary" style="margin-top:12px" id="btnSaveSt">ذخیره مشخصات</button>' +
+            '</div>' +
+            '<div class="card">' +
+              '<div class="card-header"><h3 class="card-title">پشتیبان‌گیری و بازیابی (JSON)</h3></div>' +
+              '<p style="font-size:12.5px;color:#475569">تمام کلاس‌ها، دانش‌آموزان، نمرات، آزمون‌های ماهانه و تستی در یک فایل JSON ذخیره و بازیابی می‌شوند.</p>' +
+              '<div class="toolbar">' +
+                '<button class="btn btn-emerald" id="btnBak">دانلود پشتیبان</button>' +
+                '<label class="btn btn-outline" style="cursor:pointer">بازیابی از فایل JSON<input type="file" id="inpRes" accept=".json" hidden/></label>' +
+                '<button class="btn btn-teal" id="btnStW">ضریب / واحد دروس</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card danger-card">' +
+            '<div class="card-header"><h3 class="card-title" style="color:#be123c">منطقه خطر / پاکسازی داده‌ها</h3><span class="badge badge-rose">غیرقابل بازگشت</span></div>' +
+            '<p style="font-size:12.5px;color:#475569;margin-top:0">در این بخش می‌توانید تمام اطلاعات ذخیره‌شده در حافظه دستگاه را پاکسازی یا به داده‌های نمونه بازنشانی کنید.</p>' +
+            '<div class="toolbar" style="margin-bottom:12px">' +
+              '<span class="badge badge-muted">کلاس‌ها: ' + fmt(state.classes.length, 0) + '</span>' +
+              '<span class="badge badge-muted">دانش‌آموزان: ' + fmt(totalSt, 0) + '</span>' +
+              '<span class="badge badge-muted">آزمون‌های تستی: ' + fmt(state.quizzes.length, 0) + '</span>' +
+              '<span class="badge badge-muted">آموزشگاه: ' + (s.schoolName ? escapeHtml(s.schoolName) : "خالی") + '</span>' +
+            '</div>' +
+            '<button class="btn btn-rose" id="btnClearOpen">پاکسازی همه داده‌ها</button>' +
+          '</div>';
+
+        document.getElementById("btnSaveSt").onclick = function () {
+          s.schoolName = document.getElementById("stSch").value.trim();
+          s.district = document.getElementById("stDis").value.trim();
+          s.year = document.getElementById("stYr").value.trim();
+          s.principal = document.getElementById("stPr").value.trim();
+          s.teacher = document.getElementById("stTc").value.trim();
+          s.termFormula = document.getElementById("stForm").value;
+          saveState(); toast("تنظیمات ذخیره شد.", "success");
+        };
+        document.getElementById("btnBak").onclick = function () {
+          downloadFile("edu_backup_v3.json", JSON.stringify(state, null, 2), "application/json;charset=utf-8");
+          toast("فایل پشتیبان دانلود شد.", "success");
+        };
+        document.getElementById("inpRes").onchange = function (e) {
+          var f = e.target.files[0]; if (!f) return;
+          var r = new FileReader();
+          r.onload = function (ev) {
+            try { state = migrateState(JSON.parse(ev.target.result)); saveState(); renderAll(); toast("بازیابی با موفقیت انجام شد.", "success"); }
+            catch (err) { toast("فایل JSON نامعتبر است.", "error"); }
+          };
+          r.readAsText(f, "utf-8");
+        };
+        document.getElementById("btnStW").onclick = function () {
+          var cls = getActiveClass();
+          if (cls) openSubjectWeightsModal(cls); else toast("ابتدا یک کلاس ایجاد کنید.", "warn");
+        };
+        document.getElementById("btnClearOpen").onclick = openClearModal;
+      }
+
+      function openClearModal() {
+        openModal({
+          title: "تأیید پاکسازی همه داده‌ها",
+          bodyHtml:
+            '<button class="btn btn-emerald btn-sm" id="clrBak" style="width:100%;margin-bottom:12px">دانلود نسخه پشتیبان (JSON) قبل از پاکسازی</button>' +
+            '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">' +
+              '<label style="display:flex;gap:8px;border:1px solid var(--border);padding:10px;border-radius:10px;cursor:pointer"><input type="radio" name="clrMode" value="empty" checked/><div><b>پاکسازی کامل (شروع کاملاً خالی)</b><div style="font-size:11px;color:#64748b">تمام کلاس‌ها و اطلاعات حذف می‌شوند و برنامه خالی باقی می‌ماند.</div></div></label>' +
+              '<label style="display:flex;gap:8px;border:1px solid var(--border);padding:10px;border-radius:10px;cursor:pointer"><input type="radio" name="clrMode" value="sample"/><div><b>بازنشانی به داده‌های نمونه اولیه</b><div style="font-size:11px;color:#64748b">کلاس‌های نمونه نهم الف و دوازدهم انسانی الف دوباره بارگذاری می‌شوند.</div></div></label>' +
+            '</div>' +
+            '<label style="display:flex;gap:8px;background:#fff1f2;color:#be123c;padding:10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer"><input type="checkbox" id="clrChk"/> متوجه هستم که تمام اطلاعات فعلی حذف خواهد شد.</label>',
+          footHtml:
+            '<button class="btn btn-outline" id="clrNo">انصراف</button>' +
+            '<button class="btn btn-rose" id="clrGo" disabled>تأیید و پاکسازی نهایی</button>'
+        });
+        var chk = document.getElementById("clrChk"), go = document.getElementById("clrGo");
+        chk.onchange = function () { go.disabled = !chk.checked; };
+        document.getElementById("clrBak").onclick = function () {
+          downloadFile("edu_backup_before_clear.json", JSON.stringify(state, null, 2), "application/json;charset=utf-8");
+          toast("نسخه پشتیبان دانلود شد.", "success");
+        };
+        document.getElementById("clrNo").onclick = closeModal;
+        go.onclick = function () {
+          var mode = document.querySelector('input[name="clrMode"]:checked').value;
+          if (mode === "sample") state = buildSampleData();
+          else state = buildEmptyState();
+          ui.gradeSubjectId = ""; ui.monthlySubjectId = ""; ui.reportStudentId = ""; ui.selectedQuizId = "";
+          saveState(); closeModal(); renderAll();
+          toast(mode === "sample" ? "داده‌های نمونه بازنشانی شدند." : "تمام داده‌ها پاکسازی شدند.", "success");
+        };
+      }
+
+      /* ========================
+         ۱۶. مودال‌های کلاس، دانش‌آموز و ضریب دروس
+      ======================== */
+      function openClassModal() {
+        openModal({
+          title: "افزودن کلاس جدید",
+          bodyHtml:
+            '<div class="field" style="margin-bottom:10px"><label>نام کلاس</label><input class="input" id="mcName" placeholder="مثلاً: دهم انسانی ب"/></div>' +
+            '<div class="field"><label>پایه تحصیلی</label><select class="select" id="mcGrade">' + GRADES.map(function (g) { return '<option value="' + g + '">' + g + '</option>'; }).join("") + '</select></div>',
+          footHtml: '<button class="btn btn-outline" id="mcNo">انصراف</button><button class="btn btn-primary" id="mcOk">ایجاد کلاس</button>'
+        });
+        document.getElementById("mcNo").onclick = closeModal;
+        document.getElementById("mcOk").onclick = function () {
+          var name = document.getElementById("mcName").value.trim();
+          var grade = document.getElementById("mcGrade").value;
+          if (!name) return toast("نام کلاس را وارد کنید.", "warn");
+          var subs = defaultSubjectsForGrade(grade), w = {};
+          subs.forEach(function (s) { w[s.name] = s.coef; });
+          var cls = { id: uid("cls"), name: name, grade: grade, subjects: subs, subjectWeights: w, students: [], monthlyExams: {}, monthlyNotes: {} };
+          state.classes.push(cls);
+          state.activeClassId = cls.id;
+          saveState(); closeModal(); renderAll(); toast("کلاس ساخته شد.", "success");
+        };
+      }
+
+      function openStudentModal(cls, ex) {
+        openModal({
+          title: ex ? "ویرایش دانش‌آموز" : "افزودن دانش‌آموز",
+          bodyHtml:
+            '<div class="grid grid-2" style="gap:10px">' +
+              '<div class="field"><label>نام</label><input class="input" id="msF" value="' + escapeHtml(ex ? ex.firstName : "") + '"/></div>' +
+              '<div class="field"><label>نام خانوادگی</label><input class="input" id="msL" value="' + escapeHtml(ex ? ex.lastName : "") + '"/></div>' +
+              '<div class="field"><label>نام پدر</label><input class="input" id="msP" value="' + escapeHtml(ex ? ex.fatherName : "") + '"/></div>' +
+              '<div class="field"><label>شماره دانش‌آموزی</label><input class="input" id="msC" value="' + escapeHtml(ex ? ex.code : "") + '"/></div>' +
+            '</div>',
+          footHtml: '<button class="btn btn-outline" id="msNo">انصراف</button><button class="btn btn-primary" id="msOk">ذخیره</button>'
+        });
+        document.getElementById("msNo").onclick = closeModal;
+        document.getElementById("msOk").onclick = function () {
+          var fn = document.getElementById("msF").value.trim(), ln = document.getElementById("msL").value.trim();
+          if (!fn || !ln) return toast("نام و نام خانوادگی الزامی است.", "warn");
+          if (ex) {
+            ex.firstName = fn; ex.lastName = ln;
+            ex.fatherName = document.getElementById("msP").value.trim();
+            ex.code = toEnDigits(document.getElementById("msC").value.trim());
+          } else {
+            cls.students.push({ id: uid("st"), firstName: fn, lastName: ln, fatherName: document.getElementById("msP").value.trim(), code: toEnDigits(document.getElementById("msC").value.trim()), grades: {} });
+          }
+          saveState(); closeModal(); renderAll(); toast("ثبت شد.", "success");
+        };
+      }
+
+      function openSubjectWeightsModal(cls) {
+        function draw() {
+          var subs = getSubjects(cls);
+          var tot = subs.reduce(function (a, s) { return a + getWeight(cls, s); }, 0);
+          openModal({
+            title: "ضریب / واحد دروس — " + cls.name,
+            large: true,
+            bodyHtml:
+              '<div class="grid grid-3" style="gap:8px;margin-bottom:12px">' +
+                subs.map(function (s) {
+                  return '<div style="border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface-2)">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><b>' + escapeHtml(s.name) + '</b>' +
+                    (s.custom ? '<button class="btn btn-ghost btn-sm" style="color:var(--rose);padding:0 4px" data-dsub="' + s.id + '">✕</button>' : '') + '</div>' +
+                    '<input class="input" style="text-align:center" data-ws="' + s.id + '" value="' + fmt(getWeight(cls, s), 2) + '" inputmode="decimal"/></div>';
+                }).join("") +
+              '</div>' +
+              '<div class="grid grid-3" style="gap:8px;border-top:1px solid var(--border);padding-top:10px;margin-bottom:10px">' +
+                '<div class="field" style="grid-column:span 2"><label>افزودن درس دلخواه</label><input class="input" id="nwName" placeholder="نام درس"/></div>' +
+                '<div class="field"><label>ضریب</label><div style="display:flex;gap:4px"><input class="input" id="nwWt" value="1"/><button class="btn btn-teal btn-sm" id="btnNwAdd">+</button></div></div>' +
+              '</div>' +
+              '<div style="display:flex;justify-content:space-between;padding:10px;background:var(--teal-soft);border-radius:10px"><b>جمع کل ضرایب / واحدها:</b><b id="wtSumLive">' + fmt(tot, 2) + '</b></div>',
+            footHtml:
+              '<button class="btn btn-outline btn-sm" id="wtDef">بازنشانی پیش‌فرض</button>' +
+              '<button class="btn btn-outline" id="wtNo">بستن</button>' +
+              '<button class="btn btn-primary" id="wtSave">ذخیره</button>'
+          });
+          document.querySelectorAll("[data-ws]").forEach(function (inp) {
+            inp.oninput = function () {
+              var sm = 0;
+              document.querySelectorAll("[data-ws]").forEach(function (x) { var v = parseNum(x.value); if (v !== null && v >= 0) sm += v; });
+              document.getElementById("wtSumLive").textContent = fmt(sm, 2);
+            };
+          });
+          document.querySelectorAll("[data-dsub]").forEach(function (b) {
+            b.onclick = function () {
+              var id = b.getAttribute("data-dsub");
+              cls.subjects = cls.subjects.filter(function (x) { return x.id !== id; });
+              saveState(); draw(); renderAll();
+            };
+          });
+          document.getElementById("btnNwAdd").onclick = function () {
+            var nm = document.getElementById("nwName").value.trim(), w = parseNum(document.getElementById("nwWt").value);
+            if (!nm || w === null || w < 0) return toast("نام و ضریب معتبر وارد کنید.", "warn");
+            cls.subjects.push({ id: uid("sub"), name: nm, coef: w, enabled: true, custom: true });
+            cls.subjectWeights[nm] = w;
+            saveState(); draw(); renderAll();
+          };
+          document.getElementById("wtDef").onclick = function () {
+            cls.subjects.forEach(function (s) { cls.subjectWeights[s.name] = s.coef || 1; });
+            draw();
+          };
+          document.getElementById("wtNo").onclick = closeModal;
+          document.getElementById("wtSave").onclick = function () {
+            document.querySelectorAll("[data-ws]").forEach(function (inp) {
+              var v = parseNum(inp.value);
+              var s = cls.subjects.find(function (x) { return x.id === inp.getAttribute("data-ws"); });
+              if (s && v !== null && v >= 0 && v <= 20) cls.subjectWeights[s.name] = v;
+            });
+            saveState(); closeModal(); renderAll(); toast("ضرایب ذخیره شدند.", "success");
+          };
+        }
+        draw();
+      }
+
+      /* ========================
+         ۱۷. ورود اسامی ۱۰۰٪ آفلاین (CSV / XLSX / DOCX / PDF)
+      ======================== */
+      function normalizeFa(s) {
+        return String(s || "").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\s+/g, " ").trim();
+      }
+      function stripBullet(s) {
+        return normalizeFa(s).replace(/^[\d۰-۹٠-٩]+[.)\-–:\s]+/, "").trim();
+      }
+      function inflateRaw(bytes) {
+        if (typeof DecompressionStream === "undefined") return Promise.reject(new Error("مرورگر از فشرده‌زدایی آفلاین پشتیبانی نمی‌کند."));
+        var ds = new DecompressionStream("deflate-raw");
+        var w = ds.writable.getWriter();
+        w.write(bytes); w.close();
+        return new Response(ds.readable).arrayBuffer().then(function (ab) { return new Uint8Array(ab); });
+      }
+      function unzipBytes(ab) {
+        var u8 = new Uint8Array(ab), dv = new DataView(ab), eocd = -1;
+        for (var i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--) {
+          if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+        }
+        if (eocd < 0) return Promise.reject(new Error("فایل ZIP معتبر نیست."));
+        var cnt = dv.getUint16(eocd + 10, true), off = dv.getUint32(eocd + 16, true);
+        var td = new TextDecoder("utf-8"), tasks = [], entries = {};
+        for (var j = 0; j < cnt; j++) {
+          if (dv.getUint32(off, true) !== 0x02014b50) break;
+          var meth = dv.getUint16(off + 10, true), csz = dv.getUint32(off + 20, true);
+          var nlen = dv.getUint16(off + 28, true), xlen = dv.getUint16(off + 30, true), clen = dv.getUint16(off + 32, true);
+          var lfh = dv.getUint32(off + 42, true);
+          var name = td.decode(u8.subarray(off + 46, off + 46 + nlen));
+          off += 46 + nlen + xlen + clen;
+          if (name.slice(-1) === "/") continue;
+          var ln = dv.getUint16(lfh + 26, true), lx = dv.getUint16(lfh + 28, true);
+          var comp = u8.subarray(lfh + 30 + ln + lx, lfh + 30 + ln + lx + csz);
+          (function (nm, m, bytes) {
+            if (m === 0) entries[nm] = bytes;
+            else if (m === 8) tasks.push(inflateRaw(bytes).then(function (out) { entries[nm] = out; }));
+          })(name, meth, comp);
+        }
+        return Promise.all(tasks).then(function () { return entries; });
+      }
+      function parseDelimited(txt) {
+        var lines = String(txt || "").replace(/^\uFEFF/, "").split(/\r?\n/).filter(function (l) { return l.trim(); });
+        if (!lines.length) return [];
+        var d = lines[0].indexOf("\t") >= 0 ? "\t" : (lines[0].split(";").length > lines[0].split(",").length ? ";" : ",");
+        return lines.map(function (l) { return l.split(d).map(function (c) { return c.replace(/^"|"$/g, "").trim(); }); });
+      }
+      function parseUpload(file) {
+        var nm = file.name.toLowerCase();
+        return file.arrayBuffer().then(function (ab) {
+          var td = typeof TextDecoder !== "undefined" ? new TextDecoder("utf-8") : null;
+          if (nm.endsWith(".xlsx")) {
+            return unzipBytes(ab).then(function (ent) {
+              var dp = new DOMParser(), shared = [];
+              if (ent["xl/sharedStrings.xml"]) {
+                var sd = dp.parseFromString(td.decode(ent["xl/sharedStrings.xml"]), "application/xml");
+                Array.from(sd.getElementsByTagName("si")).forEach(function (si) {
+                  shared.push(Array.from(si.getElementsByTagName("t")).map(function (t) { return t.textContent || ""; }).join(""));
+                });
+              }
+              var sk = Object.keys(ent).find(function (k) { return /worksheets\/sheet\d+\.xml$/i.test(k); });
+              if (!sk) throw new Error("شیت اکسل پیدا نشد.");
+              var doc = dp.parseFromString(td.decode(ent[sk]), "application/xml"), rows = [];
+              Array.from(doc.getElementsByTagName("row")).forEach(function (rEl) {
+                var row = [];
+                Array.from(rEl.getElementsByTagName("c")).forEach(function (cEl) {
+                  var t = cEl.getAttribute("t"), vEl = cEl.getElementsByTagName("v")[0];
+                  var val = t === "s" ? (shared[Number(vEl ? vEl.textContent : 0)] || "") : (vEl ? vEl.textContent : "");
+                  row.push(val.trim());
+                });
+                if (row.some(Boolean)) rows.push(row);
+              });
+              return { rows: rows, isPdf: false };
+            });
+          }
+          if (nm.endsWith(".docx")) {
+            return unzipBytes(ab).then(function (ent) {
+              if (!ent["word/document.xml"]) throw new Error("سند Word نامعتبر است.");
+              var doc = new DOMParser().parseFromString(td.decode(ent["word/document.xml"]), "application/xml"), rows = [];
+              Array.from(doc.getElementsByTagName("w:tr")).forEach(function (tr) {
+                var r = Array.from(tr.getElementsByTagName("w:tc")).map(function (tc) {
+                  return Array.from(tc.getElementsByTagName("w:t")).map(function (t) { return t.textContent || ""; }).join("").trim();
+                });
+                if (r.some(Boolean)) rows.push(r);
+              });
+              if (!rows.length) Array.from(doc.getElementsByTagName("w:p")).forEach(function (p) {
+                var txt = p.textContent.trim(); if (txt) rows.push([txt]);
+              });
+              return { rows: rows, isPdf: false };
+            });
+          }
+          if (nm.endsWith(".pdf")) {
+            var latin = new TextDecoder("latin1").decode(new Uint8Array(ab));
+            var matches = latin.match(/\((?:\\.|[^\\)])*\)\s*Tj/g) || [];
+            var lines = matches.map(function (t) { return normalizeFa(t.slice(1, t.lastIndexOf(")"))); }).filter(function (x) { return x.length >= 2; });
+            if (!lines.length) throw new Error("در این PDF متن قابل استخراج یافت نشد؛ از اکسل، وورد یا چسباندن متن استفاده کنید.");
+            return { rows: lines.map(function (l) { return [l]; }), isPdf: true };
+          }
+          var txt = td ? td.decode(new Uint8Array(ab)) : "";
+          return { rows: parseDelimited(txt), isPdf: false };
+        });
+      }
+
+      function openSmartImportModal(cls) {
+        var imp = { rows: [], colFull: 0, skipH: true, rev: false, dedup: true, checked: {} };
+        function draw() {
+          var start = imp.skipH && imp.rows.length > 1 ? 1 : 0;
+          var exist = {}; cls.students.forEach(function (s) { exist[normalizeFa(s.firstName + " " + s.lastName)] = true; });
+          var items = [];
+          for (var i = start; i < imp.rows.length; i++) {
+            var full = imp.rows[i][imp.colFull] || "";
+            if (imp.rev) full = full.split("").reverse().join("");
+            full = stripBullet(full);
+            if (!full) continue;
+            var dup = imp.dedup && !!exist[full];
+            var chk = imp.checked[i] !== undefined ? imp.checked[i] : !dup;
+            items.push({ idx: i, full: full, dup: dup, chk: chk });
+          }
+          openModal({
+            title: "ورود اسامی (اکسل / وورد / PDF) — " + cls.name,
+            large: true,
+            bodyHtml:
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
+                '<label class="btn btn-primary btn-sm" style="cursor:pointer">انتخاب فایل (.xlsx / .docx / .pdf / .csv)<input type="file" id="siFile" accept=".xlsx,.xls,.docx,.doc,.pdf,.csv,.tsv,.txt" hidden/></label>' +
+                '<button class="btn btn-outline btn-sm" id="siParse">تحلیل متن پایین</button>' +
+              '</div>' +
+              '<textarea class="textarea" id="siTxt" rows="3" placeholder="یا اسامی را (هر نام در یک خط) اینجا بچسبانید..."></textarea>' +
+              '<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:10px 0">' +
+                '<label><input type="checkbox" id="siSkip" ' + (imp.skipH ? "checked" : "") + '/> رد کردن سرستون</label>' +
+                '<label><input type="checkbox" id="siRev" ' + (imp.rev ? "checked" : "") + '/> اصلاح جهت حروف فارسی PDF</label>' +
+                '<label><input type="checkbox" id="siDed" ' + (imp.dedup ? "checked" : "") + '/> حذف تکراری‌ها</label>' +
+              '</div>' +
+              (items.length ? '<div class="table-wrap" style="max-height:220px"><table class="data-table" style="min-width:340px"><thead><tr><th>انتخاب</th><th style="text-align:right">نام</th><th>وضعیت</th></tr></thead><tbody>' +
+                items.map(function (it) { return '<tr><td><input type="checkbox" data-sc="' + it.idx + '" ' + (it.chk ? "checked" : "") + '/></td><td style="text-align:right"><b>' + escapeHtml(it.full) + '</b></td><td>' + (it.dup ? '<span class="badge badge-amber">تکراری</span>' : '<span class="badge badge-emerald">جدید</span>') + '</td></tr>'; }).join("") +
+              '</tbody></table></div>' : ''),
+            footHtml: '<button class="btn btn-outline" id="siNo">انصراف</button><button class="btn btn-primary" id="siGo">افزودن اسامی انتخاب‌شده</button>'
+          });
+          document.getElementById("siNo").onclick = closeModal;
+          document.getElementById("siSkip").onchange = function (e) { imp.skipH = e.target.checked; draw(); };
+          document.getElementById("siRev").onchange = function (e) { imp.rev = e.target.checked; draw(); };
+          document.getElementById("siDed").onchange = function (e) { imp.dedup = e.target.checked; draw(); };
+          document.getElementById("siParse").onclick = function () {
+            imp.rows = parseDelimited(document.getElementById("siTxt").value); imp.checked = {}; draw();
+          };
+          document.getElementById("siFile").onchange = function (e) {
+            var f = e.target.files[0]; if (!f) return;
+            parseUpload(f).then(function (res) { imp.rows = res.rows; imp.checked = {}; draw(); })
+              .catch(function (err) { toast(err.message || "خطا در خواندن فایل", "error"); });
+          };
+          document.querySelectorAll("[data-sc]").forEach(function (c) {
+            c.onchange = function () { imp.checked[c.getAttribute("data-sc")] = c.checked; };
+          });
+          document.getElementById("siGo").onclick = function () {
+            var chosen = items.filter(function (x) { return x.chk; });
+            if (!chosen.length) return toast("نامی انتخاب نشده است.", "warn");
+            chosen.forEach(function (it) {
+              var parts = it.full.split(/\s+/);
+              cls.students.push({ id: uid("st"), firstName: parts[0] || it.full, lastName: parts.slice(1).join(" ") || "", fatherName: "", code: "", grades: {} });
+            });
+            saveState(); closeModal(); renderAll(); toast(fmt(chosen.length, 0) + " دانش‌آموز اضافه شدند.", "success");
+          };
+        }
+        draw();
+      }
+
+      /* ========================
+         ۱۸. شروع اولیه امن
+      ======================== */
+      function init() {
+        try {
+          renderAll();
+        } catch (e) {
+          showFatalError(e && e.message ? e.message : String(e));
+        }
+      }
+      init();
+    })();
+  </script>
+</body>
+</html>
