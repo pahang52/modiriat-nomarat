@@ -1,0 +1,3011 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>داشبورد جامع مدیریت نمرات، کارنامه، آزمون تستی و تراز</title>
+  <!-- فونت فارسی Vazirmatn با fallback امن آفلاین -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font: "Vazirmatn", Tahoma, "Segoe UI", system-ui, sans-serif;
+      --bg: #f3f5fb;
+      --bg-elev: #ffffff;
+      --bg-soft: #eef2ff;
+      --bg-muted: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --primary: #3b4fd8;
+      --primary-hover: #2f3fb5;
+      --primary-soft: rgba(59, 79, 216, 0.11);
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.13);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.11);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.14);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --sidebar-w: 260px;
+      --header-h: 68px;
+      --bottom-nav-h: 68px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-elev: #111827;
+      --bg-soft: #1e293b;
+      --bg-muted: #0f172a;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #1e293b;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.18);
+      --teal: #14b8a6;
+      --teal-soft: rgba(20, 184, 166, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.16);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 46px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea {
+      font-family: var(--font);
+      color: inherit;
+    }
+    a { color: var(--primary); text-decoration: none; }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-elev);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(59, 79, 216, 0.28);
+    }
+    .brand-title { font-weight: 800; font-size: 14.5px; line-height: 1.3; }
+    .brand-sub { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
+
+    .nav-list {
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.18s ease;
+    }
+    .nav-btn:hover { background: var(--bg-soft); color: var(--primary); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--primary), #4f63e8);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(59, 79, 216, 0.28);
+    }
+    .nav-btn svg { width: 19px; height: 19px; flex-shrink: 0; }
+
+    .sidebar-footer {
+      padding: 12px 14px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-soft);
+    }
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+    .offline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .main-area {
+      flex: 1;
+      margin-right: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: var(--header-h);
+      background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 20px;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .page-heading {
+      font-size: 16.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .class-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px 8px;
+    }
+    .class-switcher select {
+      border: 0;
+      background: transparent;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      max-width: 190px;
+      cursor: pointer;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+    .content {
+      padding: 20px;
+      max-width: 1420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Bottom Navigation (Mobile) */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: var(--bottom-nav-h);
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+      z-index: 45;
+      padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    }
+    .bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      height: 100%;
+      gap: 2px;
+    }
+    .bnav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      padding: 2px;
+    }
+    .bnav-btn svg { width: 20px; height: 20px; }
+    .bnav-btn.active { color: var(--primary); background: var(--primary-soft); }
+
+    /* Cards & UI Elements */
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+    .card-sub { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .span-2 { grid-column: span 2; }
+
+    .kpi-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3.5px;
+      background: var(--kpi-color, var(--primary));
+    }
+    .kpi-label { font-size: 12px; color: var(--text-soft); font-weight: 600; }
+    .kpi-value { font-size: 23px; font-weight: 800; margin: 6px 0 3px; color: var(--text); }
+    .kpi-meta { font-size: 11.5px; color: var(--text-muted); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn svg { width: 16px; height: 16px; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(59, 79, 216, 0.25); }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { filter: brightness(0.93); }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-outline { background: var(--bg-elev); border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-ghost { background: transparent; color: var(--text-muted); }
+    .btn-ghost:hover { background: var(--bg-soft); color: var(--text); }
+
+    /* Inputs */
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-muted);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+      background: var(--bg-elev);
+    }
+    .textarea { resize: vertical; min-height: 90px; }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 7px 14px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--bg-elev);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); }
+    .badge-muted { background: var(--bg-soft); color: var(--text-muted); }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--bg-elev);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 680px;
+    }
+    table.data-table th, table.data-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+    }
+    table.data-table thead th {
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      font-weight: 800;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    table.data-table tbody tr:hover { background: color-mix(in srgb, var(--primary-soft) 35%, transparent); }
+    table.data-table td.text-right, table.data-table th.text-right { text-align: right; }
+    .grade-input {
+      width: 62px;
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-muted);
+      text-align: center;
+      font-weight: 700;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .grade-input:focus {
+      border-color: var(--primary);
+      background: var(--bg-elev);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+    .grade-input.invalid { border-color: var(--rose); background: var(--rose-soft); }
+    .grade-input.low { color: var(--rose); }
+    .grade-input.high { color: var(--teal); }
+
+    /* Filters bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .filter-bar .field { min-width: 155px; flex: 1; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Charts */
+    .chart-box {
+      width: 100%;
+      position: relative;
+      min-height: 250px;
+    }
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .chart-tooltip {
+      position: fixed;
+      z-index: 120;
+      pointer-events: none;
+      background: #0f172a;
+      color: #fff;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s, transform 0.12s;
+      max-width: 240px;
+      line-height: 1.5;
+    }
+    .chart-tooltip.show { opacity: 1; transform: translateY(0); }
+
+    /* Progress bars */
+    .bar-track {
+      height: 8px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      width: 100%;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.18s ease;
+    }
+    .modal.modal-lg { max-width: 820px; }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title { font-size: 16px; font-weight: 800; margin: 0; }
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .toast {
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      padding: 11px 14px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      font-size: 12.5px;
+      font-weight: 600;
+      animation: toastIn 0.2s ease;
+    }
+    .toast.success { border-right-color: var(--teal); }
+    .toast.error { border-right-color: var(--rose); }
+    .toast.warn { border-right-color: var(--amber); }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(-14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-soft);
+    }
+    .empty-state h4 { margin: 8px 0 4px; color: var(--text); font-size: 15px; }
+
+    /* Official Report Card (Karnameh) */
+    .report-sheet {
+      background: #fff;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      page-break-after: always;
+      break-after: page;
+    }
+    .report-sheet:last-child { page-break-after: auto; break-after: auto; }
+    .report-header {
+      display: grid;
+      grid-template-columns: 78px 1fr 120px;
+      gap: 12px;
+      align-items: center;
+      border-bottom: 2px solid #3b4fd8;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .report-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #f8fafc;
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+    }
+    .report-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .report-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      margin-bottom: 14px;
+    }
+    .report-table th, .report-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 5px;
+      text-align: center;
+    }
+    .report-table thead th {
+      background: #eef2ff;
+      color: #1e293b;
+      font-weight: 800;
+    }
+    .report-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .report-sum-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .report-sum-box .lbl { font-size: 11px; color: #475569; }
+    .report-sum-box .val { font-size: 16px; font-weight: 800; color: #0f172a; margin-top: 2px; }
+    .report-signatures {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+      padding-top: 10px;
+      font-size: 12px;
+      text-align: center;
+    }
+    .sig-line {
+      height: 44px;
+      border-bottom: 1px dashed #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    /* Subject chips */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .subject-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-muted);
+    }
+    .subject-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Stacked mini bar */
+    .stacked-bar {
+      display: flex;
+      height: 22px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-soft);
+      width: 100%;
+    }
+    .stacked-seg { height: 100%; transition: width 0.3s ease; }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .main-area { margin-right: 0; padding-bottom: calc(var(--bottom-nav-h) + 16px); }
+      .bottom-nav { display: block; }
+      .content { padding: 14px; }
+      .topbar { padding: 0 12px; }
+      .page-heading { font-size: 14.5px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .span-2 { grid-column: auto; }
+      .report-meta-grid, .report-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .report-header { grid-template-columns: 56px 1fr; }
+      .report-header .report-date-box { grid-column: span 2; text-align: right; }
+      .toast-wrap { bottom: calc(var(--bottom-nav-h) + 12px); left: 12px; right: 12px; max-width: none; }
+    }
+    @media (max-width: 560px) {
+      .grid-6, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .class-switcher select { max-width: 125px; font-size: 12px; }
+      .kpi-value { font-size: 19px; }
+    }
+
+    /* Print */
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      html, body { background: #fff !important; color: #000 !important; }
+      .sidebar, .topbar, .bottom-nav, .no-print, .toast-wrap, .modal-backdrop, .chart-tooltip { display: none !important; }
+      .main-area { margin-right: 0 !important; padding-bottom: 0 !important; }
+      .content { padding: 0 !important; max-width: none !important; }
+      .card { border: 0 !important; box-shadow: none !important; padding: 0 !important; background: #fff !important; }
+      .report-sheet { border: 1px solid #94a3b8 !important; box-shadow: none !important; border-radius: 0 !important; padding: 14px !important; margin: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar no-print">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">سامانه جامع نمرات</div>
+          <div class="brand-sub">کارنامه • آزمون تستی • تراز</div>
+        </div>
+      </div>
+      <nav class="nav-list" id="sidebarNav"></nav>
+      <div class="sidebar-footer">
+        <div class="offline-pill"><span class="offline-dot"></span>آماده کار ۱۰۰٪ آفلاین</div>
+        <div>ذخیره‌سازی خودکار در دستگاه شما فعال است.</div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <div class="page-heading" id="pageTitle">داشبورد مدیریتی</div>
+        </div>
+        <div class="topbar-right">
+          <div class="class-switcher" title="انتخاب سریع کلاس فعال">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 17l9 4 9-4"/><path d="M3 12l9 4 9-4"/></svg>
+            <select id="globalClassSelect"></select>
+          </div>
+          <button class="icon-btn" id="btnToggleDigits" title="تغییر ارقام فارسی/انگلیسی">۱۲</button>
+          <button class="icon-btn" id="btnToggleTheme" title="تغییر حالت روشن/تاریک">
+            <svg id="themeIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="appContent"></main>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav class="bottom-nav no-print" id="bottomNav"></nav>
+
+  <!-- Modal Container -->
+  <div class="modal-backdrop no-print" id="modalBackdrop">
+    <div class="modal" id="modalBox" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">عنوان</h3>
+        <button class="icon-btn" id="modalClose" aria-label="بستن">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Tooltip & Toast -->
+  <div class="chart-tooltip no-print" id="chartTooltip"></div>
+  <div class="toast-wrap no-print" id="toastWrap"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================
+         ثابت‌ها و ساختار دروس
+      ======================== */
+      const STORAGE_KEY = "edu_dashboard_pro_v1";
+
+      const SUBJECT_CATALOG = {
+        lower: [
+          { id: "sci", name: "علوم", coef: 3 },
+          { id: "math", name: "ریاضی", coef: 3 },
+          { id: "social", name: "مطالعات اجتماعی", coef: 2 },
+          { id: "payam", name: "پیام آسمانی", coef: 2 },
+          { id: "quran", name: "قرآن", coef: 1 },
+          { id: "eng", name: "زبان", coef: 2 },
+          { id: "arab", name: "عربی", coef: 2 },
+        ],
+        upper: [
+          { id: "hist", name: "تاریخ", coef: 2 },
+          { id: "geo", name: "جغرافیا", coef: 2 },
+          { id: "socio", name: "جامعه‌شناسی", coef: 2 },
+          { id: "farsi", name: "فارسی", coef: 3 },
+          { id: "fonoon", name: "علوم و فنون", coef: 3 },
+          { id: "math", name: "ریاضی", coef: 2 },
+          { id: "arab", name: "عربی", coef: 3 },
+          { id: "dini", name: "دین و زندگی", coef: 2 },
+          { id: "phil", name: "فلسفه", coef: 2 },
+          { id: "logic", name: "منطق", coef: 2 },
+          { id: "econ", name: "اقتصاد", coef: 2 },
+          { id: "psych", name: "روان‌شناسی", coef: 2 },
+          { id: "def", name: "آمادگی دفاعی", coef: 1 },
+          { id: "health", name: "سلامت و بهداشت", coef: 1 },
+          { id: "env", name: "انسان و محیط زیست", coef: 1 },
+          { id: "eng", name: "زبان خارجه", coef: 2 },
+        ],
+      };
+
+      const GRADE_PRESETS = {
+        "هفتم": { level: "lower", active: SUBJECT_CATALOG.lower.map(s => s.id) },
+        "هشتم": { level: "lower", active: SUBJECT_CATALOG.lower.map(s => s.id) },
+        "نهم": { level: "lower", active: SUBJECT_CATALOG.lower.map(s => s.id) },
+        "دهم انسانی": { level: "upper", active: ["hist","geo","socio","farsi","fonoon","math","arab","dini","logic","econ","def","eng"] },
+        "یازدهم انسانی": { level: "upper", active: ["hist","geo","socio","farsi","fonoon","math","arab","dini","phil","psych","env","eng"] },
+        "دوازدهم انسانی": { level: "upper", active: ["hist","geo","socio","farsi","fonoon","math","arab","dini","phil","health","eng"] },
+      };
+
+      const PERIOD_LABELS = {
+        c1: "مستمر اول",
+        e1: "پایانی اول",
+        t1: "نوبت اول",
+        c2: "مستمر دوم",
+        e2: "پایانی دوم",
+        t2: "نوبت دوم",
+        annual: "سالانه",
+      };
+
+      const NAV_ITEMS = [
+        { id: "dashboard", label: "داشبورد", title: "داشبورد مدیریتی پویا", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>` },
+        { id: "students", label: "نمرات", title: "دانش‌آموزان و ثبت نمرات", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>` },
+        { id: "report", label: "کارنامه", title: "صدور و چاپ کارنامه رسمی", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>` },
+        { id: "quiz", label: "تستی", title: "محاسبه درصد آزمون‌های تستی (کنکور)", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>` },
+        { id: "taraz", label: "تراز و رتبه", title: "خروجی و چاپ تراز و رتبه", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>` },
+        { id: "settings", label: "تنظیمات", title: "تنظیمات و پشتیبان‌گیری", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.32.13.66.2 1.01.2H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>` },
+      ];
+
+      /* ========================
+         ابزارهای عددی و رشته‌ای
+      ======================== */
+      function uid(prefix = "id") {
+        return prefix + "_" + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+      }
+
+      function toEnDigits(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+          .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+          .replace(/٫/g, ".")
+          .replace(/،/g, ",")
+          .replace(/\//g, ".");
+      }
+
+      function toFaDigits(str) {
+        if (str === null || str === undefined) return "";
+        return String(str).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+      }
+
+      function fmt(val, dec = 2) {
+        if (val === null || val === undefined || Number.isNaN(val)) return "—";
+        const num = Number(val);
+        const s = Number.isInteger(num) ? String(num) : num.toFixed(dec).replace(/\.?0+$/, "");
+        return state.settings.digits === "fa" ? toFaDigits(s) : s;
+      }
+
+      function fmtFixed(val, dec = 2) {
+        if (val === null || val === undefined || Number.isNaN(val)) return "—";
+        const s = Number(val).toFixed(dec);
+        return state.settings.digits === "fa" ? toFaDigits(s) : s;
+      }
+
+      function parseNum(v) {
+        const clean = toEnDigits(v).trim();
+        if (clean === "") return null;
+        const n = Number(clean);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function clamp(n, min, max) {
+        return Math.max(min, Math.min(max, n));
+      }
+
+      function escapeHtml(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /* ========================
+         داده‌های نمونه واقعی
+      ======================== */
+      function buildSampleData() {
+        const seededScore = (base, spread, seed) => {
+          const r = Math.sin(seed * 12.9898) * 43758.5453;
+          const frac = r - Math.floor(r);
+          const raw = base + (frac - 0.5) * spread;
+          return Math.round(clamp(raw, 6, 20) * 4) / 4;
+        };
+
+        // کلاس ۱: نهم الف
+        const c9Id = "cls_9a";
+        const s9Subjects = SUBJECT_CATALOG.lower.map(s => ({ ...s, enabled: true }));
+        const s9Names = [
+          ["امیرعلی", "رضایی", "محمد", "90101", 18.8],
+          ["فاطمه", "محمدی", "علی", "90102", 19.2],
+          ["حسین", "کریمی", "مهدی", "90103", 16.4],
+          ["زهرا", "حسینی", "رضا", "90104", 17.6],
+          ["مهدی", "احمدی", "حسن", "90105", 13.8],
+          ["نرگس", "موسوی", "سعید", "90106", 15.9],
+          ["رضا", "نوری", "اکبر", "90107", 11.4],
+          ["سارا", "جعفری", "کریم", "90108", 18.1],
+          ["محمدجواد", "قاسمی", "عباس", "90109", 9.6],
+          ["ریحانه", "شریفی", "احمد", "90110", 14.5],
+        ];
+        const s9Students = s9Names.map((item, idx) => {
+          const grades = {};
+          s9Subjects.forEach((sub, si) => {
+            const c1 = seededScore(item[4] - 0.3, 2.2, idx * 17 + si * 3 + 1);
+            const e1 = seededScore(item[4] - 0.1, 2.6, idx * 17 + si * 3 + 2);
+            const c2 = seededScore(item[4] + 0.3, 2.2, idx * 17 + si * 3 + 3);
+            const e2 = seededScore(item[4] + 0.5, 2.4, idx * 17 + si * 3 + 4);
+            grades[sub.id] = { c1, e1, c2, e2 };
+          });
+          return { id: "st9_" + (idx + 1), firstName: item[0], lastName: item[1], fatherName: item[2], code: item[3], grades };
+        });
+
+        const quiz9 = {
+          id: "qz_9a_1",
+          classId: c9Id,
+          name: "آزمون جامع پیشرفت تحصیلی نوبت اول",
+          date: "1405/10/20",
+          penalty: 3,
+          subjects: [
+            { id: "sci", name: "علوم", total: 25, coef: 3 },
+            { id: "math", name: "ریاضی", total: 25, coef: 3 },
+            { id: "social", name: "مطالعات اجتماعی", total: 20, coef: 2 },
+            { id: "eng", name: "زبان", total: 20, coef: 2 },
+            { id: "arab", name: "عربی", total: 20, coef: 2 },
+          ],
+          results: {},
+        };
+        s9Students.forEach((st, idx) => {
+          quiz9.results[st.id] = {};
+          const skill = s9Names[idx][4] / 20;
+          quiz9.subjects.forEach((qs, qi) => {
+            const ratio = clamp(skill + ((Math.sin(idx * 7 + qi * 5) * 0.12)), 0.25, 0.96);
+            const correct = Math.round(qs.total * ratio * 0.85);
+            const rem = qs.total - correct;
+            const wrong = Math.round(rem * (0.25 + (1 - skill) * 0.45));
+            quiz9.results[st.id][qs.id] = { c: correct, w: wrong };
+          });
+        });
+
+        // کلاس ۲: دوازدهم انسانی الف
+        const c12Id = "cls_12a";
+        const active12 = GRADE_PRESETS["دوازدهم انسانی"].active;
+        const s12Subjects = SUBJECT_CATALOG.upper.map(s => ({ ...s, enabled: active12.includes(s.id) }));
+        const s12Names = [
+          ["علیرضا", "صادقی", "حسین", "120201", 18.6],
+          ["مبینا", "اکبری", "مسعود", "120202", 19.3],
+          ["امیرحسین", "مرادی", "فرهاد", "120203", 15.8],
+          ["هستی", "رحیمی", "ناصر", "120204", 17.9],
+          ["پویا", "کاظمی", "مجید", "120205", 13.4],
+          ["کوثر", "عباسی", "مهدی", "120206", 16.9],
+          ["سینا", "زمانی", "داوود", "120207", 11.8],
+          ["آیدا", "فرهادی", "بهرام", "120208", 18.4],
+          ["دانیال", "توکلی", "جواد", "120209", 9.8],
+          ["یاسمین", "نجفی", "اصغر", "120210", 14.9],
+        ];
+        const s12Students = s12Names.map((item, idx) => {
+          const grades = {};
+          s12Subjects.forEach((sub, si) => {
+            if (!sub.enabled) return;
+            const c1 = seededScore(item[4] - 0.4, 2.5, idx * 23 + si * 5 + 1);
+            const e1 = seededScore(item[4] - 0.1, 2.8, idx * 23 + si * 5 + 2);
+            const c2 = seededScore(item[4] + 0.2, 2.3, idx * 23 + si * 5 + 3);
+            const e2 = seededScore(item[4] + 0.5, 2.4, idx * 23 + si * 5 + 4);
+            grades[sub.id] = { c1, e1, c2, e2 };
+          });
+          return { id: "st12_" + (idx + 1), firstName: item[0], lastName: item[1], fatherName: item[2], code: item[3], grades };
+        });
+
+        const quiz12 = {
+          id: "qz_12a_1",
+          classId: c12Id,
+          name: "آزمون جامع شبیه‌ساز کنکور انسانی",
+          date: "1405/11/05",
+          penalty: 3,
+          subjects: [
+            { id: "math", name: "ریاضی", total: 20, coef: 6 },
+            { id: "fonoon", name: "علوم و فنون", total: 30, coef: 8 },
+            { id: "socio", name: "جامعه‌شناسی", total: 15, coef: 5 },
+            { id: "phil", name: "فلسفه", total: 20, coef: 5 },
+            { id: "arab", name: "عربی", total: 20, coef: 5 },
+            { id: "hist", name: "تاریخ", total: 15, coef: 4 },
+            { id: "geo", name: "جغرافیا", total: 15, coef: 4 },
+          ],
+          results: {},
+        };
+        s12Students.forEach((st, idx) => {
+          quiz12.results[st.id] = {};
+          const skill = s12Names[idx][4] / 20;
+          quiz12.subjects.forEach((qs, qi) => {
+            const ratio = clamp(skill + ((Math.sin(idx * 11 + qi * 3) * 0.14)), 0.2, 0.95);
+            const correct = Math.round(qs.total * ratio * 0.82);
+            const rem = qs.total - correct;
+            const wrong = Math.round(rem * (0.28 + (1 - skill) * 0.48));
+            quiz12.results[st.id][qs.id] = { c: correct, w: wrong };
+          });
+        });
+
+        return {
+          activeClassId: c12Id,
+          settings: {
+            province: "تهران",
+            district: "منطقه ۳",
+            schoolName: "دبیرستان نمونه علامه حلی",
+            year: "۱۴۰۵-۱۴۰۶",
+            principal: "دکتر محمدرضا کریمی",
+            logo: "",
+            passScore: 10,
+            cWeight: 1,
+            eWeight: 2,
+            annualFormula: "standard", // (t1 + 2*t2) / 3
+            theme: "light",
+            digits: "fa",
+          },
+          classes: [
+            { id: c9Id, name: "نهم الف", grade: "نهم", level: "lower", subjects: s9Subjects, students: s9Students },
+            { id: c12Id, name: "دوازدهم انسانی الف", grade: "دوازدهم انسانی", level: "upper", subjects: s12Subjects, students: s12Students },
+          ],
+          quizzes: [quiz9, quiz12],
+        };
+      }
+
+      /* ========================
+         مدیریت State و LocalStorage
+      ======================== */
+      let state = loadState();
+      let ui = {
+        page: "dashboard",
+        dashPeriod: "annual",
+        dashSearch: "",
+        dashStudentId: "",
+        studentSubTab: "grades", // grades | list | subjects
+        gradeMode: "byPeriod", // byPeriod | bySubject
+        gradePeriod: "c1",
+        gradeSubjectId: "",
+        reportMode: "single", // single | all
+        reportStudentId: "",
+        reportPeriod: "annual",
+        reportNote: "عملکرد تحصیلی دانش‌آموز در مجموع مطلوب است؛ استمرار تلاش و مرور منظم توصیه می‌شود.",
+        quizSubTab: "calc", // calc | class
+        selectedQuizId: "",
+        quickCalc: {
+          penalty: 3,
+          rows: [
+            { id: "r1", name: "علوم و فنون", total: 30, correct: 21, wrong: 6, coef: 8 },
+            { id: "r2", name: "عربی اختصاصی", total: 20, correct: 14, wrong: 3, coef: 5 },
+          ],
+        },
+        tarazSource: "annual", // period key or "quiz:<id>"
+        tarazBase: 5000,
+        tarazStep: 1000,
+        tarazMode: "list", // list | single
+        tarazStudentId: "",
+        tarazCoefs: {},
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.classes)) return parsed;
+          }
+        } catch (e) {}
+        const sample = buildSampleData();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(sample)); } catch (e) {}
+        return sample;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          toast("خطا در ذخیره اطلاعات در حافظه مرورگر.", "error");
+        }
+      }
+
+      function getActiveClass() {
+        let cls = state.classes.find(c => c.id === state.activeClassId);
+        if (!cls && state.classes.length) {
+          cls = state.classes[0];
+          state.activeClassId = cls.id;
+        }
+        return cls || null;
+      }
+
+      function getEnabledSubjects(cls) {
+        if (!cls) return [];
+        return cls.subjects.filter(s => s.enabled !== false);
+      }
+
+      /* ========================
+         توابع محاسباتی نمرات
+      ======================== */
+      function calcSubjectPeriod(g, period) {
+        if (!g) return null;
+        const { cWeight, eWeight, annualFormula } = state.settings;
+        const wSum = (Number(cWeight) || 1) + (Number(eWeight) || 2);
+        const c1 = g.c1 ?? null, e1 = g.e1 ?? null, c2 = g.c2 ?? null, e2 = g.e2 ?? null;
+        if (period === "c1") return c1;
+        if (period === "e1") return e1;
+        if (period === "c2") return c2;
+        if (period === "e2") return e2;
+        const t1 = (c1 !== null && e1 !== null) ? (c1 * cWeight + e1 * eWeight) / wSum : (e1 !== null ? e1 : c1);
+        if (period === "t1") return t1;
+        const t2 = (c2 !== null && e2 !== null) ? (c2 * cWeight + e2 * eWeight) / wSum : (e2 !== null ? e2 : c2);
+        if (period === "t2") return t2;
+        if (period === "annual") {
+          if (t1 !== null && t2 !== null) {
+            return annualFormula === "simple" ? (t1 + t2) / 2 : (t1 + 2 * t2) / 3;
+          }
+          return t2 !== null ? t2 : t1;
+        }
+        return null;
+      }
+
+      function calcStudentAvg(student, cls, period, weighted = true) {
+        const subs = getEnabledSubjects(cls);
+        let sum = 0, wSum = 0;
+        subs.forEach(s => {
+          const val = calcSubjectPeriod(student.grades?.[s.id], period);
+          if (val !== null) {
+            const w = weighted ? (Number(s.coef) || 1) : 1;
+            sum += val * w;
+            wSum += w;
+          }
+        });
+        return wSum > 0 ? sum / wSum : null;
+      }
+
+      function getStatusLabel(score) {
+        const pass = Number(state.settings.passScore) || 10;
+        if (score === null) return { text: "ثبت نشده", cls: "badge-muted" };
+        if (score >= 18) return { text: "خیلی خوب", cls: "badge-teal" };
+        if (score >= 15) return { text: "خوب", cls: "badge-primary" };
+        if (score >= 12) return { text: "قابل قبول", cls: "badge-amber" };
+        if (score >= pass) return { text: "نیاز به تلاش", cls: "badge-amber" };
+        return { text: "نیازمند توجه", cls: "badge-rose" };
+      }
+
+      function computeRanks(items, key = "score") {
+        //items: [{id, score}]
+        const valid = items.filter(x => x[key] !== null && !Number.isNaN(x[key])).sort((a, b) => b[key] - a[key]);
+        const ranks = {};
+        let prevScore = null, prevRank = 0;
+        valid.forEach((it, idx) => {
+          const rounded = Number(it[key].toFixed(4));
+          if (prevScore !== null && rounded === prevScore) {
+            ranks[it.id] = prevRank;
+          } else {
+            prevRank = idx + 1;
+            ranks[it.id] = prevRank;
+            prevScore = rounded;
+          }
+        });
+        return ranks;
+      }
+
+      function calcQuizPercent(total, correct, wrong, penalty = 3) {
+        if (!total || total <= 0) return 0;
+        if (!penalty || penalty <= 0) return (correct / total) * 100;
+        return ((penalty * correct - wrong) / (penalty * total)) * 100;
+      }
+
+      function meanStd(values) {
+        const arr = values.filter(v => v !== null && Number.isFinite(v));
+        if (!arr.length) return { mean: 0, std: 0, min: null, max: null, count: 0 };
+        const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
+        const variance = arr.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / arr.length;
+        return {
+          mean,
+          std: Math.sqrt(variance),
+          min: Math.min(...arr),
+          max: Math.max(...arr),
+          count: arr.length,
+        };
+      }
+
+      /* ========================
+         Toast, Modal, Tooltip
+      ======================== */
+      function toast(msg, type = "info") {
+        const wrap = document.getElementById("toastWrap");
+        const el = document.createElement("div");
+        el.className = "toast " + type;
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => { el.style.opacity = "0"; el.style.transform = "translateX(-12px)"; setTimeout(() => el.remove(), 220); }, 3200);
+      }
+
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      const modalBox = document.getElementById("modalBox");
+      function openModal({ title, bodyHtml, footHtml = "", large = false }) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalBody").innerHTML = bodyHtml;
+        document.getElementById("modalFoot").innerHTML = footHtml;
+        modalBox.classList.toggle("modal-lg", large);
+        modalBackdrop.classList.add("open");
+      }
+      function closeModal() { modalBackdrop.classList.remove("open"); }
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
+
+      function confirmDialog(title, message, onConfirm, confirmText = "تأیید", danger = false) {
+        openModal({
+          title,
+          bodyHtml: `<p style="margin:4px 0;font-size:13.5px;color:var(--text-muted)">${escapeHtml(message)}</p>`,
+          footHtml: `
+            <button class="btn btn-outline" id="cfmCancel">انصراف</button>
+            <button class="btn ${danger ? "btn-rose" : "btn-primary"}" id="cfmOk">${escapeHtml(confirmText)}</button>
+          `,
+        });
+        document.getElementById("cfmCancel").onclick = closeModal;
+        document.getElementById("cfmOk").onclick = () => { closeModal(); onConfirm(); };
+      }
+
+      const tooltip = document.getElementById("chartTooltip");
+      function showTooltip(e, html) {
+        tooltip.innerHTML = html;
+        tooltip.classList.add("show");
+        moveTooltip(e);
+      }
+      function moveTooltip(e) {
+        const x = (e.clientX || (e.touches && e.touches[0].clientX) || 0) + 12;
+        const y = (e.clientY || (e.touches && e.touches[0].clientY) || 0) - 10;
+        const maxX = window.innerWidth - tooltip.offsetWidth - 12;
+        tooltip.style.left = Math.min(Math.max(8, x), maxX) + "px";
+        tooltip.style.top = Math.max(8, y - tooltip.offsetHeight) + "px";
+      }
+      function hideTooltip() { tooltip.classList.remove("show"); }
+
+      function bindSvgTooltips(container) {
+        container.querySelectorAll("[data-tip]").forEach(el => {
+          el.addEventListener("mouseenter", e => showTooltip(e, el.getAttribute("data-tip")));
+          el.addEventListener("mousemove", moveTooltip);
+          el.addEventListener("mouseleave", hideTooltip);
+          el.addEventListener("touchstart", e => {
+            showTooltip(e, el.getAttribute("data-tip"));
+            setTimeout(hideTooltip, 2200);
+          }, { passive: true });
+        });
+      }
+
+      /* ========================
+         نمودارهای خالص SVG (۱۰۰٪ آفلاین)
+      ======================== */
+      function renderBarChartSVG(data, { maxVal = 20, avgLine = null, unit = "" } = {}) {
+        if (!data.length) return `<div class="empty-state">داده‌ای برای نمایش نمودار نیست.</div>`;
+        const W = 640, H = 260, padL = 42, padR = 18, padT = 22, padB = 56;
+        const innerW = W - padL - padR, innerH = H - padT - padB;
+        const step = innerW / data.length;
+        const barW = Math.min(44, step * 0.62);
+        const yOf = v => padT + innerH - (clamp(v, 0, maxVal) / maxVal) * innerH;
+
+        let grid = "";
+        for (let i = 0; i <= 4; i++) {
+          const val = (maxVal / 4) * i;
+          const y = yOf(val);
+          grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="4 4"/>`;
+          grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-soft)">${fmt(val, 0)}</text>`;
+        }
+
+        let bars = "";
+        data.forEach((d, i) => {
+          const val = d.value ?? 0;
+          const x = padL + i * step + (step - barW) / 2;
+          const y = yOf(val);
+          const h = Math.max(0, padT + innerH - y);
+          const color = d.color || (val >= maxVal * 0.85 ? "#0d9488" : val >= maxVal * 0.65 ? "#3b4fd8" : val >= maxVal * 0.5 ? "#d97706" : "#e11d48");
+          const tip = escapeHtml(`<b>${d.label}</b><br/>مقدار: ${fmt(val, 2)}${unit}`);
+          bars += `
+            <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="7" fill="${color}" opacity="0.92" data-tip="${tip}" style="cursor:pointer;transition:opacity .15s">
+              <animate attributeName="height" from="0" to="${h}" dur="0.45s" fill="freeze"/>
+              <animate attributeName="y" from="${padT + innerH}" to="${y}" dur="0.45s" fill="freeze"/>
+            </rect>
+            <text x="${x + barW / 2}" y="${Math.max(14, y - 6)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">${fmt(val, 1)}</text>
+            <text x="${x + barW / 2}" y="${padT + innerH + 18}" text-anchor="middle" font-size="10.5" fill="var(--text-muted)" transform="rotate(-18 ${x + barW / 2} ${padT + innerH + 18})">${escapeHtml(d.label.length > 10 ? d.label.slice(0, 9) + "…" : d.label)}</text>
+          `;
+        });
+
+        let avgSvg = "";
+        if (avgLine !== null && !Number.isNaN(avgLine)) {
+          const ay = yOf(avgLine);
+          avgSvg = `<line x1="${padL}" y1="${ay}" x2="${W - padR}" y2="${ay}" stroke="#e11d48" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="${W - padR}" y="${Math.max(12, ay - 5)}" text-anchor="start" font-size="10.5" font-weight="700" fill="#e11d48">میانگین: ${fmt(avgLine, 2)}</text>`;
+        }
+
+        return `<svg viewBox="0 0 ${W} ${H}">${grid}${bars}${avgSvg}</svg>`;
+      }
+
+      function renderLineChartSVG(labels, series) {
+        if (!labels.length || !series.length) return `<div class="empty-state">داده‌ای برای نمایش نمودار نیست.</div>`;
+        const W = 620, H = 250, padL = 42, padR = 24, padT = 22, padB = 42;
+        const innerW = W - padL - padR, innerH = H - padT - padB;
+        const xOf = i => padL + (labels.length === 1 ? innerW / 2 : (innerW / (labels.length - 1)) * i);
+        const yOf = v => padT + innerH - (clamp(v, 0, 20) / 20) * innerH;
+
+        let grid = "";
+        for (let i = 0; i <= 4; i++) {
+          const val = i * 5;
+          const y = yOf(val);
+          grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="4 4"/>`;
+          grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-soft)">${fmt(val, 0)}</text>`;
+        }
+        labels.forEach((lbl, i) => {
+          grid += `<text x="${xOf(i)}" y="${H - 14}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-muted)">${escapeHtml(lbl)}</text>`;
+        });
+
+        let paths = "";
+        series.forEach(s => {
+          const pts = s.values.map((v, i) => v === null ? null : { x: xOf(i), y: yOf(v), v, lbl: labels[i] }).filter(Boolean);
+          if (!pts.length) return;
+          const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
+          if (s.area && pts.length > 1) {
+            const areaD = `${d} L ${pts[pts.length - 1].x} ${padT + innerH} L ${pts[0].x} ${padT + innerH} Z`;
+            paths += `<path d="${areaD}" fill="${s.color}" opacity="0.11"/>`;
+          }
+          paths += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+          pts.forEach(p => {
+            const tip = escapeHtml(`<b>${s.name}</b><br/>${p.lbl}: ${fmt(p.v, 2)}`);
+            paths += `<circle cx="${p.x}" cy="${p.y}" r="5.2" fill="var(--bg-elev)" stroke="${s.color}" stroke-width="2.6" data-tip="${tip}" style="cursor:pointer"/>`;
+          });
+        });
+
+        return `<svg viewBox="0 0 ${W} ${H}">${grid}${paths}</svg>`;
+      }
+
+      function renderDonutSVG(items) {
+        const total = items.reduce((a, b) => a + b.value, 0);
+        if (!total) return `<div class="empty-state">دانش‌آموزی برای نمایش توزیع وجود ندارد.</div>`;
+        const size = 210, cx = size / 2, cy = size / 2, r = 74, strokeW = 28;
+        const circ = 2 * Math.PI * r;
+        let offset = 0;
+        let segs = "";
+        items.forEach(it => {
+          if (!it.value) return;
+          const frac = it.value / total;
+          const dash = frac * circ;
+          const tip = escapeHtml(`<b>${it.label}</b><br/>${fmt(it.value, 0)} نفر (${fmt(frac * 100, 1)}%)`);
+          segs += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${it.color}" stroke-width="${strokeW}"
+            stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"
+            data-tip="${tip}" style="cursor:pointer;transition:opacity .15s"/>`;
+          offset += dash;
+        });
+
+        const legend = items.map(it => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:4px 0">
+            <span style="display:flex;align-items:center;gap:7px"><span style="width:10px;height:10px;border-radius:3px;background:${it.color};display:inline-block"></span>${escapeHtml(it.label)}</span>
+            <b>${fmt(it.value, 0)} نفر</b>
+          </div>`).join("");
+
+        return `
+          <div style="display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap">
+            <div style="width:200px;flex-shrink:0">
+              <svg viewBox="0 0 ${size} ${size}">
+                <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--bg-soft)" stroke-width="${strokeW}"/>
+                ${segs}
+                <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="22" font-weight="800" fill="var(--text)">${fmt(total, 0)}</text>
+                <text x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="11" fill="var(--text-soft)">دانش‌آموز</text>
+              </svg>
+            </div>
+            <div style="flex:1;min-width:150px">${legend}</div>
+          </div>`;
+      }
+
+      function renderRadarSVG(labels, seriesA, seriesB) {
+        if (labels.length < 3) return `<div class="empty-state">برای نمودار راداری حداقل ۳ درس فعال لازم است.</div>`;
+        const W = 380, H = 290, cx = W / 2, cy = H / 2 + 4, R = 98;
+        const n = labels.length;
+        const angle = i => -Math.PI / 2 + (2 * Math.PI * i) / n;
+        const pt = (val, i) => {
+          const r = (clamp(val ?? 0, 0, 20) / 20) * R;
+          return [cx + Math.cos(angle(i)) * r, cy + Math.sin(angle(i)) * r];
+        };
+
+        let web = "";
+        [5, 10, 15, 20].forEach(level => {
+          const pts = labels.map((_, i) => pt(level, i).join(",")).join(" ");
+          web += `<polygon points="${pts}" fill="none" stroke="var(--border)" stroke-width="1"/>`;
+        });
+        labels.forEach((lbl, i) => {
+          const [x, y] = pt(20, i);
+          const [lx, ly] = [cx + Math.cos(angle(i)) * (R + 22), cy + Math.sin(angle(i)) * (R + 18)];
+          web += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--border)"/>`;
+          web += `<text x="${lx}" y="${ly + 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-muted)">${escapeHtml(lbl.length > 9 ? lbl.slice(0, 8) + "…" : lbl)}</text>`;
+        });
+
+        const drawPoly = (arr, color, name) => {
+          const pts = arr.map((v, i) => pt(v, i));
+          const pStr = pts.map(p => p.join(",")).join(" ");
+          let s = `<polygon points="${pStr}" fill="${color}" fill-opacity="0.2" stroke="${color}" stroke-width="2.2"/>`;
+          pts.forEach((p, i) => {
+            const tip = escapeHtml(`<b>${name}</b><br/>${labels[i]}: ${fmt(arr[i], 2)}`);
+            s += `<circle cx="${p[0]}" cy="${p[1]}" r="3.8" fill="${color}" data-tip="${tip}" style="cursor:pointer"/>`;
+          });
+          return s;
+        };
+
+        return `<svg viewBox="0 0 ${W} ${H}">${web}${drawPoly(seriesB.values, "#94a3b8", seriesB.name)}${drawPoly(seriesA.values, "#3b4fd8", seriesA.name)}</svg>`;
+      }
+
+      function renderHistogramSVG(values, binsCount = 6, unit = "") {
+        const arr = values.filter(v => Number.isFinite(v));
+        if (!arr.length) return `<div class="empty-state">داده‌ای برای نمایش توزیع تراز نیست.</div>`;
+        const min = Math.min(...arr), max = Math.max(...arr);
+        const span = max - min || 1000;
+        const binSize = span / binsCount;
+        const bins = Array.from({ length: binsCount }, (_, i) => ({
+          from: min + i * binSize,
+          to: min + (i + 1) * binSize,
+          count: 0,
+        }));
+        arr.forEach(v => {
+          let idx = Math.floor((v - min) / binSize);
+          if (idx >= binsCount) idx = binsCount - 1;
+          bins[idx].count++;
+        });
+        const maxCount = Math.max(...bins.map(b => b.count), 1);
+        return renderBarChartSVG(
+          bins.map(b => ({ label: `${fmt(b.from, 0)}`, value: b.count, color: "#3b4fd8" })),
+          { maxVal: maxCount, unit: " نفر" }
+        );
+      }
+
+      /* ========================
+         ناوبری و هدر
+      ======================== */
+      function renderChrome() {
+        const sidebarNav = document.getElementById("sidebarNav");
+        const bottomNav = document.getElementById("bottomNav");
+        sidebarNav.innerHTML = NAV_ITEMS.map(it => `
+          <button class="nav-btn ${ui.page === it.id ? "active" : ""}" data-page="${it.id}">
+            ${it.icon}<span>${it.title.split(" (")[0]}</span>
+          </button>`).join("");
+        bottomNav.innerHTML = `<div class="bottom-nav-inner">${NAV_ITEMS.map(it => `
+          <button class="bnav-btn ${ui.page === it.id ? "active" : ""}" data-page="${it.id}">
+            ${it.icon}<span>${it.label}</span>
+          </button>`).join("")}</div>`;
+
+        document.querySelectorAll("[data-page]").forEach(btn => {
+          btn.onclick = () => {
+            ui.page = btn.getAttribute("data-page");
+            renderAll();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          };
+        });
+
+        const current = NAV_ITEMS.find(i => i.id === ui.page);
+        document.getElementById("pageTitle").textContent = current ? current.title : "";
+
+        const clsSel = document.getElementById("globalClassSelect");
+        clsSel.innerHTML = state.classes.length
+          ? state.classes.map(c => `<option value="${c.id}" ${c.id === state.activeClassId ? "selected" : ""}>${escapeHtml(c.name)} (${escapeHtml(c.grade)})</option>`).join("")
+          : `<option value="">بدون کلاس</option>`;
+        clsSel.onchange = () => {
+          state.activeClassId = clsSel.value;
+          ui.dashStudentId = "";
+          ui.reportStudentId = "";
+          ui.gradeSubjectId = "";
+          ui.selectedQuizId = "";
+          ui.tarazStudentId = "";
+          saveState();
+          renderAll();
+        };
+
+        document.getElementById("btnToggleDigits").textContent = state.settings.digits === "fa" ? "۱۲" : "12";
+        document.documentElement.setAttribute("data-theme", state.settings.theme);
+        document.getElementById("themeIcon").innerHTML = state.settings.theme === "dark"
+          ? `<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>`
+          : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>`;
+      }
+
+      document.getElementById("btnToggleTheme").onclick = () => {
+        state.settings.theme = state.settings.theme === "dark" ? "light" : "dark";
+        saveState();
+        renderChrome();
+      };
+      document.getElementById("btnToggleDigits").onclick = () => {
+        state.settings.digits = state.settings.digits === "fa" ? "en" : "fa";
+        saveState();
+        renderAll();
+      };
+
+      /* ========================
+         رندر اصلی صفحات
+      ======================== */
+      function renderAll() {
+        renderChrome();
+        const container = document.getElementById("appContent");
+        if (ui.page === "dashboard") renderDashboard(container);
+        else if (ui.page === "students") renderStudentsPage(container);
+        else if (ui.page === "report") renderReportPage(container);
+        else if (ui.page === "quiz") renderQuizPage(container);
+        else if (ui.page === "taraz") renderTarazPage(container);
+        else if (ui.page === "settings") renderSettingsPage(container);
+        bindSvgTooltips(container);
+      }
+
+      /* ========================
+         ۱. داشبورد مدیریتی پویا
+      ======================== */
+      function renderDashboard(root) {
+        const cls = getActiveClass();
+        if (!cls) {
+          root.innerHTML = `<div class="card empty-state"><h4>هنوز کلاسی تعریف نشده است</h4><p>از بخش دانش‌آموزان و ثبت نمرات اولین کلاس خود را ایجاد کنید.</p><button class="btn btn-primary" onclick="window.__openClassModal()">ایجاد کلاس جدید</button></div>`;
+          return;
+        }
+        const subs = getEnabledSubjects(cls);
+        const passScore = Number(state.settings.passScore) || 10;
+        const period = ui.dashPeriod;
+        const search = ui.dashSearch.trim().toLowerCase();
+
+        const studentStats = cls.students.map(st => ({
+          student: st,
+          name: `${st.firstName} ${st.lastName}`,
+          avg: calcStudentAvg(st, cls, period, true),
+          t1: calcStudentAvg(st, cls, "t1", true),
+          t2: calcStudentAvg(st, cls, "t2", true),
+        }));
+
+        const filtered = studentStats.filter(s => !search || s.name.toLowerCase().includes(search) || (s.student.code || "").includes(toEnDigits(search)));
+        const avgs = studentStats.map(s => s.avg).filter(v => v !== null);
+        const classAvg = avgs.length ? avgs.reduce((a, b) => a + b, 0) / avgs.length : null;
+        const maxAvg = avgs.length ? Math.max(...avgs) : null;
+        const minAvg = avgs.length ? Math.min(...avgs) : null;
+        const passCount = avgs.filter(v => v >= passScore).length;
+        const passRate = avgs.length ? (passCount / avgs.length) * 100 : null;
+        const needAttention = avgs.filter(v => v < passScore).length;
+
+        const t1List = studentStats.map(s => s.t1).filter(v => v !== null);
+        const t2List = studentStats.map(s => s.t2).filter(v => v !== null);
+        const prog = (t1List.length && t2List.length)
+          ? (t2List.reduce((a, b) => a + b, 0) / t2List.length) - (t1List.reduce((a, b) => a + b, 0) / t1List.length)
+          : null;
+
+        // Subject averages
+        const subAvgData = subs.map(s => {
+          const vals = cls.students.map(st => calcSubjectPeriod(st.grades?.[s.id], period)).filter(v => v !== null);
+          return {
+            label: s.name,
+            value: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0,
+          };
+        });
+
+        // Selected student for line & radar comparison
+        if (!ui.dashStudentId && cls.students.length) ui.dashStudentId = cls.students[0].id;
+        const selStudent = cls.students.find(s => s.id === ui.dashStudentId) || null;
+
+        const pKeys = ["c1", "e1", "c2", "e2"];
+        const pNames = ["مستمر ۱", "پایانی ۱", "مستمر ۲", "پایانی ۲"];
+        const classTrend = pKeys.map(pk => {
+          const vs = cls.students.map(st => calcStudentAvg(st, cls, pk, true)).filter(v => v !== null);
+          return vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null;
+        });
+        const lineSeries = [{ name: "میانگین کلاس", color: "#3b4fd8", area: true, values: classTrend }];
+        if (selStudent) {
+          lineSeries.push({
+            name: `${selStudent.firstName} ${selStudent.lastName}`,
+            color: "#0d9488",
+            area: false,
+            values: pKeys.map(pk => calcStudentAvg(selStudent, cls, pk, true)),
+          });
+        }
+
+        // Distribution donut
+        const dist = [
+          { label: "خیلی خوب (۱۸-۲۰)", color: "#0d9488", value: avgs.filter(v => v >= 18).length },
+          { label: "خوب (۱۵-۱۸)", color: "#3b4fd8", value: avgs.filter(v => v >= 15 && v < 18).length },
+          { label: "قابل قبول (۱۲-۱۵)", color: "#6366f1", value: avgs.filter(v => v >= 12 && v < 15).length },
+          { label: "نیاز به تلاش (۱۰-۱۲)", color: "#d97706", value: avgs.filter(v => v >= passScore && v < 12).length },
+          { label: "نیازمند توجه (زیر ۱۰)", color: "#e11d48", value: avgs.filter(v => v < passScore).length },
+        ];
+
+        // Top students horizontal bars
+        const topRanked = [...filtered].filter(s => s.avg !== null).sort((a, b) => b.avg - a.avg).slice(0, 8);
+
+        root.innerHTML = `
+          <div class="card" style="margin-bottom:16px;padding:14px 16px">
+            <div class="filter-bar" style="margin-bottom:0">
+              <div class="field">
+                <label>بازه ارزشیابی</label>
+                <select class="select" id="dashPeriodSel">
+                  ${Object.entries(PERIOD_LABELS).map(([k, v]) => `<option value="${k}" ${k === period ? "selected" : ""}>${v}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field">
+                <label>دانش‌آموز منتخب (مقایسه در نمودار خطی و راداری)</label>
+                <select class="select" id="dashStudentSel">
+                  ${cls.students.map(st => `<option value="${st.id}" ${st.id === ui.dashStudentId ? "selected" : ""}>${escapeHtml(st.firstName + " " + st.lastName)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field">
+                <label>جستجوی دانش‌آموز</label>
+                <input class="input" id="dashSearchInput" placeholder="نام یا کد دانش‌آموزی..." value="${escapeHtml(ui.dashSearch)}" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-6" style="margin-bottom:16px">
+            <div class="kpi-card" style="--kpi-color:#3b4fd8">
+              <div class="kpi-label">تعداد دانش‌آموزان</div>
+              <div class="kpi-value">${fmt(cls.students.length, 0)}</div>
+              <div class="kpi-meta">${escapeHtml(cls.name)} • ${fmt(subs.length, 0)} درس</div>
+            </div>
+            <div class="kpi-card" style="--kpi-color:#0d9488">
+              <div class="kpi-label">معدل کل کلاس</div>
+              <div class="kpi-value">${fmt(classAvg, 2)}</div>
+              <div class="kpi-meta">${PERIOD_LABELS[period]}</div>
+            </div>
+            <div class="kpi-card" style="--kpi-color:#0d9488">
+              <div class="kpi-label">بالاترین / پایین‌ترین</div>
+              <div class="kpi-value" style="font-size:18px">${fmt(maxAvg, 2)} / ${fmt(minAvg, 2)}</div>
+              <div class="kpi-meta">دامنه عملکرد کلاس</div>
+            </div>
+            <div class="kpi-card" style="--kpi-color:#3b4fd8">
+              <div class="kpi-label">درصد قبولی</div>
+              <div class="kpi-value">${passRate !== null ? fmt(passRate, 1) + "%" : "—"}</div>
+              <div class="kpi-meta">${fmt(passCount, 0)} نفر (≥ ${fmt(passScore, 0)})</div>
+            </div>
+            <div class="kpi-card" style="--kpi-color:${prog !== null && prog < 0 ? "#e11d48" : "#d97706"}">
+              <div class="kpi-label">پیشرفت نوبت ۱ ← ۲</div>
+              <div class="kpi-value">${prog !== null ? (prog >= 0 ? "+" : "") + fmt(prog, 2) : "—"}</div>
+              <div class="kpi-meta">تغییر میانگین کلاس</div>
+            </div>
+            <div class="kpi-card" style="--kpi-color:#e11d48">
+              <div class="kpi-label">نیازمند توجه</div>
+              <div class="kpi-value">${fmt(needAttention, 0)}</div>
+              <div class="kpi-meta">معدل زیر ${fmt(passScore, 0)}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:16px">
+            <div class="card">
+              <div class="card-header">
+                <div><h3 class="card-title">میانگین کلاس در هر درس</h3><div class="card-sub">همراه با خط میانگین کل (${PERIOD_LABELS[period]})</div></div>
+              </div>
+              <div class="chart-box">${renderBarChartSVG(subAvgData, { maxVal: 20, avgLine: classAvg })}</div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div><h3 class="card-title">روند پیشرفت تحصیلی</h3><div class="card-sub">میانگین کلاس در مقایسه با ${selStudent ? escapeHtml(selStudent.firstName + " " + selStudent.lastName) : "—"}</div></div>
+              </div>
+              <div class="chart-box">${renderLineChartSVG(pNames, lineSeries)}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">توزیع سطح عملکرد</h3></div>
+              ${renderDonutSVG(dist)}
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div><h3 class="card-title">پروفایل درسی (راداری)</h3><div class="card-sub">${selStudent ? escapeHtml(selStudent.firstName + " " + selStudent.lastName) : ""} در برابر میانگین کلاس</div></div>
+              </div>
+              <div class="chart-box">
+                ${selStudent ? renderRadarSVG(
+                  subs.map(s => s.name),
+                  { name: selStudent.firstName + " " + selStudent.lastName, values: subs.map(s => calcSubjectPeriod(selStudent.grades?.[s.id], period) ?? 0) },
+                  { name: "میانگین کلاس", values: subAvgData.map(d => d.value) }
+                ) : `<div class="empty-state">دانش‌آموزی انتخاب نشده است.</div>`}
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">رتبه‌بندی برترین‌های کلاس</h3></div>
+              ${topRanked.length ? topRanked.map((item, idx) => `
+                <div style="margin-bottom:10px">
+                  <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px">
+                    <span><b>${fmt(idx + 1, 0)}.</b> ${escapeHtml(item.name)}</span>
+                    <b style="color:${item.avg >= 18 ? "var(--teal)" : item.avg >= 15 ? "var(--primary)" : item.avg < passScore ? "var(--rose)" : "var(--amber)"}">${fmt(item.avg, 2)}</b>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${clamp((item.avg / 20) * 100, 0, 100)}%;background:${item.avg >= 18 ? "#0d9488" : item.avg >= 15 ? "#3b4fd8" : item.avg < passScore ? "#e11d48" : "#d97706"}"></div></div>
+                </div>`).join("") : `<div class="empty-state">نتیجه‌ای یافت نشد.</div>`}
+            </div>
+          </div>
+        `;
+
+        document.getElementById("dashPeriodSel").onchange = e => { ui.dashPeriod = e.target.value; renderAll(); };
+        document.getElementById("dashStudentSel").onchange = e => { ui.dashStudentId = e.target.value; renderAll(); };
+        document.getElementById("dashSearchInput").oninput = e => { ui.dashSearch = e.target.value; renderAll(); };
+      }
+
+      /* ========================
+         ۲. دانش‌آموزان و ثبت نمرات
+      ======================== */
+      function renderStudentsPage(root) {
+        const cls = getActiveClass();
+        const classHeader = `
+          <div class="card" style="margin-bottom:16px;padding:14px 16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <div class="tabs">
+                <button class="tab-btn ${ui.studentSubTab === "grades" ? "active" : ""}" data-stab="grades">جدول ورود سریع نمرات</button>
+                <button class="tab-btn ${ui.studentSubTab === "list" ? "active" : ""}" data-stab="list">مدیریت دانش‌آموزان</button>
+                <button class="tab-btn ${ui.studentSubTab === "subjects" ? "active" : ""}" data-stab="subjects">مدیریت دروس و ضرایب</button>
+              </div>
+              <div class="toolbar">
+                <button class="btn btn-outline btn-sm" id="btnNewClass">+ کلاس جدید</button>
+                ${cls ? `<button class="btn btn-outline btn-sm" id="btnEditClass">ویرایش کلاس</button>` : ""}
+                ${cls && state.classes.length > 1 ? `<button class="btn btn-ghost btn-sm" style="color:var(--rose)" id="btnDelClass">حذف کلاس</button>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+
+        if (!cls) {
+          root.innerHTML = classHeader + `<div class="card empty-state"><h4>کلاسی وجود ندارد</h4><button class="btn btn-primary" onclick="window.__openClassModal()">ایجاد اولین کلاس</button></div>`;
+          bindStudentTabHeader(cls);
+          return;
+        }
+
+        const subs = getEnabledSubjects(cls);
+        if (!ui.gradeSubjectId && subs.length) ui.gradeSubjectId = subs[0].id;
+
+        let body = "";
+        if (ui.studentSubTab === "grades") {
+          const isByPeriod = ui.gradeMode === "byPeriod";
+          const selSub = subs.find(s => s.id === ui.gradeSubjectId) || subs[0];
+
+          body = `
+            <div class="card">
+              <div class="card-header">
+                <div class="toolbar">
+                  <select class="select" style="width:auto" id="gradeModeSel">
+                    <option value="byPeriod" ${isByPeriod ? "selected" : ""}>همه دروس برای یک بازه</option>
+                    <option value="bySubject" ${!isByPeriod ? "selected" : ""}>همه نوبت‌ها برای یک درس</option>
+                  </select>
+                  ${isByPeriod ? `
+                    <select class="select" style="width:auto" id="gradePeriodSel">
+                      <option value="c1" ${ui.gradePeriod === "c1" ? "selected" : ""}>مستمر اول</option>
+                      <option value="e1" ${ui.gradePeriod === "e1" ? "selected" : ""}>پایانی اول</option>
+                      <option value="c2" ${ui.gradePeriod === "c2" ? "selected" : ""}>مستمر دوم</option>
+                      <option value="e2" ${ui.gradePeriod === "e2" ? "selected" : ""}>پایانی دوم</option>
+                    </select>` : `
+                    <select class="select" style="width:auto" id="gradeSubjectSel">
+                      ${subs.map(s => `<option value="${s.id}" ${s.id === ui.gradeSubjectId ? "selected" : ""}>${escapeHtml(s.name)}</option>`).join("")}
+                    </select>`}
+                </div>
+                <div class="toolbar">
+                  <button class="btn btn-soft btn-sm" id="btnDlSample">دانلود نمونه اکسل</button>
+                  <label class="btn btn-outline btn-sm" style="cursor:pointer">
+                    ورود اکسل / CSV
+                    <input type="file" id="excelImportInput" accept=".csv,.tsv,.xls,.xlsx" hidden />
+                  </label>
+                  <button class="btn btn-teal btn-sm" id="btnExportXls">خروجی اکسل (XLS)</button>
+                  <button class="btn btn-outline btn-sm" id="btnExportCsv">خروجی CSV</button>
+                </div>
+              </div>
+
+              ${!cls.students.length ? `<div class="empty-state"><h4>دانش‌آموزی در این کلاس ثبت نشده است</h4><p>از تب «مدیریت دانش‌آموزان» یا ورود اکسل استفاده کنید.</p></div>` : `
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    ${isByPeriod ? `
+                      <tr>
+                        <th>ردیف</th>
+                        <th class="text-right">نام و نام خانوادگی</th>
+                        ${subs.map(s => `<th>${escapeHtml(s.name)}<div style="font-size:10px;font-weight:500">ضریب ${fmt(s.coef, 0)}</div></th>`).join("")}
+                        <th>معدل وزنی</th>
+                        <th>معدل ساده</th>
+                      </tr>` : `
+                      <tr>
+                        <th>ردیف</th>
+                        <th class="text-right">نام و نام خانوادگی</th>
+                        <th>مستمر ۱</th><th>پایانی ۱</th><th>نوبت ۱</th>
+                        <th>مستمر ۲</th><th>پایانی ۲</th><th>نوبت ۲</th>
+                        <th>سالانه</th><th>وضعیت</th>
+                      </tr>`}
+                  </thead>
+                  <tbody>
+                    ${cls.students.map((st, idx) => {
+                      if (isByPeriod) {
+                        const wAvg = calcStudentAvg(st, cls, ui.gradePeriod, true);
+                        const sAvg = calcStudentAvg(st, cls, ui.gradePeriod, false);
+                        return `<tr>
+                          <td>${fmt(idx + 1, 0)}</td>
+                          <td class="text-right"><b>${escapeHtml(st.firstName + " " + st.lastName)}</b></td>
+                          ${subs.map(s => {
+                            const val = st.grades?.[s.id]?.[ui.gradePeriod];
+                            const clsName = val === null || val === undefined ? "" : (val < state.settings.passScore ? "low" : val >= 18 ? "high" : "");
+                            return `<td><input class="grade-input ${clsName}" data-st="${st.id}" data-sub="${s.id}" data-pk="${ui.gradePeriod}" value="${val !== null && val !== undefined ? fmt(val, 2) : ""}" inputmode="decimal" /></td>`;
+                          }).join("")}
+                          <td><b>${fmt(wAvg, 2)}</b></td>
+                          <td>${fmt(sAvg, 2)}</td>
+                        </tr>`;
+                      } else {
+                        const g = st.grades?.[selSub.id] || {};
+                        const t1 = calcSubjectPeriod(g, "t1");
+                        const t2 = calcSubjectPeriod(g, "t2");
+                        const ann = calcSubjectPeriod(g, "annual");
+                        const stLbl = getStatusLabel(ann);
+                        return `<tr>
+                          <td>${fmt(idx + 1, 0)}</td>
+                          <td class="text-right"><b>${escapeHtml(st.firstName + " " + st.lastName)}</b></td>
+                          <td><input class="grade-input" data-st="${st.id}" data-sub="${selSub.id}" data-pk="c1" value="${g.c1 !== undefined && g.c1 !== null ? fmt(g.c1, 2) : ""}" inputmode="decimal"/></td>
+                          <td><input class="grade-input" data-st="${st.id}" data-sub="${selSub.id}" data-pk="e1" value="${g.e1 !== undefined && g.e1 !== null ? fmt(g.e1, 2) : ""}" inputmode="decimal"/></td>
+                          <td><b>${fmt(t1, 2)}</b></td>
+                          <td><input class="grade-input" data-st="${st.id}" data-sub="${selSub.id}" data-pk="c2" value="${g.c2 !== undefined && g.c2 !== null ? fmt(g.c2, 2) : ""}" inputmode="decimal"/></td>
+                          <td><input class="grade-input" data-st="${st.id}" data-sub="${selSub.id}" data-pk="e2" value="${g.e2 !== undefined && g.e2 !== null ? fmt(g.e2, 2) : ""}" inputmode="decimal"/></td>
+                          <td><b>${fmt(t2, 2)}</b></td>
+                          <td><b>${fmt(ann, 2)}</b></td>
+                          <td><span class="badge ${stLbl.cls}">${stLbl.text}</span></td>
+                        </tr>`;
+                      }
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>`}
+            </div>
+          `;
+        } else if (ui.studentSubTab === "list") {
+          body = `
+            <div class="card">
+              <div class="card-header">
+                <div><h3 class="card-title">فهرست دانش‌آموزان کلاس ${escapeHtml(cls.name)}</h3><div class="card-sub">${fmt(cls.students.length, 0)} دانش‌آموز ثبت‌شده</div></div>
+                <div class="toolbar">
+                  <button class="btn btn-primary btn-sm" id="btnAddStudent">+ افزودن دانش‌آموز</button>
+                  <button class="btn btn-soft btn-sm" id="btnBulkAdd">افزودن گروهی اسامی</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>ردیف</th><th class="text-right">نام</th><th class="text-right">نام خانوادگی</th><th>نام پدر</th><th>کد دانش‌آموزی</th><th>معدل سالانه</th><th>عملیات</th></tr></thead>
+                  <tbody>
+                    ${cls.students.map((st, i) => `
+                      <tr>
+                        <td>${fmt(i + 1, 0)}</td>
+                        <td class="text-right"><b>${escapeHtml(st.firstName)}</b></td>
+                        <td class="text-right"><b>${escapeHtml(st.lastName)}</b></td>
+                        <td>${escapeHtml(st.fatherName || "—")}</td>
+                        <td>${escapeHtml(st.code || "—")}</td>
+                        <td><b>${fmt(calcStudentAvg(st, cls, "annual", true), 2)}</b></td>
+                        <td>
+                          <button class="btn btn-ghost btn-sm" data-edit-st="${st.id}">ویرایش</button>
+                          <button class="btn btn-ghost btn-sm" style="color:var(--rose)" data-del-st="${st.id}">حذف</button>
+                        </td>
+                      </tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        } else {
+          body = `
+            <div class="card">
+              <div class="card-header">
+                <div><h3 class="card-title">مدیریت دروس و ضرایب (${escapeHtml(cls.grade)})</h3><div class="card-sub">فعال/غیرفعال‌سازی دروس، تغییر ضریب و افزودن درس دلخواه</div></div>
+                <button class="btn btn-primary btn-sm" id="btnAddCustomSubject">+ افزودن درس دلخواه</button>
+              </div>
+              <div class="subject-grid">
+                ${cls.subjects.map(s => `
+                  <div class="subject-item ${s.enabled !== false ? "active" : ""}">
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:13px">
+                      <input type="checkbox" data-sub-toggle="${s.id}" ${s.enabled !== false ? "checked" : ""} />
+                      ${escapeHtml(s.name)}
+                    </label>
+                    <div style="display:flex;align-items:center;gap:5px;font-size:12px">
+                      <span>ضریب:</span>
+                      <input class="grade-input" style="width:48px" data-sub-coef="${s.id}" value="${fmt(s.coef, 1)}" inputmode="decimal" />
+                    </div>
+                  </div>`).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        root.innerHTML = classHeader + body;
+        bindStudentTabHeader(cls);
+
+        if (ui.studentSubTab === "grades") {
+          const gm = document.getElementById("gradeModeSel");
+          if (gm) gm.onchange = e => { ui.gradeMode = e.target.value; renderAll(); };
+          const gp = document.getElementById("gradePeriodSel");
+          if (gp) gp.onchange = e => { ui.gradePeriod = e.target.value; renderAll(); };
+          const gs = document.getElementById("gradeSubjectSel");
+          if (gs) gs.onchange = e => { ui.gradeSubjectId = e.target.value; renderAll(); };
+
+          const inputs = Array.from(root.querySelectorAll(".grade-input[data-st]"));
+          inputs.forEach((inp, idx) => {
+            inp.addEventListener("change", () => {
+              const raw = inp.value.trim();
+              const st = cls.students.find(x => x.id === inp.dataset.st);
+              if (!st) return;
+              if (!st.grades) st.grades = {};
+              if (!st.grades[inp.dataset.sub]) st.grades[inp.dataset.sub] = {};
+              if (raw === "") {
+                st.grades[inp.dataset.sub][inp.dataset.pk] = null;
+                inp.classList.remove("invalid", "low", "high");
+                saveState();
+                return;
+              }
+              const val = parseNum(raw);
+              if (val === null || val < 0 || val > 20) {
+                inp.classList.add("invalid");
+                toast("نمره باید عددی بین ۰ تا ۲۰ باشد.", "warn");
+                return;
+              }
+              st.grades[inp.dataset.sub][inp.dataset.pk] = val;
+              inp.value = fmt(val, 2);
+              inp.classList.remove("invalid");
+              inp.classList.toggle("low", val < state.settings.passScore);
+              inp.classList.toggle("high", val >= 18);
+              saveState();
+            });
+            inp.addEventListener("keydown", e => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                if (inputs[idx + 1]) inputs[idx + 1].focus();
+              }
+            });
+          });
+
+          const btnDl = document.getElementById("btnDlSample");
+          if (btnDl) btnDl.onclick = () => downloadSampleGradesXls(cls);
+          const btnXls = document.getElementById("btnExportXls");
+          if (btnXls) btnXls.onclick = () => exportGradesXls(cls);
+          const btnCsv = document.getElementById("btnExportCsv");
+          if (btnCsv) btnCsv.onclick = () => exportGradesCsv(cls);
+          const imp = document.getElementById("excelImportInput");
+          if (imp) imp.onchange = e => handleGradesImport(e.target.files[0], cls);
+        } else if (ui.studentSubTab === "list") {
+          document.getElementById("btnAddStudent").onclick = () => openStudentModal(cls);
+          document.getElementById("btnBulkAdd").onclick = () => openBulkStudentModal(cls);
+          root.querySelectorAll("[data-edit-st]").forEach(b => b.onclick = () => {
+            const st = cls.students.find(x => x.id === b.dataset.editSt);
+            if (st) openStudentModal(cls, st);
+          });
+          root.querySelectorAll("[data-del-st]").forEach(b => b.onclick = () => {
+            const st = cls.students.find(x => x.id === b.dataset.delSt);
+            if (!st) return;
+            confirmDialog("حذف دانش‌آموز", `آیا از حذف «${st.firstName} ${st.lastName}» مطمئن هستید؟`, () => {
+              cls.students = cls.students.filter(x => x.id !== st.id);
+              saveState();
+              renderAll();
+              toast("دانش‌آموز حذف شد.", "success");
+            }, "حذف", true);
+          });
+        } else {
+          document.getElementById("btnAddCustomSubject").onclick = () => openAddSubjectModal(cls);
+          root.querySelectorAll("[data-sub-toggle]").forEach(cb => cb.onchange = () => {
+            const s = cls.subjects.find(x => x.id === cb.dataset.subToggle);
+            if (s) { s.enabled = cb.checked; saveState(); renderAll(); }
+          });
+          root.querySelectorAll("[data-sub-coef]").forEach(inp => inp.onchange = () => {
+            const s = cls.subjects.find(x => x.id === inp.dataset.subCoef);
+            const val = parseNum(inp.value);
+            if (s && val !== null && val > 0) { s.coef = val; saveState(); toast("ضریب ذخیره شد.", "success"); }
+          });
+        }
+      }
+
+      function bindStudentTabHeader(cls) {
+        document.querySelectorAll("[data-stab]").forEach(b => b.onclick = () => {
+          ui.studentSubTab = b.dataset.stab;
+          renderAll();
+        });
+        const btnNew = document.getElementById("btnNewClass");
+        if (btnNew) btnNew.onclick = () => openClassModal();
+        const btnEdit = document.getElementById("btnEditClass");
+        if (btnEdit) btnEdit.onclick = () => openClassModal(cls);
+        const btnDel = document.getElementById("btnDelClass");
+        if (btnDel) btnDel.onclick = () => {
+          confirmDialog("حذف کلاس", `کلاس «${cls.name}» و تمام نمرات آن حذف شود؟`, () => {
+            state.classes = state.classes.filter(c => c.id !== cls.id);
+            state.activeClassId = state.classes[0]?.id || "";
+            saveState();
+            renderAll();
+            toast("کلاس حذف شد.", "success");
+          }, "حذف کلاس", true);
+        };
+      }
+
+      window.__openClassModal = () => openClassModal();
+      function openClassModal(existing = null) {
+        openModal({
+          title: existing ? "ویرایش کلاس" : "ایجاد کلاس جدید",
+          bodyHtml: `
+            <div class="grid" style="gap:12px">
+              <div class="field"><label>نام کلاس/شعبه</label><input class="input" id="mClsName" value="${escapeHtml(existing?.name || "")}" placeholder="مثلاً: دهم انسانی ب" /></div>
+              <div class="field">
+                <label>پایه و مقطع تحصیلی</label>
+                <select class="select" id="mClsGrade" ${existing ? "disabled" : ""}>
+                  ${Object.keys(GRADE_PRESETS).map(g => `<option value="${g}" ${existing?.grade === g ? "selected" : ""}>${g}</option>`).join("")}
+                </select>
+              </div>
+            </div>`,
+          footHtml: `<button class="btn btn-outline" onclick="document.getElementById('modalClose').click()">انصراف</button><button class="btn btn-primary" id="mClsSave">ذخیره</button>`,
+        });
+        document.getElementById("mClsSave").onclick = () => {
+          const name = document.getElementById("mClsName").value.trim();
+          const grade = document.getElementById("mClsGrade").value;
+          if (!name) return toast("نام کلاس را وارد کنید.", "warn");
+          if (existing) {
+            existing.name = name;
+          } else {
+            const preset = GRADE_PRESETS[grade];
+            const catalog = SUBJECT_CATALOG[preset.level];
+            const subjects = catalog.map(s => ({ ...s, enabled: preset.active.includes(s.id) }));
+            const newCls = { id: uid("cls"), name, grade, level: preset.level, subjects, students: [] };
+            state.classes.push(newCls);
+            state.activeClassId = newCls.id;
+          }
+          saveState();
+          closeModal();
+          renderAll();
+          toast("کلاس با موفقیت ذخیره شد.", "success");
+        };
+      }
+
+      function openStudentModal(cls, existing = null) {
+        openModal({
+          title: existing ? "ویرایش دانش‌آموز" : "افزودن دانش‌آموز جدید",
+          bodyHtml: `
+            <div class="grid grid-2" style="gap:12px">
+              <div class="field"><label>نام</label><input class="input" id="mStFn" value="${escapeHtml(existing?.firstName || "")}" /></div>
+              <div class="field"><label>نام خانوادگی</label><input class="input" id="mStLn" value="${escapeHtml(existing?.lastName || "")}" /></div>
+              <div class="field"><label>نام پدر</label><input class="input" id="mStFa" value="${escapeHtml(existing?.fatherName || "")}" /></div>
+              <div class="field"><label>کد دانش‌آموزی / ملی</label><input class="input" id="mStCode" value="${escapeHtml(existing?.code || "")}" /></div>
+            </div>`,
+          footHtml: `<button class="btn btn-outline" onclick="document.getElementById('modalClose').click()">انصراف</button><button class="btn btn-primary" id="mStSave">ذخیره</button>`,
+        });
+        document.getElementById("mStSave").onclick = () => {
+          const fn = document.getElementById("mStFn").value.trim();
+          const ln = document.getElementById("mStLn").value.trim();
+          if (!fn || !ln) return toast("نام و نام خانوادگی الزامی است.", "warn");
+          const fa = document.getElementById("mStFa").value.trim();
+          const code = toEnDigits(document.getElementById("mStCode").value.trim());
+          if (existing) {
+            existing.firstName = fn; existing.lastName = ln; existing.fatherName = fa; existing.code = code;
+          } else {
+            cls.students.push({ id: uid("st"), firstName: fn, lastName: ln, fatherName: fa, code, grades: {} });
+          }
+          saveState();
+          closeModal();
+          renderAll();
+          toast("اطلاعات دانش‌آموز ثبت شد.", "success");
+        };
+      }
+
+      function openBulkStudentModal(cls) {
+        openModal({
+          title: "افزودن گروهی دانش‌آموزان",
+          bodyHtml: `
+            <div class="field">
+              <label>هر خط یک نام و نام خانوادگی وارد کنید:</label>
+              <textarea class="textarea" id="mBulkTxt" rows="7" placeholder="علی محمدی&#10;زهرا رضایی&#10;حسین کریمی"></textarea>
+            </div>`,
+          footHtml: `<button class="btn btn-outline" onclick="document.getElementById('modalClose').click()">انصراف</button><button class="btn btn-primary" id="mBulkSave">افزودن</button>`,
+        });
+        document.getElementById("mBulkSave").onclick = () => {
+          const lines = document.getElementById("mBulkTxt").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+          if (!lines.length) return toast("هیچ نامی وارد نشده است.", "warn");
+          lines.forEach(line => {
+            const parts = line.split(/\s+/);
+            const firstName = parts[0] || line;
+            const lastName = parts.slice(1).join(" ") || "—";
+            cls.students.push({ id: uid("st"), firstName, lastName, fatherName: "", code: "", grades: {} });
+          });
+          saveState();
+          closeModal();
+          renderAll();
+          toast(`${fmt(lines.length, 0)} دانش‌آموز اضافه شد.`, "success");
+        };
+      }
+
+      function openAddSubjectModal(cls) {
+        openModal({
+          title: "افزودن درس دلخواه",
+          bodyHtml: `
+            <div class="grid grid-2" style="gap:12px">
+              <div class="field"><label>نام درس</label><input class="input" id="mSubName" placeholder="مثلاً: کارآفرینی" /></div>
+              <div class="field"><label>ضریب</label><input class="input" id="mSubCoef" value="2" inputmode="decimal" /></div>
+            </div>`,
+          footHtml: `<button class="btn btn-outline" onclick="document.getElementById('modalClose').click()">انصراف</button><button class="btn btn-primary" id="mSubSave">افزودن</button>`,
+        });
+        document.getElementById("mSubSave").onclick = () => {
+          const name = document.getElementById("mSubName").value.trim();
+          const coef = parseNum(document.getElementById("mSubCoef").value) || 1;
+          if (!name) return toast("نام درس را وارد کنید.", "warn");
+          cls.subjects.push({ id: uid("sub"), name, coef, enabled: true });
+          saveState();
+          closeModal();
+          renderAll();
+          toast("درس جدید اضافه شد.", "success");
+        };
+      }
+
+      /* ========================
+         ورود و خروج اکسل و CSV
+      ======================== */
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function downloadSampleGradesXls(cls) {
+        const subs = getEnabledSubjects(cls);
+        const head = `<tr><th>نام</th><th>نام خانوادگی</th><th>کد</th>${subs.map(s => `<th>${escapeHtml(s.name)}</th>`).join("")}</tr>`;
+        const row = `<tr><td>علی</td><td>رضایی</td><td>1001</td>${subs.map(() => `<td>18.5</td>`).join("")}</tr>`;
+        const html = `<html dir="rtl"><head><meta charset="utf-8"/></head><body><table border="1">${head}${row}</table></body></html>`;
+        downloadFile(`sample_${cls.name}.xls`, html, "application/vnd.ms-excel;charset=utf-8");
+        toast("فایل نمونه اکسل دانلود شد.", "success");
+      }
+
+      function exportGradesXls(cls) {
+        const subs = getEnabledSubjects(cls);
+        const pk = ui.gradePeriod;
+        const head = `<tr style="background:#eef2ff;font-weight:bold"><th>ردیف</th><th>نام</th><th>نام خانوادگی</th><th>کد</th>${subs.map(s => `<th>${escapeHtml(s.name)}</th>`).join("")}<th>معدل وزنی</th></tr>`;
+        const rows = cls.students.map((st, i) => `<tr>
+          <td>${i + 1}</td><td>${escapeHtml(st.firstName)}</td><td>${escapeHtml(st.lastName)}</td><td>${escapeHtml(st.code || "")}</td>
+          ${subs.map(s => `<td>${st.grades?.[s.id]?.[pk] ?? ""}</td>`).join("")}
+          <td>${calcStudentAvg(st, cls, pk, true)?.toFixed(2) ?? ""}</td>
+        </tr>`).join("");
+        const html = `<html dir="rtl"><head><meta charset="utf-8"/></head><body><h3>نمرات ${escapeHtml(cls.name)} - ${PERIOD_LABELS[pk]}</h3><table border="1">${head}${rows}</table></body></html>`;
+        downloadFile(`grades_${cls.name}_${pk}.xls`, html, "application/vnd.ms-excel;charset=utf-8");
+        toast("خروجی اکسل (.xls) آماده شد.", "success");
+      }
+
+      function exportGradesCsv(cls) {
+        const subs = getEnabledSubjects(cls);
+        const pk = ui.gradePeriod;
+        const header = ["نام", "نام خانوادگی", "کد", ...subs.map(s => s.name)].join(",");
+        const lines = cls.students.map(st => [st.firstName, st.lastName, st.code || "", ...subs.map(s => st.grades?.[s.id]?.[pk] ?? "")].join(","));
+        downloadFile(`grades_${cls.name}_${pk}.csv`, "\uFEFF" + [header, ...lines].join("\r\n"), "text/csv;charset=utf-8");
+        toast("خروجی CSV با UTF-8 BOM دانلود شد.", "success");
+      }
+
+      function handleGradesImport(file, cls) {
+        if (!file) return;
+        const name = file.name.toLowerCase();
+        if (name.endsWith(".xlsx")) {
+          if (!navigator.onLine) {
+            return toast("در حالت آفلاین امکان خواندن مستقیم .xlsx نیست؛ لطفاً فایل را با فرمت CSV یا XLS ذخیره کرده و دوباره وارد کنید.", "warn");
+          }
+          toast("در حال بارگذاری مبدل اکسل...", "info");
+          const script = document.createElement("script");
+          script.src = "https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js";
+          script.onload = () => {
+            const reader = new FileReader();
+            reader.onload = ev => {
+              const wb = window.XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
+              const rows = window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
+              previewImportRows(rows, cls);
+            };
+            reader.readAsArrayBuffer(file);
+          };
+          script.onerror = () => toast("خطا در بارگذاری SheetJS. از فرمت CSV یا XLS استفاده کنید.", "error");
+          document.head.appendChild(script);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const text = String(ev.target.result || "");
+          let rows = [];
+          if (name.endsWith(".xls") && text.includes("<table")) {
+            const doc = new DOMParser().parseFromString(text, "text/html");
+            rows = Array.from(doc.querySelectorAll("tr")).map(tr => Array.from(tr.querySelectorAll("th,td")).map(td => td.textContent.trim()));
+          } else {
+            const sep = text.includes("\t") ? "\t" : ",";
+            rows = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(Boolean).map(line => line.split(sep).map(c => c.replace(/^"|"$/g, "").trim()));
+          }
+          previewImportRows(rows, cls);
+        };
+        reader.readAsText(file, "utf-8");
+      }
+
+      function previewImportRows(rows, cls) {
+        if (rows.length < 2) return toast("فایل معتبر یا دارای داده کافی نیست.", "warn");
+        const header = rows[0].map(h => String(h || "").trim());
+        const dataRows = rows.slice(1).filter(r => r.some(c => String(c || "").trim() !== ""));
+        const subs = getEnabledSubjects(cls);
+        openModal({
+          title: "پیش‌نمایش ورود اطلاعات از اکسل/CSV",
+          large: true,
+          bodyHtml: `
+            <p style="font-size:12.5px;color:var(--text-muted);margin-top:0">تعداد <b>${fmt(dataRows.length, 0)}</b> ردیف شناسایی شد. بازه هدف: <b>${PERIOD_LABELS[ui.gradePeriod]}</b></p>
+            <div class="table-wrap" style="max-height:260px">
+              <table class="data-table">
+                <thead><tr>${header.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+                <tbody>${dataRows.slice(0, 8).map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+              </table>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:14px;font-size:13px">
+              <label><input type="radio" name="impMode" value="append" checked /> افزودن / به‌روزرسانی</label>
+              <label><input type="radio" name="impMode" value="replace" /> جایگزینی کل لیست کلاس</label>
+            </div>
+          `,
+          footHtml: `<button class="btn btn-outline" onclick="document.getElementById('modalClose').click()">انصراف</button><button class="btn btn-primary" id="btnConfirmImport">ثبت نهایی</button>`,
+        });
+        document.getElementById("btnConfirmImport").onclick = () => {
+          const mode = document.querySelector("input[name='impMode']:checked").value;
+          if (mode === "replace") cls.students = [];
+          const pk = ui.gradePeriod;
+          dataRows.forEach(r => {
+            const firstName = String(r[0] || "").trim();
+            const lastName = String(r[1] || "").trim() || "—";
+            const code = toEnDigits(String(r[2] || "").trim());
+            if (!firstName) return;
+            let st = cls.students.find(s => (code && s.code === code) || (s.firstName === firstName && s.lastName === lastName));
+            if (!st) {
+              st = { id: uid("st"), firstName, lastName, fatherName: "", code, grades: {} };
+              cls.students.push(st);
+            }
+            header.forEach((h, ci) => {
+              if (ci < 3) return;
+              const sub = subs.find(s => s.name === h || h.includes(s.name));
+              if (!sub) return;
+              const val = parseNum(r[ci]);
+              if (val !== null && val >= 0 && val <= 20) {
+                if (!st.grades[sub.id]) st.grades[sub.id] = {};
+                st.grades[sub.id][pk] = val;
+              }
+            });
+          });
+          saveState();
+          closeModal();
+          renderAll();
+          toast("اطلاعات اکسل با موفقیت ثبت شد.", "success");
+        };
+      }
+
+      /* ========================
+         ۳. صدور و چاپ کارنامه رسمی
+      ======================== */
+      function buildReportCardHtml(st, cls, period) {
+        const subs = getEnabledSubjects(cls);
+        const sSet = state.settings;
+        const wAvg = calcStudentAvg(st, cls, period, true);
+        const sAvg = calcStudentAvg(st, cls, period, false);
+        const allAvgs = cls.students.map(x => ({ id: x.id, score: calcStudentAvg(x, cls, period, true) }));
+        const ranks = computeRanks(allAvgs, "score");
+        const rank = ranks[st.id] || "—";
+        const sumWeighted = subs.reduce((acc, s) => {
+          const v = calcSubjectPeriod(st.grades?.[s.id], period);
+          return acc + (v !== null ? v * (Number(s.coef) || 1) : 0);
+        }, 0);
+
+        const rows = subs.map((s, idx) => {
+          const g = st.grades?.[s.id] || {};
+          const c1 = g.c1, e1 = g.e1, t1 = calcSubjectPeriod(g, "t1");
+          const c2 = g.c2, e2 = g.e2, t2 = calcSubjectPeriod(g, "t2");
+          const ann = calcSubjectPeriod(g, "annual");
+          const targetVal = calcSubjectPeriod(g, period);
+          const subRanks = computeRanks(cls.students.map(x => ({ id: x.id, score: calcSubjectPeriod(x.grades?.[s.id], period) })), "score");
+          const subVals = cls.students.map(x => calcSubjectPeriod(x.grades?.[s.id], period)).filter(v => v !== null);
+          const clsSubAvg = subVals.length ? subVals.reduce((a, b) => a + b, 0) / subVals.length : null;
+          const stLbl = getStatusLabel(targetVal);
+          const pct = targetVal !== null ? clamp((targetVal / 20) * 100, 0, 100) : 0;
+
+          return `<tr>
+            <td>${fmt(idx + 1, 0)}</td>
+            <td style="text-align:right;font-weight:700">${escapeHtml(s.name)}</td>
+            <td>${fmt(s.coef, 0)}</td>
+            <td>${fmt(c1, 2)}</td><td>${fmt(e1, 2)}</td><td><b>${fmt(t1, 2)}</b></td>
+            <td>${fmt(c2, 2)}</td><td>${fmt(e2, 2)}</td><td><b>${fmt(t2, 2)}</b></td>
+            <td><b style="color:#3b4fd8">${fmt(ann, 2)}</b></td>
+            <td>${stLbl.text}</td>
+            <td>${subRanks[st.id] ? fmt(subRanks[st.id], 0) : "—"}</td>
+            <td>${fmt(clsSubAvg, 2)}</td>
+            <td style="width:70px"><div style="height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${targetVal < sSet.passScore ? "#e11d48" : "#0d9488"}"></div></div></td>
+          </tr>`;
+        }).join("");
+
+        return `
+          <div class="report-sheet">
+            <div class="report-header">
+              <div class="report-logo">${sSet.logo ? `<img src="${sSet.logo}" alt="لوگو" />` : "لوگو مدرسه"}</div>
+              <div style="text-align:center">
+                <div style="font-size:12px;color:#475569">اداره کل آموزش و پرورش استان ${escapeHtml(sSet.province)} • ${escapeHtml(sSet.district)}</div>
+                <div style="font-size:17px;font-weight:800;margin:3px 0">${escapeHtml(sSet.schoolName)}</div>
+                <div style="font-size:12.5px;font-weight:700;color:#3b4fd8">کارنامه رسمی ${PERIOD_LABELS[period]} • سال تحصیلی ${escapeHtml(sSet.year)}</div>
+              </div>
+              <div class="report-date-box" style="font-size:11.5px;color:#475569;text-align:left">
+                <div>پایه: <b>${escapeHtml(cls.grade)}</b></div>
+                <div>کلاس: <b>${escapeHtml(cls.name)}</b></div>
+                <div>تعداد: <b>${fmt(cls.students.length, 0)} نفر</b></div>
+              </div>
+            </div>
+
+            <div class="report-meta-grid">
+              <div>نام و نام خانوادگی: <b>${escapeHtml(st.firstName + " " + st.lastName)}</b></div>
+              <div>نام پدر: <b>${escapeHtml(st.fatherName || "—")}</b></div>
+              <div>کد دانش‌آموزی: <b>${escapeHtml(st.code || "—")}</b></div>
+              <div>وضعیت کلی: <b>${getStatusLabel(wAvg).text}</b></div>
+            </div>
+
+            <div style="overflow-x:auto">
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>#</th><th style="text-align:right">نام درس</th><th>ضریب</th>
+                    <th>م.۱</th><th>پ.۱</th><th>نوبت ۱</th>
+                    <th>م.۲</th><th>پ.۲</th><th>نوبت ۲</th>
+                    <th>سالانه</th><th>وضعیت</th><th>رتبه</th><th>م.کلاس</th><th>نمودار</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+
+            <div class="report-summary">
+              <div class="report-sum-box"><div class="lbl">معدل وزنی</div><div class="val" style="color:#3b4fd8">${fmt(wAvg, 2)}</div></div>
+              <div class="report-sum-box"><div class="lbl">معدل ساده</div><div class="val">${fmt(sAvg, 2)}</div></div>
+              <div class="report-sum-box"><div class="lbl">رتبه در کلاس</div><div class="val" style="color:#0d9488">${rank === "—" ? "—" : fmt(rank, 0)} از ${fmt(cls.students.length, 0)}</div></div>
+              <div class="report-sum-box"><div class="lbl">مجموع وزنی</div><div class="val">${fmt(sumWeighted, 2)}</div></div>
+            </div>
+
+            <div style="font-size:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:9px 12px">
+              <b>نظر و توصیه آموزشی:</b> ${escapeHtml(ui.reportNote)}
+            </div>
+
+            <div class="report-signatures">
+              <div><div class="sig-line"></div>امضای دبیر راهنما</div>
+              <div><div class="sig-line"></div>امضای ولی دانش‌آموز</div>
+              <div><div class="sig-line"></div>مهر و امضای مدیر (${escapeHtml(sSet.principal)})</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderReportPage(root) {
+        const cls = getActiveClass();
+        if (!cls || !cls.students.length) {
+          root.innerHTML = `<div class="card empty-state"><h4>دانش‌آموزی برای صدور کارنامه وجود ندارد</h4></div>`;
+          return;
+        }
+        if (!ui.reportStudentId) ui.reportStudentId = cls.students[0].id;
+        const studentsToPrint = ui.reportMode === "all"
+          ? cls.students
+          : cls.students.filter(s => s.id === ui.reportStudentId);
+
+        const sheetsHtml = studentsToPrint.map(st => buildReportCardHtml(st, cls, ui.reportPeriod)).join("");
+
+        root.innerHTML = `
+          <div class="card no-print" style="margin-bottom:16px">
+            <div class="filter-bar">
+              <div class="field">
+                <label>حالت صدور</label>
+                <select class="select" id="repModeSel">
+                  <option value="single" ${ui.reportMode === "single" ? "selected" : ""}>کارنامه تکی دانش‌آموز</option>
+                  <option value="all" ${ui.reportMode === "all" ? "selected" : ""}>چاپ دسته‌جمعی کل کلاس</option>
+                </select>
+              </div>
+              ${ui.reportMode === "single" ? `
+                <div class="field">
+                  <label>انتخاب دانش‌آموز</label>
+                  <select class="select" id="repStudentSel">
+                    ${cls.students.map(st => `<option value="${st.id}" ${st.id === ui.reportStudentId ? "selected" : ""}>${escapeHtml(st.firstName + " " + st.lastName)}</option>`).join("")}
+                  </select>
+                </div>` : ""}
+              <div class="field">
+                <label>نوع کارنامه</label>
+                <select class="select" id="repPeriodSel">
+                  ${["c1", "t1", "c2", "t2", "annual"].map(k => `<option value="${k}" ${ui.reportPeriod === k ? "selected" : ""}>${PERIOD_LABELS[k]}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:12px">
+              <label>توصیه / نظر دبیر در پایین کارنامه</label>
+              <input class="input" id="repNoteInput" value="${escapeHtml(ui.reportNote)}" />
+            </div>
+            <div class="toolbar">
+              <button class="btn btn-primary" id="btnPrintReport">چاپ / ذخیره PDF</button>
+              <button class="btn btn-teal" id="btnDownloadReportHtml">دانلود فایل HTML کارنامه</button>
+            </div>
+          </div>
+          <div id="reportPreview">${sheetsHtml}</div>
+        `;
+
+        document.getElementById("repModeSel").onchange = e => { ui.reportMode = e.target.value; renderAll(); };
+        const rs = document.getElementById("repStudentSel");
+        if (rs) rs.onchange = e => { ui.reportStudentId = e.target.value; renderAll(); };
+        document.getElementById("repPeriodSel").onchange = e => { ui.reportPeriod = e.target.value; renderAll(); };
+        document.getElementById("repNoteInput").oninput = e => { ui.reportNote = e.target.value; };
+        document.getElementById("btnPrintReport").onclick = () => window.print();
+        document.getElementById("btnDownloadReportHtml").onclick = () => {
+          const docHtml = `<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>کارنامه ${escapeHtml(cls.name)}</title><style>body{font-family:Tahoma,sans-serif;padding:16px;background:#fff;color:#0f172a}.report-sheet{border:1px solid #94a3b8;padding:18px;margin-bottom:20px;page-break-after:always}.report-header{display:grid;grid-template-columns:70px 1fr 120px;gap:10px;align-items:center;border-bottom:2px solid #3b4fd8;padding-bottom:10px;margin-bottom:12px}.report-logo{width:64px;height:64px;border:1px solid #cbd5e1;display:grid;place-items:center;overflow:hidden}.report-logo img{width:100%;height:100%;object-fit:cover}.report-meta-grid,.report-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;font-size:12px}.report-sum-box{border:1px solid #cbd5e1;padding:8px;text-align:center}.report-sum-box .val{font-size:16px;font-weight:bold}.report-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:12px}.report-table th,.report-table td{border:1px solid #cbd5e1;padding:6px;text-align:center}.report-table thead th{background:#eef2ff}.report-signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px;text-align:center;font-size:12px}.sig-line{height:40px;border-bottom:1px dashed #94a3b8;margin-bottom:6px}</style></head><body>${sheetsHtml}</body></html>`;
+          downloadFile(`karnameh_${cls.name}.html`, docHtml, "text/html;charset=utf-8");
+          toast("فایل مستقل کارنامه دانلود شد.", "success");
+        };
+      }
+
+      /* ========================
+         ۴. آزمون‌های تستی (کنکور)
+      ======================== */
+      function renderQuizPage(root) {
+        const cls = getActiveClass();
+        const header = `
+          <div class="card" style="margin-bottom:16px;padding:14px 16px">
+            <div class="tabs">
+              <button class="tab-btn ${ui.quizSubTab === "calc" ? "active" : ""}" data-qtab="calc">ماشین‌حساب سریع تستی</button>
+              <button class="tab-btn ${ui.quizSubTab === "class" ? "active" : ""}" data-qtab="class">آزمون‌های تستی کلاس</button>
+            </div>
+          </div>`;
+
+        if (ui.quizSubTab === "calc") {
+          const qc = ui.quickCalc;
+          let sumW = 0, sumWCoef = 0;
+          const rowsHtml = qc.rows.map((r, i) => {
+            const total = Math.max(0, Number(r.total) || 0);
+            const c = clamp(Number(r.correct) || 0, 0, total);
+            const w = clamp(Number(r.wrong) || 0, 0, total - c);
+            const blank = total - c - w;
+            const pct = calcQuizPercent(total, c, w, qc.penalty);
+            const coef = Number(r.coef) || 1;
+            sumW += pct * coef;
+            sumWCoef += coef;
+            const pC = total ? (c / total) * 100 : 0;
+            const pW = total ? (w / total) * 100 : 0;
+            return `<tr>
+              <td><input class="input" style="min-width:110px" data-qr-name="${i}" value="${escapeHtml(r.name)}" /></td>
+              <td><input class="grade-input" data-qr-f="total" data-qr-i="${i}" value="${fmt(total, 0)}" inputmode="numeric"/></td>
+              <td><input class="grade-input high" data-qr-f="correct" data-qr-i="${i}" value="${fmt(c, 0)}" inputmode="numeric"/></td>
+              <td><input class="grade-input low" data-qr-f="wrong" data-qr-i="${i}" value="${fmt(w, 0)}" inputmode="numeric"/></td>
+              <td>${fmt(blank, 0)}</td>
+              <td><input class="grade-input" data-qr-f="coef" data-qr-i="${i}" value="${fmt(coef, 1)}" inputmode="decimal"/></td>
+              <td><b style="color:${pct >= 50 ? "var(--teal)" : pct < 0 ? "var(--rose)" : "var(--amber)"}">${fmtFixed(pct, 2)}%</b></td>
+              <td style="min-width:120px">
+                <div class="stacked-bar">
+                  <div class="stacked-seg" style="width:${pC}%;background:#0d9488"></div>
+                  <div class="stacked-seg" style="width:${pW}%;background:#e11d48"></div>
+                </div>
+              </td>
+              <td><button class="btn btn-ghost btn-sm" style="color:var(--rose)" data-qr-del="${i}">حذف</button></td>
+            </tr>`;
+          }).join("");
+
+          const weightedPct = sumWCoef > 0 ? sumW / sumWCoef : 0;
+
+          root.innerHTML = header + `
+            <div class="card">
+              <div class="card-header">
+                <div class="toolbar">
+                  <label style="font-size:12.5px;font-weight:700">ضریب نمره منفی:</label>
+                  <select class="select" style="width:auto" id="qcPenaltySel">
+                    <option value="3" ${qc.penalty === 3 ? "selected" : ""}>هر ۳ غلط = ۱ صحیح (کنکور)</option>
+                    <option value="2" ${qc.penalty === 2 ? "selected" : ""}>هر ۲ غلط = ۱ صحیح</option>
+                    <option value="4" ${qc.penalty === 4 ? "selected" : ""}>هر ۴ غلط = ۱ صحیح</option>
+                    <option value="0" ${qc.penalty === 0 ? "selected" : ""}>بدون نمره منفی</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary btn-sm" id="btnAddQcRow">+ افزودن درس</button>
+              </div>
+              <div class="table-wrap" style="margin-bottom:16px">
+                <table class="data-table">
+                  <thead><tr><th>نام درس</th><th>تعداد کل</th><th>صحیح</th><th>غلط</th><th>نزده</th><th>ضریب</th><th>درصد دقیق</th><th>توزیع (سبز/قرمز)</th><th>حذف</th></tr></thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+              <div class="kpi-card" style="--kpi-color:#3b4fd8;max-width:340px">
+                <div class="kpi-label">میانگین درصد کل (وزنی)</div>
+                <div class="kpi-value" style="color:${weightedPct >= 50 ? "var(--teal)" : weightedPct < 0 ? "var(--rose)" : "var(--primary)"}">${fmtFixed(weightedPct, 2)}%</div>
+                <div class="kpi-meta">فرمول استاندارد کنکور با پشتیبانی درصد منفی</div>
+              </div>
+            </div>
+          `;
+
+          document.getElementById("qcPenaltySel").onchange = e => { qc.penalty = Number(e.target.value); renderAll(); };
+          document.getElementById("btnAddQcRow").onclick = () => {
+            qc.rows.push({ id: uid("r"), name: "درس جدید", total: 20, correct: 10, wrong: 3, coef: 2 });
+            renderAll();
+          };
+          root.querySelectorAll("[data-qr-name]").forEach(inp => inp.onchange = () => { qc.rows[inp.dataset.qrName].name = inp.value; });
+          root.querySelectorAll("[data-qr-f]").forEach(inp => inp.onchange = () => {
+            const val = parseNum(inp.value);
+            if (val !== null && val >= 0) { qc.rows[inp.dataset.qrI][inp.dataset.qrF] = val; renderAll(); }
+          });
+          root.querySelectorAll("[data-qr-del]").forEach(btn => btn.onclick = () => {
+            qc.rows.splice(Number(btn.dataset.qrDel), 1);
+            renderAll();
+          });
+        } else {
+          const classQuizzes = state.quizzes.filter(q => cls && q.classId === cls.id);
+          if (!ui.selectedQuizId && classQuizzes.length) ui.selectedQuizId = classQuizzes[0].id;
+          const qz = classQuizzes.find(q => q.id === ui.selectedQuizId) || null;
+
+          root.innerHTML = header + `
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-header">
+                <div class="toolbar">
+                  <select class="select" style="width:auto;min-width:220px" id="qzSelect">
+                    ${classQuizzes.length ? classQuizzes.map(q => `<option value="${q.id}" ${q.id === qz?.id ? "selected" : ""}>${escapeHtml(q.name)} (${escapeHtml(q.date)})</option>`).join("") : `<option value="">بدون آزمون ثبت‌شده</option>`}
+                  </select>
+                </div>
+                <div class="toolbar">
+                  <button class="btn btn-primary btn-sm" id="btnNewQuiz">+ آزمون تستی جدید</button>
+                  ${qz ? `<button class="btn btn-rose btn-sm" id="btnDelQuiz">حذف آزمون</button>` : ""}
+                </div>
+              </div>
+              ${!qz ? `<div class="empty-state"><h4>آزمون تستی برای این کلاس ثبت نشده است</h4></div>` : `
+                <div class="table-wrap" style="margin-bottom:16px">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>ردیف</th><th class="text-right">دانش‌آموز</th>
+                        ${qz.subjects.map(s => `<th>${escapeHtml(s.name)}<div style="font-size:10px;font-weight:500">${fmt(s.total, 0)} تست • ص/غ</div></th>`).join("")}
+                        <th>درصد کل</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${cls.students.map((st, idx) => {
+                        let wSum = 0, cSum = 0;
+                        const cells = qz.subjects.map(s => {
+                          const res = qz.results?.[st.id]?.[s.id] || { c: 0, w: 0 };
+                          const pct = calcQuizPercent(s.total, res.c, res.w, qz.penalty);
+                          wSum += pct * (s.coef || 1);
+                          cSum += (s.coef || 1);
+                          return `<td>
+                            <div style="display:flex;gap:3px;justify-content:center;align-items:center">
+                              <input class="grade-input high" style="width:42px;padding:3px" title="صحیح" data-qz-st="${st.id}" data-qz-sub="${s.id}" data-qz-k="c" value="${fmt(res.c, 0)}" inputmode="numeric"/>
+                              <input class="grade-input low" style="width:42px;padding:3px" title="غلط" data-qz-st="${st.id}" data-qz-sub="${s.id}" data-qz-k="w" value="${fmt(res.w, 0)}" inputmode="numeric"/>
+                            </div>
+                            <div style="font-size:10.5px;color:var(--text-soft);margin-top:2px">${fmtFixed(pct, 1)}%</div>
+                          </td>`;
+                        }).join("");
+                        const avgPct = cSum > 0 ? wSum / cSum : 0;
+                        return `<tr><td>${fmt(idx + 1, 0)}</td><td class="text-right"><b>${escapeHtml(st.firstName + " " + st.lastName)}</b></td>${cells}<td><b style="color:var(--primary)">${fmtFixed(avgPct, 2)}%</b></td></tr>`;
+                      }).join("")}
+                    </tbody>
+                  </table>
+                </div>
+                <div class="chart-box">
+                  ${renderBarChartSVG(
+                    qz.subjects.map(s => {
+                      const vals = cls.students.map(st => {
+                        const r = qz.results?.[st.id]?.[s.id] || { c: 0, w: 0 };
+                        return calcQuizPercent(s.total, r.c, r.w, qz.penalty);
+                      });
+                      return { label: s.name, value: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0, color: "#0d9488" };
+                    }),
+                    { maxVal: 100, unit: "%" }
+                  )}
+                </div>
+              `}
+            </div>
+          `;
+
+          const qzs = document.getElementById("qzSelect");
+          if (qzs) qzs.onchange = e => { ui.selectedQuizId = e.target.value; renderAll(); };
+          const bn = document.getElementById("btnNewQuiz");
+          if (bn) bn.onclick = () => openNewQuizModal(cls);
+          const bd = document.getElementById("btnDelQuiz");
+          if (bd && qz) bd.onclick = () => {
+            confirmDialog("حذف آزمون", `آزمون «${qz.name}» حذف شود؟`, () => {
+              state.quizzes = state.quizzes.filter(x => x.id !== qz.id);
+              ui.selectedQuizId = "";
+              saveState();
+              renderAll();
+              toast("آزمون حذف شد.", "success");
+            }, "حذف", true);
+          };
+          root.querySelectorAll("[data-qz-st]").forEach(inp => inp.onchange = () => {
+            if (!qz) return;
+            const stId = inp.dataset.qzSt, subId = inp.dataset.qzSub, k = inp.dataset.qzK;
+            if (!qz.results[stId]) qz.results[stId] = {};
+            if (!qz.results[stId][subId]) qz.results[stId][subId] = { c: 0, w: 0 };
+            const val = Math.max(0, Math.round(parseNum(inp.value) || 0));
+            qz.results[stId][subId][k] = val;
+            saveState();
+            renderAll();
+          });
+        }
+
+        document.querySelectorAll("[data-qtab]").forEach(b => b.onclick = () => { ui.quizSubTab = b.dataset.qtab; renderAll(); });
+      }
+
+      function openNewQuizModal(cls) {
+        if (!cls) return;
+        const subs = getEnabledSubjects(cls);
+        openModal({
+          title: "ساخت آزمون تستی جدید",
+          bodyHtml: `
+            <div class="grid grid-2" style="gap:12px">
+              <div class="field"><label>نام آزمون</label><input class="input" id="mQzName" placeholder="مثلاً: آزمون مرحله ۱" /></div>
+              <div class="field"><label>تاریخ</label><input class="input" id="mQzDate" value="1405/10/01" /></div>
+              <div class="field"><label>تعداد سؤال پیش‌فرض هر درس</label><input class="input" id="mQzTotal" value="20" inputmode="numeric" /></div>
+              <div class="field"><label>نمره منفی</label><select class="select" id="mQzPen"><option value="3">۳ غلط = ۱ صحیح</option><option value="0">بدون نمره منفی</option></select></div>
+            </div>`,
+          footHtml: `<button class="btn btn-outline" onclick="document.getElementById('modalClose').click()">انصراف</button><button class="btn btn-primary" id="mQzSave">ایجاد آزمون</button>`,
+        });
+        document.getElementById("mQzSave").onclick = () => {
+          const name = document.getElementById("mQzName").value.trim() || "آزمون تستی";
+          const date = document.getElementById("mQzDate").value.trim() || "—";
+          const total = Math.max(1, parseNum(document.getElementById("mQzTotal").value) || 20);
+          const penalty = Number(document.getElementById("mQzPen").value);
+          const newQz = {
+            id: uid("qz"),
+            classId: cls.id,
+            name, date, penalty,
+            subjects: subs.slice(0, 6).map(s => ({ id: s.id, name: s.name, total, coef: s.coef || 1 })),
+            results: {},
+          };
+          state.quizzes.push(newQz);
+          ui.selectedQuizId = newQz.id;
+          saveState();
+          closeModal();
+          renderAll();
+          toast("آزمون تستی ساخته شد.", "success");
+        };
+      }
+
+      /* ========================
+         ۵. خروجی و چاپ تراز و رتبه
+      ======================== */
+      function renderTarazPage(root) {
+        const cls = getActiveClass();
+        if (!cls || !cls.students.length) {
+          root.innerHTML = `<div class="card empty-state"><h4>دانش‌آموزی برای محاسبه تراز وجود ندارد</h4></div>`;
+          return;
+        }
+        const classQuizzes = state.quizzes.filter(q => q.classId === cls.id);
+        const isQuiz = ui.tarazSource.startsWith("quiz:");
+        const quizObj = isQuiz ? state.quizzes.find(q => "quiz:" + q.id === ui.tarazSource) : null;
+        const subjects = isQuiz && quizObj ? quizObj.subjects : getEnabledSubjects(cls);
+        const base = Number(ui.tarazBase) || 5000;
+        const step = Number(ui.tarazStep) || 1000;
+
+        // Calculate raw scores per subject
+        const subStats = {};
+        subjects.forEach(s => {
+          const vals = cls.students.map(st => {
+            if (isQuiz && quizObj) {
+              const r = quizObj.results?.[st.id]?.[s.id] || { c: 0, w: 0 };
+              return calcQuizPercent(s.total, r.c, r.w, quizObj.penalty);
+            }
+            return calcSubjectPeriod(st.grades?.[s.id], ui.tarazSource);
+          });
+          subStats[s.id] = meanStd(vals);
+        });
+
+        const studentRows = cls.students.map(st => {
+          let wSum = 0, cSum = 0;
+          const subTaraz = {};
+          subjects.forEach(s => {
+            const raw = isQuiz && quizObj
+              ? calcQuizPercent(s.total, quizObj.results?.[st.id]?.[s.id]?.c || 0, quizObj.results?.[st.id]?.[s.id]?.w || 0, quizObj.penalty)
+              : calcSubjectPeriod(st.grades?.[s.id], ui.tarazSource);
+            const stat = subStats[s.id];
+            const tVal = (raw === null) ? null : (stat.std === 0 ? base : base + step * ((raw - stat.mean) / stat.std));
+            subTaraz[s.id] = tVal;
+            if (tVal !== null) {
+              const coef = Number(s.coef) || 1;
+              wSum += tVal * coef;
+              cSum += coef;
+            }
+          });
+          return {
+            student: st,
+            name: `${st.firstName} ${st.lastName}`,
+            subTaraz,
+            totalTaraz: cSum > 0 ? wSum / cSum : base,
+          };
+        });
+
+        const ranks = computeRanks(studentRows.map(r => ({ id: r.student.id, score: r.totalTaraz })), "score");
+        studentRows.sort((a, b) => b.totalTaraz - a.totalTaraz);
+        const totalStats = meanStd(studentRows.map(r => r.totalTaraz));
+
+        root.innerHTML = `
+          <div class="card no-print" style="margin-bottom:16px">
+            <div class="filter-bar">
+              <div class="field">
+                <label>منبع محاسبه تراز</label>
+                <select class="select" id="tzSourceSel">
+                  <optgroup label="نمرات تشریحی">
+                    ${Object.entries(PERIOD_LABELS).map(([k, v]) => `<option value="${k}" ${ui.tarazSource === k ? "selected" : ""}>${v}</option>`).join("")}
+                  </optgroup>
+                  ${classQuizzes.length ? `<optgroup label="آزمون‌های تستی کنکوری">
+                    ${classQuizzes.map(q => `<option value="quiz:${q.id}" ${ui.tarazSource === "quiz:" + q.id ? "selected" : ""}>${escapeHtml(q.name)}</option>`).join("")}
+                  </optgroup>` : ""}
+                </select>
+              </div>
+              <div class="field">
+                <label>تراز پایه</label>
+                <input class="input" id="tzBaseInp" value="${fmt(base, 0)}" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label>گام انحراف معیار</label>
+                <input class="input" id="tzStepInp" value="${fmt(step, 0)}" inputmode="numeric" />
+              </div>
+            </div>
+            <div class="toolbar">
+              <button class="btn btn-primary" onclick="window.print()">چاپ / ذخیره PDF لیست تراز</button>
+              <button class="btn btn-teal" id="btnExportTarazXls">خروجی اکسل تراز (XLS)</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-header">
+              <div><h3 class="card-title">جدول رسمی تراز و رتبه کلاس ${escapeHtml(cls.name)}</h3><div class="card-sub">میانگین تراز: ${fmt(totalStats.mean, 0)} • انحراف معیار: ${fmt(totalStats.std, 1)}</div></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>رتبه</th><th class="text-right">نام و نام خانوادگی</th>
+                    <th>تراز کل</th><th>اختلاف از میانگین</th><th>صدک</th>
+                    ${subjects.map(s => `<th>${escapeHtml(s.name)}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${studentRows.map((r, i) => {
+                    const rank = ranks[r.student.id] || i + 1;
+                    const diff = r.totalTaraz - totalStats.mean;
+                    const pct = Math.round(((studentRows.length - rank + 1) / studentRows.length) * 100);
+                    return `<tr>
+                      <td><b>${fmt(rank, 0)}</b></td>
+                      <td class="text-right"><b>${escapeHtml(r.name)}</b></td>
+                      <td><b style="color:var(--primary)">${fmt(r.totalTaraz, 0)}</b></td>
+                      <td style="color:${diff >= 0 ? "var(--teal)" : "var(--rose)"}">${diff >= 0 ? "+" : ""}${fmt(diff, 0)}</td>
+                      <td>${fmt(pct, 0)}%</td>
+                      ${subjects.map(s => `<td>${fmt(r.subTaraz[s.id], 0)}</td>`).join("")}
+                    </tr>`;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-2 no-print">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">توزیع تراز کل کلاس (هیستوگرام)</h3></div>
+              <div class="chart-box">${renderHistogramSVG(studentRows.map(r => r.totalTaraz), 6)}</div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">مقایسه تراز برترین‌های کلاس</h3></div>
+              <div class="chart-box">${renderBarChartSVG(studentRows.slice(0, 8).map(r => ({ label: r.student.lastName, value: r.totalTaraz, color: "#0d9488" })), { maxVal: Math.max(...studentRows.map(x => x.totalTaraz), 6000) })}</div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("tzSourceSel").onchange = e => { ui.tarazSource = e.target.value; renderAll(); };
+        document.getElementById("tzBaseInp").onchange = e => { ui.tarazBase = parseNum(e.target.value) || 5000; renderAll(); };
+        document.getElementById("tzStepInp").onchange = e => { ui.tarazStep = parseNum(e.target.value) || 1000; renderAll(); };
+        document.getElementById("btnExportTarazXls").onclick = () => {
+          const head = `<tr><th>رتبه</th><th>نام</th><th>تراز کل</th>${subjects.map(s => `<th>${escapeHtml(s.name)}</th>`).join("")}</tr>`;
+          const rows = studentRows.map(r => `<tr><td>${ranks[r.student.id]}</td><td>${escapeHtml(r.name)}</td><td>${Math.round(r.totalTaraz)}</td>${subjects.map(s => `<td>${r.subTaraz[s.id] ? Math.round(r.subTaraz[s.id]) : ""}</td>`).join("")}</tr>`).join("");
+          downloadFile(`taraz_${cls.name}.xls`, `<html dir="rtl"><head><meta charset="utf-8"/></head><body><table border="1">${head}${rows}</table></body></html>`, "application/vnd.ms-excel;charset=utf-8");
+          toast("خروجی اکسل تراز دانلود شد.", "success");
+        };
+      }
+
+      /* ========================
+         ۶. تنظیمات و پشتیبان‌گیری
+      ======================== */
+      function renderSettingsPage(root) {
+        const s = state.settings;
+        root.innerHTML = `
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">مشخصات رسمی مدرسه (سربرگ کارنامه)</h3></div>
+              <div class="grid grid-2" style="gap:12px">
+                <div class="field"><label>استان</label><input class="input" id="stProv" value="${escapeHtml(s.province)}" /></div>
+                <div class="field"><label>اداره / منطقه</label><input class="input" id="stDist" value="${escapeHtml(s.district)}" /></div>
+                <div class="field span-2"><label>نام مدرسه</label><input class="input" id="stSchool" value="${escapeHtml(s.schoolName)}" /></div>
+                <div class="field"><label>سال تحصیلی</label><input class="input" id="stYear" value="${escapeHtml(s.year)}" /></div>
+                <div class="field"><label>نام مدیر</label><input class="input" id="stPrin" value="${escapeHtml(s.principal)}" /></div>
+                <div class="field span-2">
+                  <label>لوگوی مدرسه (اختیاری - در مرورگر ذخیره می‌شود)</label>
+                  <input type="file" id="stLogoInp" accept="image/*" class="input" />
+                </div>
+              </div>
+              <div style="margin-top:14px">
+                <button class="btn btn-primary" id="btnSaveSchool">ذخیره مشخصات مدرسه</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">فرمول ارزشیابی و ظاهر برنامه</h3></div>
+              <div class="grid grid-2" style="gap:12px">
+                <div class="field"><label>نمره قبولی</label><input class="input" id="stPass" value="${fmt(s.passScore, 1)}" inputmode="decimal" /></div>
+                <div class="field">
+                  <label>فرمول نمره سالانه</label>
+                  <select class="select" id="stAnnualF">
+                    <option value="standard" ${s.annualFormula === "standard" ? "selected" : ""}>استاندارد: (نوبت ۱ + ۲×نوبت ۲) ÷ ۳</option>
+                    <option value="simple" ${s.annualFormula === "simple" ? "selected" : ""}>میانگین ساده دو نوبت</option>
+                  </select>
+                </div>
+                <div class="field"><label>وزن مستمر</label><input class="input" id="stCW" value="${fmt(s.cWeight, 1)}" inputmode="decimal" /></div>
+                <div class="field"><label>وزن پایانی</label><input class="input" id="stEW" value="${fmt(s.eWeight, 1)}" inputmode="decimal" /></div>
+                <div class="field">
+                  <label>نمایش ارقام</label>
+                  <select class="select" id="stDigits">
+                    <option value="fa" ${s.digits === "fa" ? "selected" : ""}>اعداد فارسی (۱۲۳)</option>
+                    <option value="en" ${s.digits === "en" ? "selected" : ""}>اعداد انگلیسی (123)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>تم نمایش</label>
+                  <select class="select" id="stTheme">
+                    <option value="light" ${s.theme === "light" ? "selected" : ""}>روشن (Light)</option>
+                    <option value="dark" ${s.theme === "dark" ? "selected" : ""}>تاریک (Dark)</option>
+                  </select>
+                </div>
+              </div>
+              <div style="margin-top:14px">
+                <button class="btn btn-primary" id="btnSaveFormula">اعمال تنظیمات</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <div class="card-header"><h3 class="card-title">پشتیبان‌گیری، بازیابی و مدیریت داده‌ها</h3></div>
+            <div class="toolbar">
+              <button class="btn btn-teal" id="btnBackupJson">دانلود پشتیبان کامل (JSON)</button>
+              <label class="btn btn-outline" style="cursor:pointer">
+                بازیابی از فایل JSON
+                <input type="file" id="restoreJsonInp" accept=".json" hidden />
+              </label>
+              <button class="btn btn-amber" id="btnResetSample">بازنشانی داده‌های نمونه</button>
+              <button class="btn btn-rose" id="btnClearAll">پاکسازی کامل همه داده‌ها</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("btnSaveSchool").onclick = () => {
+          s.province = document.getElementById("stProv").value.trim();
+          s.district = document.getElementById("stDist").value.trim();
+          s.schoolName = document.getElementById("stSchool").value.trim();
+          s.year = document.getElementById("stYear").value.trim();
+          s.principal = document.getElementById("stPrin").value.trim();
+          saveState();
+          toast("مشخصات مدرسه ذخیره شد.", "success");
+        };
+
+        document.getElementById("stLogoInp").onchange = e => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = ev => { s.logo = ev.target.result; saveState(); toast("لوگو ذخیره شد.", "success"); };
+          r.readAsDataURL(f);
+        };
+
+        document.getElementById("btnSaveFormula").onclick = () => {
+          s.passScore = parseNum(document.getElementById("stPass").value) || 10;
+          s.annualFormula = document.getElementById("stAnnualF").value;
+          s.cWeight = parseNum(document.getElementById("stCW").value) || 1;
+          s.eWeight = parseNum(document.getElementById("stEW").value) || 2;
+          s.digits = document.getElementById("stDigits").value;
+          s.theme = document.getElementById("stTheme").value;
+          saveState();
+          renderAll();
+          toast("تنظیمات اعمال شد.", "success");
+        };
+
+        document.getElementById("btnBackupJson").onclick = () => {
+          downloadFile("edu_dashboard_backup.json", JSON.stringify(state, null, 2), "application/json;charset=utf-8");
+          toast("فایل پشتیبان دانلود شد.", "success");
+        };
+
+        document.getElementById("restoreJsonInp").onchange = e => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = ev => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (!parsed || !Array.isArray(parsed.classes)) throw new Error("bad");
+              state = parsed;
+              saveState();
+              renderAll();
+              toast("اطلاعات با موفقیت بازیابی شد.", "success");
+            } catch (err) {
+              toast("فایل JSON نامعتبر است.", "error");
+            }
+          };
+          r.readAsText(f, "utf-8");
+        };
+
+        document.getElementById("btnResetSample").onclick = () => {
+          confirmDialog("بازنشانی داده‌های نمونه", "داده‌های فعلی با کلاس‌های نمونه (نهم الف و دوازدهم انسانی الف) جایگزین می‌شوند.", () => {
+            state = buildSampleData();
+            saveState();
+            renderAll();
+            toast("داده‌های نمونه بارگذاری شدند.", "success");
+          }, "بازنشانی");
+        };
+
+        document.getElementById("btnClearAll").onclick = () => {
+          confirmDialog("پاکسازی کامل", "همه کلاس‌ها، دانش‌آموزان و آزمون‌ها حذف خواهند شد. آیا مطمئن هستید؟", () => {
+            state.classes = [];
+            state.quizzes = [];
+            state.activeClassId = "";
+            saveState();
+            renderAll();
+            toast("تمامی داده‌ها پاکسازی شدند.", "warn");
+          }, "پاکسازی", true);
+        };
+      }
+
+      // شروع برنامه
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
