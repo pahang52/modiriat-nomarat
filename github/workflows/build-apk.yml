@@ -74,4 +74,3 @@ jobs:
           name: Modiriat-Nomarat-APK
           path: output/Modiriat-Nomarat-debug.apk
           if-no-files-found: error
-
