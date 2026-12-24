@@ -1,0 +1,8 @@
+{
+  "appId": "ir.school.grademanager",
+  "appName": "مدیریت نمرات",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
